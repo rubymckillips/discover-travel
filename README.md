@@ -5,10 +5,10 @@ passport for ten European cities. [Open Discover Travel](https://rubymckillips.g
 
 ## 10-city itinerary planner
 
-Use **Day planner** to select a destination and home base, enter an interest
-prompt, and set a time and budget. It returns a compact schedule with real
-places and links to directions. A transport panel compares modes from the
-selected home base. The theme button switches between light and dark.
+Enter the city where you will be based this semester. For the instructor
+demo, use **Prague**. Use **Plan a day** to enter a destination and describe
+what you want to do. After you build an itinerary, you can save it and reopen
+it from **Saved itineraries**. A transport panel compares modes from home.
 
 The planner matches common terms against a curated catalog. Times and prices
 are estimates. Transport links let visitors check itineraries and fares for a
@@ -16,7 +16,7 @@ specific date.
 
 ## Travel passport and souvenir shop
 
-Use **Log this stop** in an itinerary or choose a place in **Travel passport**.
+Use **Log this stop** in an itinerary or choose a place in **Travel map**.
 Select how you traveled and stamp the visit. The map shows logged routes and
 their modes. Every first visit earns 20 points. In **Souvenir shop**, try on a
 souvenir from a visited city, then spend points to keep and equip it. Progress
@@ -26,5 +26,5 @@ and the avatar stay in the current browser.
 
 From the repository root, run `python3 -m http.server 8000 --directory docs`
 and open `http://localhost:8000`. The original Discover Prague guide remains
-available from the header, and its original workflow can still be rendered
+available in the base commit, and its original workflow can still be rendered
 with `python3 guide.py render`.

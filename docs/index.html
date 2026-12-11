@@ -1,43 +1,54 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Discover Travel — My Trip</title>
+<meta name="theme-color" content="#151719">
+<title>Discover Travel</title>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<header class="mast"><a class="brand" href="./">Discover<span> Travel</span></a><nav><a href="./prague.html">Original Prague guide</a><button id="theme" type="button" aria-label="Switch color theme">◐</button></nav></header>
+<header class="mast"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✳</span> Discover Travel</a><button id="change-base" type="button" hidden>Change home base</button></header>
 <main class="shell">
-<section class="intro"><p class="eyebrow">MY TRIP · EUROPE</p><h1>Make a day of it.</h1><p>Ten cities, starting in Prague. Build a day around the things you actually like to do.</p></section>
-<div id="views" class="tabs" aria-label="Discover Travel views">
-<button type="button" data-view="planner" aria-pressed="true">Day planner</button>
-<button type="button" data-view="passport" aria-pressed="false">Travel passport</button>
-<button type="button" data-view="shop" aria-pressed="false">Souvenir shop</button>
-</div>
+<section id="setup" class="setup">
+<form id="home-form" class="panel setup-panel">
+<div class="setup-mark" aria-hidden="true">✳</div>
+<h1>Where are you based this semester?</h1>
+<label class="sr-only" for="home">Your home-base city</label>
+<input id="home" type="text" list="home-options" placeholder="Type your city" autocomplete="off" required maxlength="80">
+<datalist id="home-options"></datalist>
+<button class="primary" type="submit">Continue <span aria-hidden="true">→</span></button>
+<p class="demo-note"><strong>Instructor demo.</strong> Enter <b>Prague</b> to try the app from the city where I’ll be studying.</p>
+</form>
+</section>
+<div id="workspace" hidden>
+<header class="workspace-head"><div><p id="home-tag" class="home-tag"></p><h1 id="screen-title">Plan a day</h1></div><button id="help" type="button" aria-label="Show help for this screen">?</button></header>
+<nav id="views" class="tabs" aria-label="Travel tools">
+<button type="button" data-view="planner" aria-pressed="true">Plan a day</button>
+<button type="button" data-view="passport" aria-pressed="false">Travel map</button>
+<button type="button" data-view="saved" aria-pressed="false">Saved itineraries <span id="saved-count"></span></button>
+</nav>
+<div id="guide" class="guide" hidden><p id="guide-copy"></p><button type="button" id="dismiss-guide">Got it</button></div>
 <section id="planner" class="layout">
 <form id="trip-form" class="panel controls">
-<h2>Plan your day</h2>
-<div class="pair"><label>Home base<select id="home"></select></label><label>Destination<select id="city"></select></label></div>
-<label for="prompt">What sounds good?</label>
-<textarea id="prompt" rows="3" placeholder="A quiet museum, a good lunch and somewhere to walk. I have four hours."></textarea>
-<div class="triple"><label>Start<input type="time" id="start" value="10:00" required></label><label>Hours<input type="number" id="hours" min="1" max="16" step=".5" value="5" required></label><label>Budget (€)<input type="number" id="budget" min="0" max="2000" value="65" required></label></div>
-<button class="primary" type="submit">Build itinerary <span aria-hidden="true">↗</span></button>
-<small>The planner matches interests and simple time or budget requests against the ten-city collection.</small>
+<h2>What would you like to do?</h2>
+<label class="sr-only" for="prompt">Describe your day</label>
+<textarea id="prompt" rows="5" placeholder="I’m going to Vienna. I’d like modern art and a good lunch, with three hours and €45." required></textarea>
+<label>Destination if your prompt doesn’t specify one<select id="city"></select></label>
+<details><summary>Time and budget</summary><div class="triple"><label>Start<input type="time" id="start" value="10:00" required></label><label>Hours<input type="number" id="hours" min="1" max="16" step=".5" value="5" required></label><label>Budget (€)<input type="number" id="budget" min="0" max="2000" value="65" required></label></div></details>
+<button class="primary" type="submit">Build itinerary <span aria-hidden="true">→</span></button>
 </form>
-<div>
-<section id="results" class="panel results" aria-live="polite"></section>
-<section id="transport" class="panel transport"></section>
+<div id="answer" hidden><section id="results" class="panel results" aria-live="polite"></section><section id="transport" class="panel transport"></section></div>
+</section>
+<section id="passport" hidden>
+<div class="panel map-panel"><h2>Your travel map</h2><p id="home-label"></p><canvas id="travel-map" width="820" height="460" role="img" aria-label="Map showing your home base, suggested cities and logged routes"></canvas><p class="legend"><span>◈ Home base</span><span>● City to explore</span><span>┄ Logged trip</span></p><div id="map-cities" class="city-actions" aria-label="Plan a day in a city on the map"></div><ul id="routes-log"></ul></div>
+<div class="map-details">
+<div class="panel"><h2>Stamp a place</h2><form id="visit-form" class="controls"><label>City<select id="visit-city"></select></label><label>Specific place<select id="visit-stop"></select></label><label>How you arrived from home base<select id="mode"><option value="train">Train</option><option value="flight">Plane</option><option value="coach">Coach</option><option value="car">Car</option><option value="local">Already in this city</option></select></label><button class="primary" type="submit">Stamp passport <span>＋</span></button></form><ul id="visits-log" class="visits"></ul></div>
+<div class="panel"><h2>Souvenir shop</h2><div class="avatar-row"><div id="portrait" class="portrait" aria-label="Avatar preview"><div id="face"></div><span id="accessory"></span></div><div><p id="avatar-home"></p><label>Avatar<select id="avatar"><option value="🧑🏻">Light</option><option value="🧑🏼">Medium light</option><option value="🧑🏽">Medium</option><option value="🧑🏾">Medium dark</option><option value="🧑🏿">Dark</option></select></label></div></div><p id="balance"></p><div id="souvenirs" class="souvenirs"></div></div>
 </div>
 </section>
-<section id="passport" class="layout" hidden>
-<div class="panel"><p class="eyebrow">TRAVEL MAP</p><h2>Your routes</h2><p id="home-label"></p><canvas id="travel-map" width="640" height="375" role="img" aria-label="Schematic map of Europe with the trips listed below"></canvas><ul id="routes-log"></ul><small>Red dotted lines trace logged city-to-city journeys. Icons show how you traveled.</small></div>
-<div class="panel"><h2>Visit log</h2><form id="visit-form" class="controls"><label>City<select id="visit-city"></select></label><label>Specific place<select id="visit-stop"></select></label><label>How you arrived from home base<select id="mode"><option value="train">Train</option><option value="flight">Plane</option><option value="coach">Coach</option><option value="car">Car</option><option value="local">Already in this city</option></select></label><button class="primary" type="submit">Stamp passport <span>＋</span></button></form><ul id="visits-log" class="visits"></ul></div>
-</section>
-<section id="shop" class="layout" hidden>
-<div class="panel"><p class="eyebrow">TRAVEL WARDROBE</p><h2>Your traveler</h2><div id="portrait" class="portrait" aria-label="Avatar preview"><div id="face"></div><span id="accessory"></span></div><p id="avatar-home"></p><label>Avatar<select id="avatar"><option value="🧑🏻">Light</option><option value="🧑🏼">Medium light</option><option value="🧑🏽">Medium</option><option value="🧑🏾">Medium dark</option><option value="🧑🏿">Dark</option></select></label></div>
-<div class="panel"><p class="eyebrow">CITY SOUVENIRS</p><h2>Bring something back.</h2><p id="balance"></p><p>Stamp a place to unlock that city’s souvenir. Try it on before spending points.</p><div id="souvenirs" class="souvenirs"></div></div>
-</section>
+<section id="saved" class="panel saved-panel" hidden><h2>Saved itineraries</h2><div id="saved-list"></div></section>
+</div>
 <p id="passport-status" class="status" role="status" hidden></p>
 </main>
 <script type="module" src="./app.mjs"></script>

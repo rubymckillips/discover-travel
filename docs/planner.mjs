@@ -12,7 +12,8 @@ const interests = {
 };
 
 export function planDay(city, {prompt, minutes, budget, start}) {
-  const words = prompt.toLowerCase();
+  const quantities = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+  const words = prompt.toLowerCase().replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)(?=\s+(?:hours?|minutes?)\b)/g, word=>quantities[word]);
   const costMatch = words.match(/(?:under|less than|budget(?: of)?)\s*(?:€|eur\s*)?(\d+)\s*(?:euros?|eur|€)?/);
   const timeMatch = words.match(/\b(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?)\b/);
   const limit = Math.min(budget, costMatch ? Number(costMatch[1]) : budget);
