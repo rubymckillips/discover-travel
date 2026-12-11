@@ -28,3 +28,5 @@ From the repository root, run `python3 -m http.server 8000 --directory docs`
 and open `http://localhost:8000`. The original Discover Prague guide remains
 available in the base commit, and its original workflow can still be rendered
 with `python3 guide.py render`.
+
+The travel map uses [Natural Earth public-domain country boundaries](https://www.naturalearthdata.com/about/terms-of-use/). Drag the map to pan, use the zoom buttons, or select a city to plan a day there. First-time stops in a city trigger an arrival animation and unlock its themed shirt in the wardrobe.

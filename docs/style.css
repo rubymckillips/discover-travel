@@ -5,3 +5,68 @@
 .layout,.map-details{display:grid;grid-template-columns:minmax(270px,.9fr) minmax(0,1.1fr);gap:15px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.9vw,26px)}.controls{display:grid;gap:13px}.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}label,summary{font-size:.83rem;font-weight:600}label{display:grid;gap:5px}small,.matched,.legend,.summary,#home-label,#avatar-home{color:var(--muted)}.primary{display:flex;justify-content:space-between;background:var(--green);color:#18221a;border-color:transparent;font-weight:700}.primary:hover{filter:brightness(1.08)}.eyebrow{font:400 .72rem var(--mono);color:var(--green);margin-bottom:5px}.results h2{font-size:1.8rem}.summary{margin:6px 0}.timeline{list-style:none;padding:0}.timeline li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.timeline p{margin:4px 0}.timeline time{color:var(--green);font:.82rem var(--mono)}.transport{margin-top:14px}.transport p{margin:7px 0}.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.routes a{padding:8px;border:1px solid var(--line);border-radius:8px;text-decoration:none}.routes small{display:block}.log-stop{font-size:.75rem;padding:3px 8px;margin-top:6px}.saved-panel{max-width:750px}.saved-item{border-top:1px solid var(--line);margin-top:12px;padding:12px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.saved-item strong{margin-right:auto}.saved-panel>div>p{margin-top:10px;color:var(--muted)}
 .map-details{margin-top:14px}.map-details form{margin-top:10px}.map-panel{padding-bottom:14px}#travel-map{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:10px 0}.legend,.city-actions{display:flex;gap:8px 16px;flex-wrap:wrap;font:400 .76rem var(--mono)}.legend span:first-child{color:var(--green)}.legend span:last-child{color:var(--red)}.city-actions{margin-top:10px}.city-actions button{padding:4px 8px}.visits,#routes-log{padding-left:18px}.visits span{margin-left:8px;color:var(--muted)}.avatar-row{display:flex;align-items:center;gap:14px;margin:12px 0}.portrait{position:relative;display:grid;place-items:center;width:105px;height:98px;border:1px solid var(--line);border-radius:12px;background:var(--raised)}#face{font-size:3.25rem}#accessory{position:absolute;bottom:3px;right:5px;font-size:1.65rem}.souvenirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-top:10px}.souvenirs article{display:grid;gap:5px;border:1px solid var(--line);border-radius:8px;padding:9px}.souvenirs b,.souvenirs button{font-size:.77rem}.souvenir-icon{font-size:1.6rem}.status{position:fixed;bottom:16px;right:16px;background:var(--green);color:#172017;padding:10px 14px;border-radius:6px;z-index:2;max-width:calc(100vw - 32px)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:730px){.layout,.map-details{grid-template-columns:1fr}.shell{padding:24px 14px}.routes{grid-template-columns:1fr}.setup{min-height:60vh}}
+
+/* Guide and arrival overlays */
+.modal{border:1px solid #576548;border-radius:16px;color:var(--ink);background:#202724;padding:0;width:min(440px,calc(100vw - 28px));box-shadow:0 24px 90px #0009}
+.modal::backdrop{background:#0c100fba;backdrop-filter:blur(3px)}
+.modal form{display:grid;gap:16px;padding:24px}
+.modal h2{font-size:1.55rem}
+.modal p{color:#d8ddd0}
+.modal .primary{justify-content:center}
+
+/* Map desk */
+.map-frame{position:relative}
+#travel-map{cursor:grab;touch-action:none}
+#travel-map:active{cursor:grabbing}
+.map-controls{position:absolute;right:10px;top:10px;display:grid;gap:4px}
+.map-controls button{min-width:38px;padding:4px 7px;background:#172226;font:500 .76rem var(--mono)}
+.map-credit{display:block;margin-bottom:10px}
+#visit-stop{appearance:auto}
+
+/* Layered traveler illustration */
+.profile-tools{display:flex;align-items:center;gap:10px}
+#profile{width:48px;height:46px;overflow:hidden;padding:0;display:grid;place-items:center;background:#29342b}
+.traveler{display:block;position:relative;width:100px;height:146px;isolation:isolate}
+#mast-avatar{transform:scale(.28);transform-origin:top left;position:absolute;left:8px;top:3px}
+#profile{position:relative}
+.figure-shadow{position:absolute;bottom:0;left:17px;width:66px;height:9px;border-radius:50%;background:#0d161670}
+.figure-legs,.figure-arms{position:absolute;display:flex;justify-content:space-between}
+.figure-legs{top:91px;left:27px;width:46px;height:47px}
+.figure-legs i{position:relative;width:20px;height:44px;border-radius:3px 3px 5px 5px;background:linear-gradient(90deg,#273d4b,#486170);border:1px solid #18262f}
+.figure-legs i::after{content:'';position:absolute;width:23px;height:9px;left:-2px;bottom:-3px;background:#e3d4bb;border:1px solid #2a3032;border-radius:5px 5px 2px 2px}
+.figure-arms{top:53px;left:17px;width:66px}
+.figure-arms i{width:13px;height:43px;border-radius:9px;background:linear-gradient(var(--shirt) 0 44%,var(--skin) 44% 100%);box-shadow:inset -2px -1px #0002;transform:rotate(13deg)}
+.figure-arms i+i{transform:rotate(-13deg)}
+.figure-shirt{position:absolute;top:50px;left:26px;width:48px;height:49px;border-radius:10px 10px 5px 5px;background:var(--shirt);border:1px solid #131b1a55;color:var(--shirt-ink);display:grid;align-content:center;text-align:center;box-shadow:inset 0 -5px #0001}
+.figure-shirt span{font:700 6px var(--mono);white-space:nowrap}
+.figure-shirt small{font:500 3.3px var(--mono);color:inherit}
+.figure-neck{position:absolute;top:42px;left:43px;width:14px;height:15px;border-radius:4px;background:var(--skin);box-shadow:inset 0 3px #0002}
+.figure-head{position:absolute;top:8px;left:31px;width:38px;height:41px;border-radius:45% 45% 47% 47%;background:var(--skin);box-shadow:inset -3px -2px #0002}
+.figure-head::before,.figure-head::after{content:'';position:absolute;width:6px;height:10px;top:19px;border-radius:50%;background:var(--skin);left:-3px}
+.figure-head::after{left:auto;right:-3px}
+.figure-hair{position:absolute;top:-4px;left:-1px;width:40px;height:22px;border-radius:48% 53% 15% 25%;background:var(--hair);box-shadow:inset 1px 3px #fff1;z-index:1}
+[data-hair=wave] .figure-hair{height:19px;transform:rotate(-13deg);border-radius:75% 45% 38% 18%}
+[data-hair=bob] .figure-hair{height:37px;width:47px;left:-5px;border-radius:48% 48% 25% 25%;clip-path:polygon(0 0,100% 0,100% 100%,86% 100%,86% 48%,17% 48%,17% 100%,0 100%)}
+.figure-face{position:absolute;top:24px;left:10px;width:4px;height:4px;border-radius:50%;background:#332626;box-shadow:14px 0 #332626}
+.figure-face::after{content:'';position:absolute;left:5px;top:7px;width:8px;height:4px;border-bottom:1px solid #603c34;border-radius:50%}
+.avatar-row{align-items:stretch}
+.portrait{width:145px;min-height:170px;height:auto;background:radial-gradient(ellipse at 50% 78%,#67735655 0 20%,transparent 55%),linear-gradient(145deg,#38433a,#212c25);overflow:hidden;flex-shrink:0}
+.avatar-options{display:grid;gap:6px;flex:1;min-width:0}
+.avatar-options select{padding:4px 8px}
+.souvenirs{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
+.souvenirs article{background:#1d2223}
+.garment{height:64px;display:grid;place-items:center;background:#131a1a;border-radius:5px}
+.swatch-shirt{width:75px;height:52px;background:var(--shirt);color:var(--shirt-ink);clip-path:polygon(22% 10%,37% 2%,40% 12%,60% 12%,63% 2%,78% 10%,100% 38%,83% 53%,73% 43%,73% 98%,27% 98%,27% 43%,17% 53%,0 38%);display:grid;align-content:center;justify-items:center;text-align:center}
+.swatch-shirt span{font:700 5.2px var(--mono);white-space:nowrap}
+.swatch-shirt small{font:500 3.2px var(--mono);color:inherit}
+.souvenirs button[aria-pressed=true]{background:var(--green);color:#18221a;outline:0}
+.journey{position:relative;height:150px;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 70% 60%,#5d77586b,transparent 65%),#172724}
+.journey-route{position:absolute;top:62%;left:11%;width:79%;border-bottom:2px dashed #ef796c}
+#journey-traveler{position:absolute;left:64%;top:12px;display:flex;align-items:center;gap:6px;animation:journey 1.25s ease-out both}
+#journey-mode{font-size:2rem;color:#e1edc3}
+#arrival-avatar{transform:scale(.58);transform-origin:top left;width:62px;height:87px}
+.arrival[data-mode=flight] #journey-traveler{animation-name:fly}
+@keyframes journey{from{transform:translateX(-215px);opacity:.25}to{transform:translateX(0);opacity:1}}
+@keyframes fly{0%{transform:translate(-215px,50px) rotate(-12deg);opacity:.25}65%{transform:translate(-55px,-15px) rotate(3deg)}100%{transform:translate(0,0);opacity:1}}
+@media(prefers-reduced-motion:reduce){#journey-traveler,.arrival[data-mode=flight] #journey-traveler{animation:none}}
+@media(max-width:400px){.portrait{width:110px}.mast{padding:10px}.brand{font-size:.9rem}}

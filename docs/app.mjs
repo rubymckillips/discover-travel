@@ -1,7 +1,9 @@
 import {cities} from './cities.mjs';
-import {clock, planDay, connections} from './planner.mjs?v=semester-1';
+import {clock, planDay, connections} from './planner.mjs?v=field-guide-1';
 
-import {drawMap, modes, points, pointsPerVisit, purchase, recordVisit, souvenirPrice, unlockable} from './passport.mjs?v=semester-1';
+import {drawMap, modes, points, pointsPerVisit, purchase, recordVisit, souvenirPrice, unlockable} from './passport.mjs?v=field-guide-1';
+
+import {renderAvatar, renderSwatch} from './avatar.mjs';
 
 const get = id => document.getElementById(id);
 const escapeText = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -33,6 +35,19 @@ const tips = {
 let home = null;
 let current = null;
 let view = 'planner';
+let countries = [];
+let markers = [];
+const camera = {zoom:1,x:0,y:0};
+let drag = null;
+fetch(new URL('./europe.json', import.meta.url)).then(response => {
+  if (!response.ok) throw new Error('Unable to load map boundaries');
+  return response.json();
+}).then(data => {
+  countries = data;
+  if (view==='passport') renderMap();
+}).catch(()=>{
+  if (home) status('Map boundaries could not load. City links and trip logs are available.');
+});
 
 get('home-options').innerHTML = [...cities,...extraBases].map(city => '<option value="'+city.name+'"></option>').join('');
 for (const id of ['city','visit-city']) {
@@ -45,6 +60,8 @@ function startWorkspace() {
   get('setup').hidden = true;
   get('workspace').hidden = false;
   get('change-base').hidden = false;
+  get('profile').hidden = false;
+  renderAvatar(get('mast-avatar'),passport);
   get('home-tag').textContent = '◈ HOME BASE · '+home.name;
   if (cities[home.id]) get('city').value = home.id;
   showView('planner');
@@ -58,20 +75,30 @@ get('home-form').addEventListener('submit',event=>{
   settings.seen ??= {};
   saveSettings();
   startWorkspace();
-  get('prompt').focus();
+  if (!get('guide').open) get('prompt').focus();
 });
 get('change-base').onclick=()=>{
   get('workspace').hidden=true;
   get('change-base').hidden=true;
+  get('profile').hidden=true;
   get('setup').hidden=false;
   get('home').value=settings.base;
   get('home').focus();
 };
 get('help').onclick=()=>showTip(view);
-get('dismiss-guide').onclick=()=>{
+get('guide').addEventListener('close',()=>{
   settings.seen[view]=true;
   saveSettings();
-  get('guide').hidden=true;
+  if (view==='planner') get('prompt').focus();
+  else if (view==='passport' && get('profile').dataset.wardrobe) {
+    delete get('profile').dataset.wardrobe;
+    get('wardrobe').scrollIntoView({block:'start'});
+  }
+});
+get('profile').onclick=()=>{
+  showView('passport');
+  if (get('guide').open) get('profile').dataset.wardrobe='yes';
+  else get('wardrobe').scrollIntoView({block:'start'});
 };
 get('trip-form').addEventListener('submit', event => {
   event.preventDefault();
@@ -104,7 +131,7 @@ function render() {
     : '<p>You’re planning a day in your home city. Use the stop links to check local directions.</p>');
 }
 
-const passport = {visits:{}, owned:[], equipped:null, avatar:'🧑🏻'};
+const passport = {visits:{}, owned:[], equipped:null, avatar:'🧑🏻', hair:'crop', clothing:'olive'};
 try {
   const saved = JSON.parse(localStorage.getItem('discover-passport'));
   if (saved && Array.isArray(saved.owned) && saved.visits) Object.assign(passport,saved);
@@ -131,15 +158,18 @@ function savePassport() {
 }
 
 function updateStops() {
-  const city = cities[get('visit-city').value];
+  const city = cities[get('visit-city').value] ?? cities[0];
+  const chosen=get('visit-stop').value;
   get('visit-stop').innerHTML = city.stops.map(stop => '<option value="'+stop.id+'">'+stop.name+'</option>').join('');
+  if (city.stops.some(stop=>stop.id===chosen)) get('visit-stop').value=chosen;
   if (city.id===home?.id) get('mode').value='local';
   else if (get('mode').value==='local') get('mode').value='train';
 }
 
 function showTip(selected) {
   get('guide-copy').textContent=tips[selected];
-  get('guide').hidden=false;
+  get('guide-title').textContent=titles[selected];
+  if (!get('guide').open) get('guide').showModal();
 }
 
 function showView(selected) {
@@ -150,9 +180,8 @@ function showView(selected) {
     get(button.dataset.view).hidden=!active;
   }
   get('screen-title').textContent=titles[selected];
-  get('guide').hidden=true;
   if (!settings.seen[selected]) showTip(selected);
-  if (selected==='passport') renderPassport();
+  if (selected==='passport') { updateStops(); renderPassport(); }
   if (selected==='saved') renderSaved();
 }
 
@@ -197,9 +226,9 @@ function renderSaved() {
 function renderPassport() {
   get('home-label').textContent = 'Home base · '+home.name+(Number.isFinite(home.lat) ? '' : ' (outside the plotted map locations)');
   get('avatar-home').textContent = 'Based in '+home.name;
-  get('face').textContent = passport.avatar;
-  get('avatar').value = passport.avatar;
-  get('accessory').textContent = cities[preview ?? passport.equipped]?.icon ?? '';
+  for (const key of ['avatar','hair','clothing']) get(key).value=passport[key];
+  renderAvatar(get('shop-avatar'),passport,preview ?? passport.equipped);
+  renderAvatar(get('mast-avatar'),passport);
   get('balance').textContent = points(passport)+' points available · '+pointsPerVisit+' per new place';
   const visits = Object.entries(passport.visits);
   get('visits-log').innerHTML = visits.map(([id, visit]) => {
@@ -218,13 +247,60 @@ function renderPassport() {
     const owned = passport.owned.includes(city.id);
     const available = unlockable(passport,city.id);
     const equipped = passport.equipped === city.id;
-    return '<article><span class="souvenir-icon">'+city.icon+'</span><b>'+city.souvenir+'</b><small>'+city.name+'</small>'+
+    return '<article><div class="garment" data-swatch="'+city.id+'"></div><b>I ♥ '+city.name+' shirt</b><small>'+city.souvenir+' collection</small>'+
       (available ? '<button type="button" data-preview="'+city.id+'" aria-pressed="'+(preview===city.id)+'">Try on</button>'+
       '<button type="button" data-buy="'+city.id+'" '+(equipped||(!owned&&points(passport)<souvenirPrice) ? 'disabled' : '')+'>'+
       (equipped ? 'Equipped' : owned ? 'Equip' : souvenirPrice+' points')+'</button>' : '<small class="locked">Log a stop to unlock</small>')+'</article>';
   }).join('');
-  drawMap(get('travel-map'),[...cities,...extraBases],passport,home.id);
+  for (const item of document.querySelectorAll('[data-swatch]')) renderSwatch(item,item.dataset.swatch);
+  renderMap();
 }
+
+function renderMap() {
+  markers=drawMap(get('travel-map'),[...cities,...extraBases],passport,home.id,countries,camera);
+}
+
+function goToCity(city) {
+  if (!cities[city?.id]) return;
+  current=null;
+  get('answer').hidden=true;
+  get('city').value=city.id;
+  get('prompt').value=city.name+': ';
+  showView('planner');
+  if (!get('guide').open) get('prompt').focus();
+}
+
+const map=get('travel-map');
+function mapPoint(event) {
+  const frame=map.getBoundingClientRect();
+  return [(event.clientX-frame.left)*map.width/frame.width,(event.clientY-frame.top)*map.height/frame.height];
+}
+map.addEventListener('pointerdown',event=>{
+  const [x,y]=mapPoint(event);
+  drag={x,y,originX:camera.x,originY:camera.y,moved:false};
+  map.setPointerCapture(event.pointerId);
+});
+map.addEventListener('pointermove',event=>{
+  if (!drag) return;
+  const [x,y]=mapPoint(event);
+  if (Math.hypot(x-drag.x,y-drag.y)>5) drag.moved=true;
+  if (!drag.moved) return;
+  camera.x=Math.max(-map.width,Math.min(map.width,drag.originX+x-drag.x));
+  camera.y=Math.max(-map.height,Math.min(map.height,drag.originY+y-drag.y));
+  renderMap();
+});
+map.addEventListener('pointerup',event=>{
+  if (drag && !drag.moved) {
+    const [x,y]=mapPoint(event);
+    const marker=markers.find(item=>Math.hypot(item.x-x,item.y-y)<15);
+    if (marker) goToCity(marker.city);
+  }
+  drag=null;
+});
+map.addEventListener('pointercancel',()=>{drag=null;});
+get('zoom-in').onclick=()=>{camera.zoom=Math.min(3,camera.zoom*1.3);renderMap();};
+get('zoom-out').onclick=()=>{camera.zoom=Math.max(.75,camera.zoom/1.3);renderMap();};
+get('zoom-reset').onclick=()=>{Object.assign(camera,{zoom:1,x:0,y:0});renderMap();};
 
 get('views').addEventListener('click',event => {
   if (event.target.dataset.view) showView(event.target.dataset.view);
@@ -253,16 +329,27 @@ get('visit-form').addEventListener('submit',event => {
   const city = cities[get('visit-city').value];
   const stop = city.stops.find(item=>item.id===get('visit-stop').value);
   if (!stop) return;
-  if (!recordVisit(passport,stop,city.id,home.id,home.id===city.id?'local':get('mode').value)) {
+  const firstCity=!unlockable(passport,city.id);
+  const mode=home.id===city.id?'local':get('mode').value;
+  if (!recordVisit(passport,stop,city.id,home.id,mode)) {
     status('This stop is already stamped.');
     return;
   }
   passport.visits[stop.id].origin=home.name;
   if (savePassport()) status(stop.name+' stamped · +'+pointsPerVisit+' points');
   renderPassport();
+  if (firstCity) {
+    get('arrival-title').textContent='Arrived in '+city.name;
+    get('arrival-copy').textContent=(mode==='local' ? city.name : home.name+' → '+city.name+' · '+({flight:'Plane',train:'Train',coach:'Coach',car:'Car'}[mode]))+' · +'+pointsPerVisit+' points';
+    get('journey-mode').textContent=modes[mode];
+    renderAvatar(get('arrival-avatar'),passport);
+    get('arrival').dataset.mode=mode;
+    get('arrival').showModal();
+  }
 });
-get('avatar').addEventListener('change',() => {
-  passport.avatar = get('avatar').value;
+for (const key of ['avatar','hair','clothing']) get(key).addEventListener('change',()=> {
+  passport[key]=get(key).value;
+  if (key==='clothing') { passport.equipped=null; preview=null; }
   savePassport();
   renderPassport();
 });
@@ -279,15 +366,6 @@ get('souvenirs').addEventListener('click',event => {
   renderPassport();
 });
 
-get('map-cities').addEventListener('click',event=>{
-  const city=cities[event.target.dataset.city];
-  if (!city) return;
-  current=null;
-  get('answer').hidden=true;
-  get('city').value=city.id;
-  get('prompt').value=city.name+': ';
-  showView('planner');
-  get('prompt').focus();
-});
+get('map-cities').addEventListener('click',event=>goToCity(cities[event.target.dataset.city]));
 renderSaved();
 if (settings.base) startWorkspace();

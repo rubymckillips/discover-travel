@@ -23,25 +23,61 @@ export function purchase(state, city) {
   return true;
 }
 
-export function drawMap(canvas, cities, state, home) {
+const labels = [
+  ['UNITED KINGDOM',-2.7,53.6],['FRANCE',2.3,46],
+  ['GERMANY',10.5,51.2],['POLAND',19.4,52.2],['SPAIN',-3.6,40.2],
+  ['ITALY',13,43.3],['AUSTRIA',14.4,47.4],['HUNGARY',19.9,46.75],
+  ['SWITZERLAND',8.2,46.6],['CZECHIA',15.3,49.5],['SWEDEN',15.1,57.2],
+  ['ROMANIA',24.9,45.6],['UKRAINE',28.8,49.2],['ADRIATIC SEA',16.5,41.9]
+];
+
+export function drawMap(canvas, cities, state, home, countries, camera) {
   const ctx = canvas.getContext('2d');
   const w = canvas.width;
   const h = canvas.height;
-  const project = (lon,lat) => [w*(lon+12)/39,h*(58-lat)/22];
-  const coast = [[-6,43],[-1.5,43.4],[-1,46],[-4.7,48.4],[-1.8,49.5],[1.6,50.8],[4,51.4],[6,53.5],[9,54.8],[10.6,56.5],[13,54.5],[19,54.8],[24,55.6],[25,42],[20,40],[18,42],[14,45.6],[14.3,43],[17.9,40],[15,38.5],[12.5,41.7],[10,44],[7.8,44],[4.5,43.2],[3,42.3],[0,40],[-4.8,40],[-6,43]];
+  const rad = Math.PI/180;
+  const mercator = latitude => Math.log(Math.tan(Math.PI/4+latitude*rad/2));
+  const scale = w/49*camera.zoom;
+  const project = (lon,lat) => [
+    w/2+(lon-11)*scale+camera.x,
+    h/2-(mercator(lat)-mercator(48))*scale/rad+camera.y
+  ];
   const byId = Object.fromEntries(cities.map(city=>[city.id,city]));
-  ctx.fillStyle = '#18262d';
+  ctx.fillStyle = '#14232d';
   ctx.fillRect(0,0,w,h);
-  ctx.beginPath();
-  coast.forEach(([lon,lat],i) => {
-    const p = project(lon,lat);
-    if (i===0) ctx.moveTo(...p); else ctx.lineTo(...p);
+  ctx.lineWidth = .75;
+  ctx.strokeStyle = '#2c414b';
+  for (let lon=-25;lon<=45;lon+=5) {
+    ctx.beginPath();
+    ctx.moveTo(...project(lon,27));
+    ctx.lineTo(...project(lon,72));
+    ctx.stroke();
+  }
+  for (let lat=30;lat<=70;lat+=5) {
+    ctx.beginPath();
+    ctx.moveTo(...project(-28,lat));
+    ctx.lineTo(...project(48,lat));
+    ctx.stroke();
+  }
+  countries.forEach(([,polygons],index) => {
+    ctx.beginPath();
+    for (const polygon of polygons) for (const ring of polygon) {
+      ring.forEach(([lon,lat],i) => {
+        const point=project(lon,lat);
+        if (i===0) ctx.moveTo(...point); else ctx.lineTo(...point);
+      });
+      ctx.closePath();
+    }
+    ctx.fillStyle = ['#343f3c','#3a4941','#3d4943'][index%3];
+    ctx.fill('evenodd');
+    ctx.strokeStyle = '#78877a';
+    ctx.stroke();
   });
-  ctx.closePath();
-  ctx.fillStyle = '#303c39';
-  ctx.fill();
-  ctx.strokeStyle = '#596e63';
-  ctx.stroke();
+  ctx.font = '500 10px system-ui';
+  ctx.fillStyle = '#a5b2a6';
+  ctx.textAlign = 'center';
+  for (const [label,lon,lat] of labels) ctx.fillText(label,...project(lon,lat));
+  ctx.textAlign = 'left';
   const routes = new Set();
   for (const visit of Object.values(state.visits)) {
     if (visit.city === visit.home || visit.mode === 'local' || !byId[visit.home] || !byId[visit.city]) continue;
@@ -66,8 +102,10 @@ export function drawMap(canvas, cities, state, home) {
     ctx.fillStyle = '#fff3da';
     ctx.fillText(modes[visit.mode],x,y);
   }
+  const markers=[];
   for (const city of cities.filter(entry=>/^\d+$/.test(entry.id)||entry.id===home||Object.values(state.visits).some(visit=>visit.home===entry.id))) {
     const [x,y] = project(city.lon,city.lat);
+    markers.push({city,x,y});
     const active = unlockable(state,city.id);
     ctx.beginPath();
     if (city.id===home) {
@@ -81,9 +119,14 @@ export function drawMap(canvas, cities, state, home) {
     ctx.fill();
     ctx.font = '600 13px system-ui';
     ctx.fillStyle = '#f0f0ea';
-    const left = city.id === '1' || city.id === '2';
+    const left = city.id === '1' || city.id === '2' || city.id === '4';
     ctx.textAlign = left ? 'right' : 'left';
-    ctx.fillText(city.name+(city.id===home ? ' · HOME' : ''),x+(left ? -10 : 10),y-8);
+    const title=city.name+(city.id===home ? ' · HOME' : '');
+    ctx.lineWidth=4;
+    ctx.strokeStyle='#1a2424';
+    ctx.strokeText(title,x+(left ? -10 : 10),y-8);
+    ctx.fillText(title,x+(left ? -10 : 10),y-8);
   }
   ctx.textAlign = 'left';
+  return markers;
 }
