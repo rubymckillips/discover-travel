@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#151719">
 <title>Discover Travel</title>
-<link rel="stylesheet" href="./style.css?v=field-guide-2">
+<link rel="stylesheet" href="./style.css?v=field-guide-3">
 </head>
 <body>
-<header class="mast"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✳</span> Discover Travel</a><div class="profile-tools"><button id="change-base" type="button" hidden>Change home base</button><button id="profile" type="button" aria-label="Open avatar wardrobe" hidden><span id="mast-avatar" class="traveler"></span></button></div></header>
+<header class="mast"><a class="brand" href="./"><span id="brand-icon" class="brand-mark" aria-hidden="true"></span> Discover Travel</a><div class="profile-tools"><button id="menu" type="button" aria-label="Menu" hidden></button><button id="change-base" type="button" hidden>Change home base</button><button id="profile" type="button" aria-label="Open avatar wardrobe" hidden><span id="mast-avatar" class="traveler"></span></button></div></header>
 <main class="shell">
 <section id="setup" class="setup">
 <form id="home-form" class="panel setup-panel">
-<div class="setup-mark" aria-hidden="true">✳</div>
+
 <h1>Where are you based this semester?</h1>
 <label class="sr-only" for="home">Your home-base city</label>
 <input id="home" type="text" list="home-options" placeholder="Type your city" autocomplete="off" required maxlength="80">
 <datalist id="home-options"></datalist>
-<button class="primary" type="submit">Continue <span aria-hidden="true">→</span></button>
+<fieldset class="form-choice"><legend>Choose a traveler</legend><label><input type="radio" name="avatar-form" value="man" checked> Man</label><label><input type="radio" name="avatar-form" value="woman"> Woman</label></fieldset><button class="primary" type="submit">Continue <span aria-hidden="true">→</span></button>
 <p class="demo-note"><strong>Instructor demo.</strong> Enter <b>Prague</b> to try the app from the city where I’ll be studying.</p>
 </form>
 </section>
 <div id="workspace" hidden>
-<header class="workspace-head"><div><p id="home-tag" class="home-tag"></p><h1 id="screen-title">Plan a day</h1></div><button id="help" type="button" aria-label="Show help for this screen">?</button></header>
+<header class="workspace-head"><div><p id="home-tag" class="home-tag"></p><h1 id="screen-title">Plan a day</h1></div><div class="screen-actions"><button id="open-shop" type="button">Shop</button><button id="help" type="button" aria-label="Show help for this screen">?</button></div></header>
 <nav id="views" class="tabs" aria-label="Travel tools">
 <button type="button" data-view="planner" aria-pressed="true">Plan a day</button>
 <button type="button" data-view="passport" aria-pressed="false">Travel map</button>
@@ -34,25 +34,37 @@
 <h2>What would you like to do?</h2>
 <label class="sr-only" for="prompt">Describe your day</label>
 <textarea id="prompt" rows="5" placeholder="I’m going to Vienna. I’d like modern art and a good lunch, with three hours and €45." required></textarea>
-<label>Destination if your prompt doesn’t specify one<select id="city"></select></label>
-<details><summary>Time and budget</summary><div class="triple"><label>Start<input type="time" id="start" value="10:00" required></label><label>Hours<input type="number" id="hours" min="1" max="16" step=".5" value="5" required></label><label>Budget (€)<input type="number" id="budget" min="0" max="2000" value="65" required></label></div></details>
-<button class="primary" type="submit">Build itinerary <span aria-hidden="true">→</span></button>
+
+<details><summary>Trip settings</summary><label>Fallback destination<select id="city"></select></label><div class="triple"><label>Start<input type="time" id="start" value="10:00" required></label><label>Hours<input type="number" id="hours" min="1" max="16" step=".5" value="5" required></label><label>Budget (€)<input type="number" id="budget" min="0" max="2000" value="65" required></label></div></details>
+<button class="primary" type="submit">Build itinerary <span aria-hidden="true">→</span></button><p id="plan-feedback" role="status" hidden></p>
 </form>
 <div id="answer" hidden><section id="results" class="panel results" aria-live="polite"></section><section id="transport" class="panel transport"></section></div>
 </section>
 <section id="passport" hidden>
 <div class="panel map-panel"><h2>Your travel map</h2><p id="home-label"></p><div class="map-frame"><canvas id="travel-map" width="820" height="460" role="img" aria-label="Map showing your home base, suggested cities and logged routes"></canvas><div class="map-controls" aria-label="Map zoom"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="zoom-reset" type="button">Reset</button></div></div><small class="map-credit"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · Drag to pan · Select a city to plan</small><p class="legend"><span>◈ Home base</span><span>● City to explore</span><span>┄ Logged trip</span></p><div id="map-cities" class="city-actions" aria-label="Plan a day in a city on the map"></div><ul id="routes-log"></ul></div>
 <div class="map-details">
-<div class="panel"><h2>Stamp a place</h2><form id="visit-form" class="controls"><label>City<select id="visit-city" aria-label="City"></select></label><label>Specific place<select id="visit-stop" aria-label="Specific place"></select></label><label>How you arrived from home base<select id="mode"><option value="train">Train</option><option value="flight">Plane</option><option value="coach">Coach</option><option value="car">Car</option><option value="local">Already in this city</option></select></label><button class="primary" type="submit">Stamp passport <span>＋</span></button></form><ul id="visits-log" class="visits"></ul></div>
-<div class="panel" id="wardrobe"><h2>Souvenir shop</h2><div class="avatar-row"><div id="portrait" class="portrait" aria-label="Avatar preview"><div id="shop-avatar" class="traveler"></div></div><div class="avatar-options"><p id="avatar-home"></p><label>Skin tone<select id="avatar"><option value="🧑🏻">Light</option><option value="🧑🏼">Medium light</option><option value="🧑🏽">Medium</option><option value="🧑🏾">Medium dark</option><option value="🧑🏿">Dark</option></select></label><label>Hair<select id="hair"><option value="crop">Short crop</option><option value="wave">Sweep</option><option value="bob">Bob</option></select></label><label>Everyday clothes<select id="clothing"><option value="olive">Olive top</option><option value="ink">Slate top</option><option value="rust">Rust top</option></select></label></div></div><p id="balance"></p><div id="souvenirs" class="souvenirs"></div></div>
+<div class="panel"><h2>Stamp a place</h2><form id="visit-form" class="controls"><label>City<select id="visit-city" aria-label="City"></select></label><label>Specific place<select id="visit-stop" aria-label="Specific place"></select></label><fieldset id="mode" class="mode-picker"><legend>How you arrived</legend><label><input type="radio" name="mode" value="train" checked><span data-icon="train"></span>Train</label><label><input type="radio" name="mode" value="flight"><span data-icon="flight"></span>Plane</label><label><input type="radio" name="mode" value="coach"><span data-icon="coach"></span>Coach</label><label><input type="radio" name="mode" value="car"><span data-icon="car"></span>Car</label><label><input type="radio" name="mode" value="local">Local</label></fieldset><button class="primary" type="submit">Stamp passport <span>＋</span></button></form><ul id="visits-log" class="visits"></ul></div>
+</div></section>
+<section id="shop" hidden class="shop-desk">
+<div class="shop-stage">
+  <aside class="shop-meta"><h2>Traveler wardrobe</h2><p id="avatar-home"></p><p id="balance"></p>
+    <div id="appearance"><button type="button" data-form="man">Man</button><button type="button" data-form="woman">Woman</button></div>
+    <div id="skin-tones" aria-label="Skin tone"></div>
+  </aside>
+  <div id="portrait" class="portrait" aria-label="Full-body avatar preview"><div id="shop-avatar" class="traveler"></div><p id="preview-caption">Select an item to try it on.</p></div>
 </div>
+<nav class="shop-tabs" id="shop-tabs" aria-label="Shop categories">
+<button type="button" data-category="hair">Hair</button><button type="button" data-category="accessories">Accessories</button><button type="button" data-category="clothing">Clothes</button><button type="button" data-category="shirts">City shirts</button>
+</nav>
+<div id="souvenirs" class="souvenirs"></div>
 </section>
 <section id="saved" class="panel saved-panel" hidden><h2>Saved itineraries</h2><div id="saved-list"></div></section>
 </div>
 <p id="passport-status" class="status" role="status" hidden></p>
 </main>
+<dialog id="menu-dialog" class="modal menu-dialog" aria-labelledby="menu-title"><h2 id="menu-title">Field guide</h2><div id="menu-items"></div><form method="dialog"><button class="primary">Close menu</button></form></dialog>
 <dialog id="guide" class="modal" aria-labelledby="guide-title"><form method="dialog"><h2 id="guide-title"></h2><p id="guide-copy"></p><button class="primary" id="dismiss-guide">Got it</button></form></dialog>
 <dialog id="arrival" class="modal arrival" aria-labelledby="arrival-title"><form method="dialog"><h2 id="arrival-title"></h2><p id="arrival-copy"></p><div class="journey" aria-hidden="true"><div class="journey-route"></div><div id="journey-traveler"><span id="journey-mode"></span><span id="arrival-avatar" class="traveler"></span></div></div><button class="primary">Back to my map</button></form></dialog>
-<script type="module" src="./app.mjs?v=field-guide-2"></script>
+<script type="module" src="./app.mjs?v=field-guide-3"></script>
 </body>
 </html>

@@ -48,7 +48,12 @@ const entries = [
     ['Fisherman’s Bastion','history architecture views',55,0,'Look across the Danube from the lower terraces.'],
     ['Hungarian National Gallery','art museum indoors',90,18,'Explore Hungarian art in Buda Castle.'],
     ['Central Market Hall','food market indoors',55,14,'Browse paprika stalls and pause for lunch.'],
-    ['Margaret Island','outdoors quiet',55,0,'Walk the island paths and gardens.']]]
+    ['Margaret Island','outdoors quiet',55,0,'Walk the island paths and gardens.'],
+    ['Hungarian Parliament','history architecture views',55,0,'Walk around Kossuth Square and look back at Parliament from the river. Book separately if you want a tour.'],
+    ['Chain Bridge','architecture outdoors views',30,0,'Cross on foot for views of Castle Hill and the Danube.'],
+    ['St. Stephen’s Basilica','architecture history indoors',45,12,'See the basilica and check dome access for your date.'],
+    ['Heroes’ Square','history architecture outdoors',35,0,'See the Millennium Monument at the entrance to City Park.'],
+    ['Széchenyi Thermal Bath','indoors quiet',120,38,'Leave time for the pools and check ticket availability before going.']]]
 ];
 
 export const cities = entries.map(([name,country,currency,rate,lat,lon,souvenir,icon,stops], index) => ({

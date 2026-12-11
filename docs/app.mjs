@@ -1,9 +1,10 @@
 import {cities} from './cities.mjs';
-import {clock, planDay, connections} from './planner.mjs?v=field-guide-2';
+import {clock, planDay, connections} from './planner.mjs?v=field-guide-3';
 
-import {drawMap, modes, points, pointsPerVisit, purchase, recordVisit, souvenirPrice, unlockable} from './passport.mjs?v=field-guide-2';
+import {drawMap, points, pointsPerVisit, purchase, recordVisit, souvenirPrice, unlockable} from './passport.mjs?v=field-guide-3';
 
-import {renderAvatar, renderSwatch} from './avatar.mjs';
+import {catalog, renderAvatar, renderSwatch} from './avatar.mjs';
+import {icon} from './icons.mjs';
 
 const get = id => document.getElementById(id);
 const escapeText = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -26,15 +27,21 @@ const lookupHome = value => {
   return [...cities,...extraBases].find(city => normalize(city.name)===name) ??
     cities[baseAliases[name]] ?? {id:value,name:value};
 };
-const titles = {planner:'Plan a day',passport:'Travel map',saved:'Saved itineraries'};
+const titles = {planner:'Plan a day',passport:'Travel map',saved:'Saved itineraries',shop:'Souvenir shop'};
 const tips = {
-  planner:'Start with a city and whatever you feel like doing. Try “Vienna, modern art and lunch, three hours under €45.” Build the itinerary, then save it if you’d like to come back.',
-  passport:'The diamond marks your semester home. Choose a city to plan a day there. Once you visit a place, stamp it and select how you got there to draw a route and earn souvenir points.',
-  saved:'Saved plans stay here in this browser. Open any plan to see the original schedule or log a stop when you visit.'
+  planner:'Name your destination and describe what you want to do. You can ask for two days and a half day, set a budget, or mention the stops you want to see. Build the plan, then save it for later.',
+  passport:'The diamond marks your semester home. Drag or zoom the map. Select a city marker or a city button to go to its planner.',
+  stamp:'Choose the city, the specific place you visited, and how you got there. Your first check-in at each place earns points. A first visit to a city adds it to your map and unlocks its shirt.',
+  saved:'Saved plans stay in this browser. Open a plan to revisit the schedule, or remove it when you no longer need it.',
+  shop:'Choose Hair, Accessories, Clothes, or City shirts. Select an item to preview it on your traveler, then equip it or spend points to keep it. You can change your traveler and skin tone for free.'
 };
+const helpNames={...titles,stamp:'Stamp a place'};
+const guideVersion='field-guide-3:';
 let home = null;
 let current = null;
 let view = 'planner';
+let activeTip = 'planner';
+let category = 'clothing';
 let countries = [];
 let markers = [];
 const camera = {zoom:1,x:0,y:0};
@@ -61,6 +68,7 @@ function startWorkspace() {
   get('workspace').hidden = false;
   get('change-base').hidden = false;
   get('profile').hidden = false;
+  get('menu').hidden = false;
   renderAvatar(get('mast-avatar'),passport);
   get('home-tag').textContent = '◈ HOME BASE · '+home.name;
   if (cities[home.id]) get('city').value = home.id;
@@ -72,6 +80,12 @@ get('home-form').addEventListener('submit',event=>{
   const base=get('home').value.trim();
   if (!base) return;
   settings.base=base;
+  const form=document.querySelector('[name="avatar-form"]:checked').value;
+  if (!passport.form || passport.form!==form) {
+    passport.form=form;
+    passport.hair=form==='woman'?'long':'crop';
+    savePassport();
+  }
   settings.seen ??= {};
   saveSettings();
   startWorkspace();
@@ -81,36 +95,58 @@ get('change-base').onclick=()=>{
   get('workspace').hidden=true;
   get('change-base').hidden=true;
   get('profile').hidden=true;
+  get('menu').hidden=true;
+  document.querySelector('[name="avatar-form"][value="'+(passport.form??'man')+'"]').checked=true;
   get('setup').hidden=false;
   get('home').value=settings.base;
   get('home').focus();
 };
 get('help').onclick=()=>showTip(view);
 get('guide').addEventListener('close',()=>{
-  settings.seen[view]=true;
+  settings.seen[guideVersion+activeTip]=true;
   saveSettings();
-  if (view==='planner') get('prompt').focus();
-  else if (view==='passport' && get('profile').dataset.wardrobe) {
-    delete get('profile').dataset.wardrobe;
-    get('wardrobe').scrollIntoView({block:'start'});
-  }
+  if (activeTip==='passport' && view==='passport' && !settings.seen[guideVersion+'stamp']) showTip('stamp');
+  if (activeTip==='planner' && view==='planner') get('prompt').focus();
 });
-get('profile').onclick=()=>{
-  showView('passport');
-  if (get('guide').open) get('profile').dataset.wardrobe='yes';
-  else get('wardrobe').scrollIntoView({block:'start'});
+get('profile').onclick=()=>showView('shop');
+get('open-shop').onclick=()=>showView('shop');
+get('brand-icon').innerHTML=icon('compass');
+get('menu').innerHTML=icon('menu');
+get('open-shop').innerHTML=icon('shop')+' Shop';
+get('menu').onclick=()=>get('menu-dialog').showModal();
+get('menu-items').innerHTML=Object.entries(tips).map(([key,description])=>
+  '<article><b>'+helpNames[key]+'</b><p>'+description+'</p><button type="button" data-tip="'+key+'">Show tip</button></article>').join('');
+get('menu-items').onclick=event=>{
+  const key=event.target.dataset.tip;
+  if (!key) return;
+  get('menu-dialog').close();
+  showTip(key);
 };
+for (const element of document.querySelectorAll('[data-icon]')) element.innerHTML=icon(element.dataset.icon);
 get('trip-form').addEventListener('submit', event => {
   event.preventDefault();
   const prompt = get('prompt').value.trim();
   if (!prompt) return;
-  const named = cities.find(city => new RegExp('(?:^|[^a-z])'+normalize(city.name)+'(?:$|[^a-z])').test(normalize(prompt)));
+  const text=normalize(prompt);
+  const matches=cities.map(city=>({city,index:text.search(new RegExp('(?:^|[^a-z])'+normalize(city.name)+'(?:$|[^a-z])'))})).filter(match=>match.index>=0);
+  const destination=matches.find(({city})=>new RegExp('(?:going|traveling|travelling|trip|heading) to '+normalize(city.name)+'(?:$|[^a-z])').test(text));
+  const named=(destination??matches.sort((a,b)=>a.index-b.index)[0])?.city;
   if (named) get('city').value=named.id;
   current = {
     city:get('city').value, prompt, start:get('start').value || '10:00',
     minutes:Number(get('hours').value)*60, budget:Number(get('budget').value)
   };
-  render();
+  try {
+    render();
+    get('plan-feedback').hidden=false;
+    get('plan-feedback').textContent='Itinerary for '+cities[current.city].name+' is ready to review.';
+    get('results').focus({preventScroll:true});
+    get('answer').scrollIntoView({block:'start'});
+  } catch (error) {
+    get('plan-feedback').hidden=false;
+    get('plan-feedback').textContent='The itinerary could not load. Please check your trip settings and try again.';
+    console.error(error);
+  }
 });
 
 function render() {
@@ -120,18 +156,19 @@ function render() {
   get('visit-city').value = city.id;
   updateStops();
   const day = planDay(city, current);
+  get('results').tabIndex=-1;
   get('results').innerHTML = '<p class="eyebrow">'+city.country+' · YOUR DAY</p><h2>'+city.name+'</h2>'+
-    (day.itinerary.length ? '<p class="summary">'+day.itinerary.length+' stops · '+Math.floor(day.elapsed/60)+'h '+day.elapsed%60+'m · est. '+new Intl.NumberFormat(undefined,{style:'currency',currency:city.currency,maximumFractionDigits:0}).format(day.cost*city.rate)+'</p>'+
+    (day.itinerary.length ? '<p class="summary">'+day.itinerary.length+' stops · '+(day.days>1?day.days+' days · ':'')+Math.floor(day.elapsed/60)+'h '+day.elapsed%60+'m · est. '+new Intl.NumberFormat(undefined,{style:'currency',currency:city.currency,maximumFractionDigits:0}).format(day.cost*city.rate)+'</p>'+
     (day.wanted.length ? '<p class="matched">Matched interests: '+day.wanted.join(', ')+'</p>' : '')+
-    '<ol class="timeline">'+day.itinerary.map(stop => '<li><time>'+clock(stop.at)+'</time><div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(stop.name+' '+city.name)+'">'+stop.name+' ↗</a><p>'+stop.description+'</p><small>'+stop.minutes+' min on site'+(stop.transfer ? ' · Allow '+stop.transfer+' min from prior stop' : '')+'</small><br><button type="button" class="log-stop" data-stop="'+stop.id+'">Log this stop</button></div></li>').join('')+'</ol><small>Check opening hours, tickets and directions for your date. Transfer times and prices are planning estimates.</small><p><button type="button" id="save-plan">Save itinerary</button></p>'
+    '<ol class="timeline">'+day.itinerary.map((stop,index) => (day.days>1 && day.itinerary[index-1]?.day!==stop.day ? '<li class="day-divider">Day '+stop.day+(day.halfDay&&day.days===stop.day?' · Half day before departure':'')+'</li>' : '')+'<li><time>'+clock(stop.at)+'</time><div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(stop.name+' '+city.name)+'">'+stop.name+' ↗</a><p>'+stop.description+'</p><small>'+stop.minutes+' min on site'+(stop.transfer ? ' · Allow '+stop.transfer+' min from prior stop' : '')+'</small><br><button type="button" class="log-stop" data-stop="'+stop.id+'">Log this stop</button></div></li>').join('')+'</ol><small>Check opening hours, tickets and directions for your date. Transfer times and prices are planning estimates.</small><p><button type="button" id="save-plan">Save itinerary</button></p>'
     : '<p>No stops fit these limits. Try more time, a larger budget, or a different preference.</p>');
   const routes = connections(home,city);
   get('transport').innerHTML = '<h3>'+ (routes.length ? escapeText(home.name)+' → '+city.name : 'Getting around '+city.name)+'</h3>'+
-    (routes.length ? '<p>Start with '+routes[0].name.toLowerCase()+' for convenience and compare coach fares for a lower price. Check date-specific availability.</p><div class="routes">'+routes.map(route => '<a target="_blank" rel="noopener" href="'+route.url+'"><b>'+route.icon+' '+route.name+' ↗</b><small>'+route.note+'</small></a>').join('')+'</div>'
+    (routes.length ? '<p>Start with '+routes[0].name.toLowerCase()+' for convenience and compare coach fares for a lower price. Check date-specific availability.</p><div class="routes">'+routes.map(route => '<a target="_blank" rel="noopener" href="'+route.url+'"><b>'+icon(route.icon)+' '+route.name+' ↗</b><small>'+route.note+'</small></a>').join('')+'</div>'
     : '<p>You’re planning a day in your home city. Use the stop links to check local directions.</p>');
 }
 
-const passport = {visits:{}, owned:[], equipped:null, avatar:'🧑🏻', hair:'crop', clothing:'olive'};
+const passport = {visits:{}, owned:[], equipped:null, avatar:'🧑🏻', hair:'crop', clothing:'olive', accessories:'plain'};
 try {
   const saved = JSON.parse(localStorage.getItem('discover-passport'));
   if (saved && Array.isArray(saved.owned) && saved.visits) Object.assign(passport,saved);
@@ -157,18 +194,22 @@ function savePassport() {
   }
 }
 
+const chosenMode=()=>document.querySelector('[name="mode"]:checked').value;
+const chooseMode=mode=>{document.querySelector('[name="mode"][value="'+mode+'"]').checked=true;};
+
 function updateStops() {
   const city = cities[get('visit-city').value] ?? cities[0];
   const chosen=get('visit-stop').value;
   get('visit-stop').innerHTML = city.stops.map(stop => '<option value="'+stop.id+'">'+stop.name+'</option>').join('');
   if (city.stops.some(stop=>stop.id===chosen)) get('visit-stop').value=chosen;
-  if (city.id===home?.id) get('mode').value='local';
-  else if (get('mode').value==='local') get('mode').value='train';
+  if (city.id===home?.id) chooseMode('local');
+  else if (chosenMode()==='local') chooseMode('train');
 }
 
 function showTip(selected) {
   get('guide-copy').textContent=tips[selected];
-  get('guide-title').textContent=titles[selected];
+  activeTip=selected;
+  get('guide-title').textContent=helpNames[selected];
   if (!get('guide').open) get('guide').showModal();
 }
 
@@ -179,10 +220,13 @@ function showView(selected) {
     button.setAttribute('aria-pressed',active);
     get(button.dataset.view).hidden=!active;
   }
+  get('shop').hidden=selected!=='shop';
+  get('open-shop').setAttribute('aria-pressed',selected==='shop');
   get('screen-title').textContent=titles[selected];
-  if (!settings.seen[selected]) showTip(selected);
+  if (!settings.seen[guideVersion+selected]) showTip(selected);
   if (selected==='passport') { updateStops(); renderPassport(); }
   if (selected==='saved') renderSaved();
+  if (selected==='shop') renderShop();
 }
 
 function renderSaved() {
@@ -225,11 +269,6 @@ function renderSaved() {
 
 function renderPassport() {
   get('home-label').textContent = 'Home base · '+home.name+(Number.isFinite(home.lat) ? '' : ' (outside the plotted map locations)');
-  get('avatar-home').textContent = 'Based in '+home.name;
-  for (const key of ['avatar','hair','clothing']) get(key).value=passport[key];
-  renderAvatar(get('shop-avatar'),passport,preview ?? passport.equipped);
-  renderAvatar(get('mast-avatar'),passport);
-  get('balance').textContent = points(passport)+' points available · '+pointsPerVisit+' per new place';
   const visits = Object.entries(passport.visits);
   get('visits-log').innerHTML = visits.map(([id, visit]) => {
     const city = cities[visit.city];
@@ -237,23 +276,47 @@ function renderPassport() {
     return stop ? '<li><b>'+stop.name+'</b><span>'+city.name+'</span></li>' : '';
   }).join('');
   const routes = new Set(visits.map(([,v]) => v.home !== v.city && v.mode !== 'local' && cities[v.city] ?
-    modes[v.mode]+' '+lookupHome(String(v.origin ?? cities[v.home]?.name ?? v.home)).name+' → '+cities[v.city].name+' · '+v.mode : '').filter(Boolean));
+    ({train:'Train',flight:'Plane',coach:'Coach',car:'Car'}[v.mode]??'Trip')+' · '+lookupHome(String(v.origin ?? cities[v.home]?.name ?? v.home)).name+' → '+cities[v.city].name+' · '+v.mode : '').filter(Boolean));
   get('routes-log').replaceChildren(...[...routes].map(route=>{
     const item=document.createElement('li');
     item.textContent=route;
     return item;
   }));
-  get('souvenirs').innerHTML = cities.map(city => {
-    const owned = passport.owned.includes(city.id);
-    const available = unlockable(passport,city.id);
-    const equipped = passport.equipped === city.id;
-    return '<article><div class="garment" data-swatch="'+city.id+'"></div><b>I ♥ '+city.name+' shirt</b><small>'+city.souvenir+' collection</small>'+
-      (available ? '<button type="button" data-preview="'+city.id+'" aria-pressed="'+(preview===city.id)+'">Try on</button>'+
-      '<button type="button" data-buy="'+city.id+'" '+(equipped||(!owned&&points(passport)<souvenirPrice) ? 'disabled' : '')+'>'+
-      (equipped ? 'Equipped' : owned ? 'Equip' : souvenirPrice+' points')+'</button>' : '<small class="locked">Log a stop to unlock</small>')+'</article>';
-  }).join('');
-  for (const item of document.querySelectorAll('[data-swatch]')) renderSwatch(item,item.dataset.swatch);
   renderMap();
+}
+
+const tones=['🧑🏻','🧑🏼','🧑🏽','🧑🏾','🧑🏿'];
+get('skin-tones').innerHTML=['#efc2a7','#dba78b','#b98064','#916149','#674635'].map((color,index)=>
+  '<button type="button" data-tone="'+index+'" aria-label="Skin tone '+(index+1)+'" style="--tone:'+color+'"></button>').join('');
+
+function renderShop() {
+  get('avatar-home').textContent='Based in '+home.name;
+  get('balance').textContent=points(passport)+' points available';
+  const shown={...passport};
+  if (preview) {
+    if (preview.category==='shirts') shown.equipped=preview.id;
+    else {
+      shown[preview.category]=preview.id;
+      if (preview.category==='clothing') shown.equipped=null;
+    }
+  }
+  renderAvatar(get('shop-avatar'),shown);
+  renderAvatar(get('mast-avatar'),passport);
+  get('preview-caption').textContent=preview ? 'Trying on '+preview.name : 'Select an item to preview it.';
+  for (const button of document.querySelectorAll('[data-form]')) button.setAttribute('aria-pressed',button.dataset.form===(passport.form??'man'));
+  for (const button of document.querySelectorAll('[data-tone]')) button.setAttribute('aria-pressed',tones[button.dataset.tone]===passport.avatar);
+  for (const button of document.querySelectorAll('[data-category]')) button.setAttribute('aria-pressed',button.dataset.category===category);
+  const shirts=category==='shirts';
+  const items=shirts ? cities.map(city=>({id:city.id,name:'I ♥ '+city.name,detail:city.country+' · city edition'})) : catalog[category];
+  get('souvenirs').innerHTML=items.map(item=>{
+    const available=!shirts||unlockable(passport,item.id);
+    const owned=!shirts||passport.owned.includes(item.id);
+    const equipped=shirts?passport.equipped===item.id:passport[category]===item.id && (category!=='clothing'||passport.equipped===null);
+    return '<article><div class="garment" data-swatch="'+item.id+'"></div><div><b>'+item.name+'</b><small>'+item.detail+'</small>'+
+      (available?'<button class="preview-link" type="button" data-preview="'+item.id+'" aria-pressed="'+(preview?.id===item.id&&preview.category===category)+'">Try on</button>':'<small>Stamp a place to unlock</small>')+'</div>'+
+      (available?'<button type="button" data-buy="'+item.id+'" '+(equipped||(!owned&&points(passport)<souvenirPrice)?'disabled':'')+'>'+(equipped?'Equipped':owned?'Equip':souvenirPrice+' points')+'</button>':'')+'</article>';
+  }).join('');
+  for (const item of document.querySelectorAll('[data-swatch]')) renderSwatch(item,item.dataset.swatch,category);
 }
 
 function renderMap() {
@@ -321,7 +384,7 @@ get('results').addEventListener('click',event => {
   updateStops();
   get('visit-stop').value = id;
   showView('passport');
-  get('mode').focus();
+  if (!get('guide').open) document.querySelector('[name="mode"]:checked').focus();
 });
 get('visit-city').addEventListener('change',updateStops);
 get('visit-form').addEventListener('submit',event => {
@@ -330,7 +393,7 @@ get('visit-form').addEventListener('submit',event => {
   const stop = city.stops.find(item=>item.id===get('visit-stop').value);
   if (!stop) return;
   const firstCity=!unlockable(passport,city.id);
-  const mode=home.id===city.id?'local':get('mode').value;
+  const mode=home.id===city.id?'local':chosenMode();
   if (!recordVisit(passport,stop,city.id,home.id,mode)) {
     status('This stop is already stamped.');
     return;
@@ -341,29 +404,47 @@ get('visit-form').addEventListener('submit',event => {
   if (firstCity) {
     get('arrival-title').textContent='Arrived in '+city.name;
     get('arrival-copy').textContent=(mode==='local' ? city.name : home.name+' → '+city.name+' · '+({flight:'Plane',train:'Train',coach:'Coach',car:'Car'}[mode]))+' · +'+pointsPerVisit+' points';
-    get('journey-mode').textContent=modes[mode];
+    get('journey-mode').innerHTML=icon(mode);
     renderAvatar(get('arrival-avatar'),passport);
     get('arrival').dataset.mode=mode;
     get('arrival').showModal();
   }
 });
-for (const key of ['avatar','hair','clothing']) get(key).addEventListener('change',()=> {
-  passport[key]=get(key).value;
-  if (key==='clothing') { passport.equipped=null; preview=null; }
+get('appearance').onclick=event=>{
+  if (!event.target.dataset.form) return;
+  passport.form=event.target.dataset.form;
   savePassport();
-  renderPassport();
-});
-get('souvenirs').addEventListener('click',event => {
-  const {buy,preview: item} = event.target.dataset;
-  if (item !== undefined) {
-    preview = preview===item ? null : item;
-  } else if (buy !== undefined) {
-    if (passport.owned.includes(buy)) passport.equipped = buy;
-    else if (!purchase(passport,buy)) return;
-    preview = null;
-    if (savePassport()) status('I ♥ '+cities[buy].name+' shirt equipped.');
+  renderShop();
+};
+get('skin-tones').onclick=event=>{
+  if (event.target.dataset.tone===undefined) return;
+  passport.avatar=tones[event.target.dataset.tone];
+  savePassport();
+  renderShop();
+};
+get('shop-tabs').onclick=event=>{
+  if (!event.target.dataset.category) return;
+  category=event.target.dataset.category;
+  preview=null;
+  renderShop();
+};
+get('souvenirs').addEventListener('click',event=>{
+  const {buy,preview:item}=event.target.dataset;
+  if (item!==undefined) {
+    const name=category==='shirts'?'I ♥ '+cities[item].name:catalog[category].find(entry=>entry.id===item).name;
+    preview=preview?.id===item&&preview.category===category?null:{id:item,category,name};
+  } else if (buy!==undefined) {
+    if (category==='shirts') {
+      if (passport.owned.includes(buy)) passport.equipped=buy;
+      else if (!purchase(passport,buy)) return;
+    } else {
+      passport[category]=buy;
+      if (category==='clothing') passport.equipped=null;
+    }
+    preview=null;
+    if (savePassport()) status('Traveler updated.');
   } else return;
-  renderPassport();
+  renderShop();
 });
 
 get('map-cities').addEventListener('click',event=>goToCity(cities[event.target.dataset.city]));

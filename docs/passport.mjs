@@ -1,4 +1,4 @@
-export const modes = {train:'🚆',flight:'✈',coach:'🚌',car:'🚗',local:'•'};
+export const modes = {train:'Train',flight:'Plane',coach:'Coach',car:'Car',local:'Local'};
 export const pointsPerVisit = 20;
 export const souvenirPrice = 20;
 
@@ -95,12 +95,28 @@ export function drawMap(canvas, cities, state, home, countries, camera) {
     ctx.quadraticCurveTo(x,y-14,x2,y2);
     ctx.setLineDash([4,6]);
     ctx.lineWidth = 2;
-    ctx.strokeStyle = '#d55243';
+    ctx.strokeStyle = '#a5a4e1';
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.font = '17px system-ui';
-    ctx.fillStyle = '#fff3da';
-    ctx.fillText(modes[visit.mode],x,y);
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.fillStyle='#222b42';
+    ctx.beginPath();
+    ctx.arc(0,0,10,0,Math.PI*2);
+    ctx.fill();
+    ctx.strokeStyle='#e1e1fa';
+    ctx.lineWidth=1.3;
+    ctx.beginPath();
+    if (visit.mode==='flight') {
+      ctx.moveTo(-6,2);ctx.lineTo(6,-5);ctx.lineTo(2,6);ctx.lineTo(0,1);ctx.closePath();
+    } else {
+      ctx.rect(-5,-5,10,9);
+      ctx.moveTo(-5,0);ctx.lineTo(5,0);
+      ctx.moveTo(-3,4);ctx.lineTo(-4,7);
+      ctx.moveTo(3,4);ctx.lineTo(4,7);
+    }
+    ctx.stroke();
+    ctx.restore();
   }
   const markers=[];
   for (const city of cities.filter(entry=>/^\d+$/.test(entry.id)||entry.id===home||Object.values(state.visits).some(visit=>visit.home===entry.id))) {
@@ -115,7 +131,7 @@ export function drawMap(canvas, cities, state, home, countries, camera) {
       ctx.lineTo(x-9,y);
       ctx.closePath();
     } else ctx.arc(x,y,4,0,Math.PI*2);
-    ctx.fillStyle = city.id===home ? '#c9e19b' : active ? '#ef796c' : '#a9b9ae';
+    ctx.fillStyle = city.id===home ? '#c7b9ef' : active ? '#9d9ce1' : '#a9b9ae';
     ctx.fill();
     ctx.font = '600 13px system-ui';
     ctx.fillStyle = '#f0f0ea';
