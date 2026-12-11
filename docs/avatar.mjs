@@ -15,7 +15,16 @@ export const catalog = {
     {id:'plain',name:'No accessory',detail:'Use the original outfit',color:'#8994ab'},
     {id:'glasses',name:'Round glasses',detail:'Thin silver frames',color:'#b7bdcf'},
     {id:'bag',name:'Crossbody bag',detail:'Canvas strap and front pocket',color:'#a4a5bc'},
-    {id:'cap',name:'Rail cap',detail:'A short-brim travel cap',color:'#78859f'}
+    {id:'cap',name:'Rail cap',detail:'Indigo twill and a short brim',color:'#78859f'},
+    {id:'scarf',name:'Station scarf',detail:'Terracotta wool with woven bands',color:'#b26b66'},
+    {id:'camera',name:'Pocket camera',detail:'Silver compact with a teal strap',color:'#7fb6b0'},
+    {id:'sunglasses',name:'Amber sunglasses',detail:'Honey frames with smoked lenses',color:'#cf9b58'}
+  ],
+  jewelry:[
+    {id:'plain',name:'No jewelry',detail:'Keep your current outfit',color:'#8994ab'},
+    {id:'hoops',name:'Gold hoop earrings',detail:'Polished gold with a warm highlight',color:'#e0b868'},
+    {id:'pearls',name:'Pearl necklace',detail:'Cream pearls on a short strand',color:'#ede3d0'},
+    {id:'pendant',name:'Blue glass pendant',detail:'Faceted teal glass on a fine chain',color:'#71bec3'}
   ]
 };
 const skins={'🧑🏻':'#efc2a7','🧑🏼':'#dba78b','🧑🏽':'#b98064','🧑🏾':'#916149','🧑🏿':'#674635'};
@@ -45,7 +54,15 @@ export function renderAvatar(target, state) {
     glasses:'<g stroke="#d8ece8" stroke-width="1.65" fill="#e0f6fa" fill-opacity=".12"><circle cx="54" cy="48" r="6"/><circle cx="74" cy="48" r="6"/><path d="M60 48h8m-20 0h-4m36 0h4" fill="none"/></g>',
     bag:line('m43 86 44 47','#30384d',5)+'<path d="M76 123h19v23H76z" rx="3" fill="#a6a8c2" stroke="#41465e"/>'+line('M80 130h11m-11 5h7','#505773',1.4),
     cap:'<path d="M40 34V23l11-9h21l14 10v11Zm33 0h19l-6 6H73" fill="#718597" stroke="#293548" stroke-width="2"/>'
+    ,scarf:'<path d="m53 73 21-1 6 10-12 4 7 22-8 3-9-26-12-4Z" fill="#b26b66" stroke="#592f42" stroke-width="1.5"/>'+line('m51 79 24-3m-6 24 4-1m-3 6 5-2','#efb292',1.4),
+    camera:line('m46 86 24 35m12-38-13 36','#6eb4b0',2)+'<rect x="56" y="112" width="26" height="16" rx="2" fill="#bac8cf" stroke="#284854"/><circle cx="69" cy="121" r="5" fill="#405371" stroke="#40515a"/>',
+    sunglasses:'<path d="M45 44h15l3 3h3l3-3h15l-2 11H70l-3-5h-6l-3 5H47Z" fill="#3c3447" stroke="#d9a15b" stroke-width="1.7"/>'
   }[state.accessories]??'';
+  const jewelry={
+    hoops:'<g fill="none" stroke="#edc771" stroke-width="2"><ellipse cx="39" cy="58" rx="3.4" ry="5.4"/><ellipse cx="89" cy="58" rx="3.4" ry="5.4"/></g>',
+    pearls:'<path d="M55 81q9 12 18 0" stroke="#f2e0ca" stroke-width="3.2" stroke-dasharray="1 2.6" fill="none" stroke-linecap="round"/>',
+    pendant:'<path d="m54 80 10 13 10-13" fill="none" stroke="#e0c281"/><path d="m64 89 4 5-4 5-4-5Z" fill="#79c9cc" stroke="#3b7183"/>'
+  }[state.jewelry]??'';
   const face=woman?'M43 34Q50 24 64 25t22 11l-3 20q-3 12-19 19-14-5-19-16Z':'M44 33l10-9h20l11 10v22L76 71H53L44 57Z';
   const body=woman?'M45 85l13-7h12l13 7 14 8-6 20-9-3-4 13 8 15H42l8-15-4-13-9 3-6-20Z':'M45 83l13-5h12l13 5 18 9-8 21-10-5 1 30H44l1-30-10 5-8-21Z';
   const pants=woman?'M45 134h38l-2 41-3 24H65l-1-44-2 44H49l-4-25Z':'M43 133h42l-1 66H68l-4-45-4 45H44Z';
@@ -58,12 +75,15 @@ export function renderAvatar(target, state) {
     '<path d="M57 67h14v14l-7 6-7-6Z" fill="'+skin+'"/>'+
     '<path d="M44 46q-9-5-8 4 0 7 9 6m39-10q9-5 8 4 0 7-9 6" fill="'+skin+'"/>'+
     '<path d="'+face+'" fill="'+skin+'"/><path d="'+(cut[state.hair]??cut.crop)+'" fill="'+hair+'"/></g>'+
+    '<path d="M46 139h7l-2 38-1 20h-4Zm27 4h8l-1 29-4 25h-4Z" fill="#7892a7" opacity=".32"/>'+
+    '<path d="m47 35 7-8 10-2 9 3-10 4-11 16-4 5Z" fill="#f4d7c4" opacity=".28"/>'+
+    '<path d="m48 88 5-4 8 5-9 7-3 35h-5l1-22Z" fill="#f6e9d6" opacity=".18"/>'+
     '<path d="M47 181l3 14m29-14-2 14M53 140l-4 11m26-11 4 11M39 208h21m8 0h21" stroke="#29394e" stroke-width="1.5" fill="none"/>'+
     '<path d="M49 43l8-2m14 0 8 2" stroke="'+hair+'" stroke-width="1.6" fill="none"/>'+
     '<path d="M52 48h4m16 0h4m-13 1-2 8 4 1m-7 5q6 5 12 0" stroke="#573e39" fill="none" stroke-width="1.45" stroke-linecap="round"/>'+
     (woman?'<circle cx="42" cy="55" r="1.8" fill="#e2eee3"/><circle cx="86" cy="55" r="1.8" fill="#e2eee3"/>':'')+
     line('M46 97l-7 12m43-12 7 12M47 135h34',souvenir?'#627581':'#29394e',1.35)+
-    (souvenir?'<g text-anchor="middle" fill="#192b3b" font-family="system-ui,sans-serif" font-weight="800"><text x="64" y="108" font-size="12">I ♥</text><text x="64" y="118" font-size="9"'+(city.length>5?' textLength="34" lengthAdjust="spacingAndGlyphs"':'')+'>'+city+'</text></g>':jersey)+accessory,'0 0 128 222');
+    (souvenir?'<g text-anchor="middle" fill="#192b3b" font-family="system-ui,sans-serif" font-weight="800"><text x="64" y="108" font-size="12">I ♥</text><text x="64" y="118" font-size="9"'+(city.length>5?' textLength="34" lengthAdjust="spacingAndGlyphs"':'')+'>'+city+'</text></g>':jersey)+accessory+jewelry,'0 0 128 222');
 }
 export function renderSwatch(target, id, category='shirts') {
   if(category==='shirts'){
@@ -77,7 +97,18 @@ export function renderSwatch(target, id, category='shirts') {
   } else if(category==='clothing') {
     target.innerHTML=art('<path d="'+shirt+'" fill="'+item.color+'" stroke="#313950" stroke-width="2"/>'+line(id==='olive'?'M32 15v40m-8-17h5m6 0h5':id==='rust'?'M32 15v41m-9-22h6v7h-6zm12 0h6v7h-6z':'M24 52h16m-12-35h8','#30364f',1.6));
   } else {
-    const shape={glasses:'M8 27h6m17 2h5m14-2h6M13 30q0-8 9-8t9 8q0 8-9 8t-9-8Zm22 0q0-8 9-8t9 8q0 8-9 8t-9-8Z',bag:'M16 31 42 11m-21 9h23v30H21zm4 17h15',cap:'M13 36V25l8-9h19l10 12v8Zm25 0h17l-4 5H36',plain:'M19 32h26'}[id];
-    target.innerHTML=art(line(shape,item.color,3));
+    const shapes={
+      plain:line('M19 32h26','#a7b6be',2),
+      glasses:'<g fill="#648aa5" fill-opacity=".35" stroke="#c2d0e1" stroke-width="3"><circle cx="20" cy="32" r="10"/><circle cx="44" cy="32" r="10"/><path d="M30 30q2-4 4 0m-24-2-6-2m50 2 6-2" fill="none"/></g>'+line('m15 29 5-4m19 4 5-4','#def5f4',1.4),
+      bag:'<path d="M17 31Q20 12 44 8l2 6q-18 5-23 21" fill="#7b8f9c"/><rect x="14" y="26" width="36" height="29" rx="7" fill="#aea1bc" stroke="#443955" stroke-width="2"/><path d="M14 34h36v7H14Z" fill="#7c7197"/><rect x="27" y="37" width="10" height="7" rx="2" fill="#e2c581"/>'+line('M21 49h21','#675779',1.5),
+      cap:'<path d="M10 36V25l8-9h20l10 11v9Z" fill="#5b7c9c" stroke="#273b62" stroke-width="2"/><path d="M11 33h38l9 6-5 4H36l-7-6H10Z" fill="#42627d"/>'+line('M13 31h32m-24-12-5 9','#adc3d8',1.4),
+      scarf:'<path d="M18 13q14-8 27 3l-6 12 7 23-9 4-10-24-7-2-3 19-10-2 6-29Z" fill="#b96462" stroke="#69374c" stroke-width="2"/>'+line('m15 22 23-8m-19 13 21-6m-6 19 8-3m-6 9 8-3m-30-9 6 1','#ebb28e',2),
+      camera:'<path d="M9 23h13l4-6h14l4 6h11v26H9Z" fill="#aebfcb" stroke="#2c4e62" stroke-width="2"/><path d="M9 28h46v16H9Z" fill="#4a798c"/><circle cx="33" cy="36" r="10" fill="#203452" stroke="#c5d8dc" stroke-width="2"/><circle cx="33" cy="36" r="5" fill="#80b7c4"/><rect x="44" y="25" width="6" height="4" fill="#edca86"/>',
+      sunglasses:'<path d="M5 22h21l6 4 6-4h21l-3 17H39l-6-9h-3l-6 9H8Z" fill="#3f3850" stroke="#dba95f" stroke-width="3"/>'+line('m11 27 10-2m20 2 10-2','#c8a0a8',1.6),
+      hoops:'<g fill="none" stroke="#c89745" stroke-width="5"><ellipse cx="20" cy="33" rx="10" ry="17"/><ellipse cx="44" cy="33" rx="10" ry="17"/></g><path d="M15 21q-8 10-2 20m26-20q-8 10-2 20" stroke="#ffe0a3" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="20" cy="16" r="3" fill="#f3d78f"/><circle cx="44" cy="16" r="3" fill="#f3d78f"/>',
+      pearls:'<path d="M12 14q-2 27 20 34 22-7 20-34" fill="none" stroke="#a59a9d" stroke-width="1.3"/>'+[[12,17],[14,25],[17,33],[23,40],[32,45],[41,40],[47,33],[50,25],[52,17]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3.8" fill="#f3e6d1" stroke="#ab91a0" stroke-width=".9"/>').join(''),
+      pendant:line('M12 12q4 22 20 30 16-8 20-30','#ddb976',2)+'<path d="m32 35 9 10-9 12-9-12Z" fill="#5faab0" stroke="#294e66" stroke-width="1.7"/><path d="m32 37 4 8-4 9-4-9Z" fill="#b1e3d4"/>'
+    };
+    target.innerHTML=art(shapes[id]);
   }
 }

@@ -1,3 +1,5 @@
+import {convert} from './money.mjs';
+
 const interests = {
   art: /art|paint|gallery|design|monet|sketch/,
   museum: /museum|exhibit/,
@@ -14,7 +16,10 @@ const interests = {
 export function planDay(city, {prompt, minutes, budget, start}) {
   const quantities = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
   const words = prompt.toLowerCase().replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)(?=\s+(?:hours?|minutes?)\b)/g, word=>quantities[word]);
-  const costMatch = words.match(/(?:under|less than|budget(?: of)?)\s*(?:€|eur\s*)?(\d+)\s*(?:euros?|eur|€)?/);
+  const costMatch = words.match(/(?:under|less than|budget(?: of)?|up to)\s*(\$|€|usd\s*|eur\s*)?(\d+(?:\.\d+)?)\s*(usd|dollars?|eur|euros?|czk|koruna|chf|pln|huf|€)?/);
+  const units = {'$':'USD','€':'EUR',usd:'USD',dollar:'USD',dollars:'USD',eur:'EUR',euro:'EUR',euros:'EUR',czk:'CZK',koruna:'CZK',chf:'CHF',pln:'PLN',huf:'HUF'};
+  const promptCurrency=units[(costMatch?.[1]??costMatch?.[3]??'usd').trim()];
+  const promptLimit=costMatch ? convert(Number(costMatch[2]),promptCurrency,'EUR') : Infinity;
   const timeMatch = words.match(/\b(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?)\b/);
   const dayMatch = words.match(/\b(\d+|one|two|three|four|five|six|seven)\s+(?:full\s+)?days?\b/);
   const fullDays = dayMatch ? Math.min(7, Number(dayMatch[1]) || quantities[dayMatch[1]]) : 1;
@@ -22,7 +27,7 @@ export function planDay(city, {prompt, minutes, budget, start}) {
   const blocks = Array.from({length:fullDays},()=>minutes);
   if (halfDay && dayMatch) blocks.push(Math.min(minutes,150));
   else if (halfDay) blocks[0]=Math.min(minutes,180);
-  const limit = Math.min(budget * blocks.length, costMatch ? Number(costMatch[1]) : Infinity);
+  const limit = Math.min(convert(budget, 'USD', 'EUR') * blocks.length, promptLimit);
   if (timeMatch) blocks[0] = Math.min(blocks[0],Number(timeMatch[1]) * (/^h/.test(timeMatch[2]) ? 60 : 1));
   const wanted = Object.keys(interests).filter(key => interests[key].test(words));
   const exclusions = Object.keys(interests).filter(key => new RegExp('(?:no |skip |avoid )' + key).test(words));
@@ -42,7 +47,7 @@ export function planDay(city, {prompt, minutes, budget, start}) {
       if (count>=target) break;
       const {stop}=entry;
       const transfer=count ? 25 : 0;
-      if (elapsed+transfer+stop.minutes>duration || cost+stop.cost>limit) continue;
+      if (elapsed+transfer+stop.minutes>duration || cost+stop.cost>limit+1e-8) continue;
       elapsed+=transfer;
       itinerary.push({...stop,day:day+1,at:hour*60+minute+elapsed,transfer});
       elapsed+=stop.minutes;

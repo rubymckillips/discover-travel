@@ -10,3 +10,12 @@ const paths = {
   close:'<path d="m6 6 12 12M18 6 6 18"/>'
 };
 export const icon = name => '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]??paths.compass)+'</svg>';
+
+const transport = {
+  train:'<path fill="#326499" d="M11 2h10a5 5 0 0 1 5 5v15a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V7a5 5 0 0 1 5-5Z"/><path fill="#bfe4ef" d="M9 8h6v8H9zm8 0h6v8h-6z"/><path stroke="#f3c770" stroke-width="2" d="M7 19h18"/><path stroke="#95a7b6" stroke-width="2" d="m11 25-4 5m14-5 4 5"/><circle cx="11" cy="22" r="1.3" fill="#f8e1a4"/><circle cx="21" cy="22" r="1.3" fill="#f8e1a4"/>',
+  flight:'<path fill="#9b81de" d="m29 4-9 13 2 10-3 2-4-8-4 3-1 5-2 1-2-5-5-3 2-2 6 1 4-5-10-5 3-3 11 3 8-8q4-3 4 1Z"/><path fill="#d9caf3" d="m28 4-9 12-4 3-3-4 13-12Z"/><path stroke="#d4edff" stroke-width="1.4" d="m2 28 3-3m8 4 2-3"/>',
+  coach:'<rect x="3" y="5" width="26" height="20" rx="5" fill="#bf6951"/><path d="M6 8h17l3 4v5H6Z" fill="#c6e0e5"/><path stroke="#708d99" d="M12 8v9m6-9v9"/><path stroke="#f2b46d" stroke-width="2" d="M4 20h24"/><circle cx="9" cy="25" r="3" fill="#273649"/><circle cx="23" cy="25" r="3" fill="#273649"/>',
+  car:'<path fill="#459783" d="m5 15 4-8h13l5 8 3 3v7H2v-7Z"/><path fill="#c4e8e8" d="m8 15 3-6h10l3 6Z"/><path stroke="#276051" stroke-width="1.2" d="M16 9v6m-10 6h20"/><path stroke="#f1ca78" stroke-width="2" d="M4 19h3m18 0h3"/><circle cx="8" cy="25" r="3" fill="#202f40"/><circle cx="24" cy="25" r="3" fill="#202f40"/>',
+  local:'<path fill="#d59e4b" d="M16 2a10 10 0 0 1 10 10c0 7-10 17-10 17S6 19 6 12A10 10 0 0 1 16 2Z"/><circle cx="16" cy="12" r="5" fill="#f0d193"/><circle cx="16" cy="12" r="2" fill="#594b58"/>'
+};
+export const transportArt = name => '<svg class="transport-art" viewBox="0 0 32 32" aria-hidden="true">'+(transport[name]??transport.local)+'</svg>';

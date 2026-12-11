@@ -1,10 +1,11 @@
 import {cities} from './cities.mjs';
-import {clock, planDay, connections} from './planner.mjs?v=field-guide-3';
+import {clock, planDay, connections} from './planner.mjs?v=souvenirs-5';
 
-import {drawMap, points, pointsPerVisit, purchase, recordVisit, souvenirPrice, unlockable} from './passport.mjs?v=traveler-4';
+import {drawMap, points, pointsPerVisit, purchase, recordVisit, shirtUnlocked, souvenirPrice, unlockable} from './passport.mjs?v=souvenirs-5';
 
-import {catalog, renderAvatar, renderSwatch} from './avatar.mjs?v=traveler-5';
-import {icon} from './icons.mjs';
+import {catalog, renderAvatar, renderSwatch} from './avatar.mjs?v=souvenirs-5';
+import {icon, transportArt} from './icons.mjs?v=souvenirs-5';
+import {convert, dualPrice} from './money.mjs';
 
 const get = id => document.getElementById(id);
 const escapeText = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -33,7 +34,7 @@ const tips = {
   passport:'The diamond marks your semester home. Drag or zoom the map. Select a city marker or a city button to go to its planner.',
   stamp:'Choose the city, the specific place you visited, and how you got there. Your first check-in at each place earns points. A first visit to a city adds it to your map and unlocks its shirt.',
   saved:'Saved plans stay in this browser. Open a plan to revisit the schedule, or remove it when you no longer need it.',
-  shop:'Choose Hair, Accessories, Clothes, or City shirts. Select an item to preview it on your traveler, then equip it or spend points to keep it. You can change your traveler and skin tone for free.'
+  shop:'Choose Hair, Accessories, Jewelry, Clothes, or City shirts. Select an item to preview it on your traveler, then equip it or spend points to keep it. You can change your traveler and skin tone for free.'
 };
 const helpNames={...titles,stamp:'Stamp a place'};
 const guideVersion='field-guide-3:';
@@ -122,7 +123,7 @@ get('menu-items').onclick=event=>{
   get('menu-dialog').close();
   showTip(key);
 };
-for (const element of document.querySelectorAll('[data-icon]')) element.innerHTML=icon(element.dataset.icon);
+for (const element of document.querySelectorAll('[data-icon]')) element.innerHTML=transportArt(element.dataset.icon);
 get('trip-form').addEventListener('submit', event => {
   event.preventDefault();
   const prompt = get('prompt').value.trim();
@@ -134,10 +135,11 @@ get('trip-form').addEventListener('submit', event => {
   if (named) get('city').value=named.id;
   current = {
     city:get('city').value, prompt, start:get('start').value || '10:00',
-    minutes:Number(get('hours').value)*60, budget:Number(get('budget').value)
+    minutes:Number(get('hours').value)*60, budget:Number(get('budget').value), budgetCurrency:'USD'
   };
   try {
-    render();
+    const day=render();
+    if(day.itinerary.length) markPlanned(current.city);
     get('plan-feedback').hidden=false;
     get('plan-feedback').textContent='Itinerary for '+cities[current.city].name+' is ready to review.';
     get('results').focus({preventScroll:true});
@@ -158,21 +160,36 @@ function render() {
   const day = planDay(city, current);
   get('results').tabIndex=-1;
   get('results').innerHTML = '<p class="eyebrow">'+city.country+' · YOUR DAY</p><h2>'+city.name+'</h2>'+
-    (day.itinerary.length ? '<p class="summary">'+day.itinerary.length+' stops · '+(day.days>1?day.days+' days · ':'')+Math.floor(day.elapsed/60)+'h '+day.elapsed%60+'m · est. '+new Intl.NumberFormat(undefined,{style:'currency',currency:city.currency,maximumFractionDigits:0}).format(day.cost*city.rate)+'</p>'+
+    (day.itinerary.length ? '<p class="summary">'+day.itinerary.length+' stops · '+(day.days>1?day.days+' days · ':'')+Math.floor(day.elapsed/60)+'h '+day.elapsed%60+'m · est. '+dualPrice(day.cost,city.currency)+'</p>'+
     (day.wanted.length ? '<p class="matched">Matched interests: '+day.wanted.join(', ')+'</p>' : '')+
-    '<ol class="timeline">'+day.itinerary.map((stop,index) => (day.days>1 && day.itinerary[index-1]?.day!==stop.day ? '<li class="day-divider">Day '+stop.day+(day.halfDay&&day.days===stop.day?' · Half day before departure':'')+'</li>' : '')+'<li><time>'+clock(stop.at)+'</time><div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(stop.name+' '+city.name)+'">'+stop.name+' ↗</a><p>'+stop.description+'</p><small>'+stop.minutes+' min on site'+(stop.transfer ? ' · Allow '+stop.transfer+' min from prior stop' : '')+'</small><br><button type="button" class="log-stop" data-stop="'+stop.id+'">Log this stop</button></div></li>').join('')+'</ol><small>Check opening hours, tickets and directions for your date. Transfer times and prices are planning estimates.</small><p><button type="button" id="save-plan">Save itinerary</button></p>'
+    '<ol class="timeline">'+day.itinerary.map((stop,index) => (day.days>1 && day.itinerary[index-1]?.day!==stop.day ? '<li class="day-divider">Day '+stop.day+(day.halfDay&&day.days===stop.day?' · Half day before departure':'')+'</li>' : '')+'<li><time>'+clock(stop.at)+'</time><div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(stop.name+' '+city.name)+'">'+stop.name+' ↗</a><p>'+stop.description+'</p><small>'+stop.minutes+' min on site · '+dualPrice(stop.cost,city.currency)+(stop.transfer ? ' · Allow '+stop.transfer+' min from prior stop' : '')+'</small><br><button type="button" class="log-stop" data-stop="'+stop.id+'">Log this stop</button></div></li>').join('')+'</ol><small>Budget applied: '+dualPrice(day.limit,city.currency)+'. Prices are estimates using <a href="https://www.ecb.europa.eu/stats/shared/pdf/eurofxref.pdf?81c58fd6557775abd16e9a86cf5a93ed=" target="_blank" rel="noopener">ECB rates from Dec 11, 2026</a>. Check opening hours, tickets and directions.</small><p><button type="button" id="save-plan">Save itinerary</button></p>'
     : '<p>No stops fit these limits. Try more time, a larger budget, or a different preference.</p>');
   const routes = connections(home,city);
   get('transport').innerHTML = '<h3>'+ (routes.length ? escapeText(home.name)+' → '+city.name : 'Getting around '+city.name)+'</h3>'+
     (routes.length ? '<p>Start with '+routes[0].name.toLowerCase()+' for convenience and compare coach fares for a lower price. Check date-specific availability.</p><div class="routes">'+routes.map(route => '<a target="_blank" rel="noopener" href="'+route.url+'"><b>'+icon(route.icon)+' '+route.name+' ↗</b><small>'+route.note+'</small></a>').join('')+'</div>'
     : '<p>You’re planning a day in your home city. Use the stop links to check local directions.</p>');
+  return day;
 }
 
-const passport = {visits:{}, owned:[], equipped:null, avatar:'🧑🏻', hair:'crop', clothing:'olive', accessories:'plain'};
+const passport = {visits:{}, owned:[], planned:[], equipped:null, avatar:'🧑🏻', hair:'crop', clothing:'olive', accessories:'plain', jewelry:'plain'};
 try {
   const saved = JSON.parse(localStorage.getItem('discover-passport'));
   if (saved && Array.isArray(saved.owned) && saved.visits) Object.assign(passport,saved);
 } catch {}
+for(const plan of settings.saved){
+  if(plan.budgetCurrency!=='USD'){
+    plan.budget=Math.round(convert(plan.budget,'EUR','USD')*100)/100;
+    plan.budgetCurrency='USD';
+  }
+  if(!passport.planned.includes(plan.city)) passport.planned.push(plan.city);
+}
+saveSettings();
+function markPlanned(city){
+  if(!passport.planned.includes(city)){
+    passport.planned.push(city);
+    savePassport();
+  }
+}
 let preview = null;
 let statusTimer;
 
@@ -275,11 +292,24 @@ function renderPassport() {
     const stop = city?.stops.find(item => item.id === id);
     return stop ? '<li><b>'+stop.name+'</b><span>'+city.name+'</span></li>' : '';
   }).join('');
-  const routes = new Set(visits.map(([,v]) => v.home !== v.city && v.mode !== 'local' && cities[v.city] ?
-    ({train:'Train',flight:'Plane',coach:'Coach',car:'Car'}[v.mode]??'Trip')+' · '+lookupHome(String(v.origin ?? cities[v.home]?.name ?? v.home)).name+' → '+cities[v.city].name+' · '+v.mode : '').filter(Boolean));
-  get('routes-log').replaceChildren(...[...routes].map(route=>{
+  const routes=new Map();
+  for(const [,visit] of visits){
+    if(visit.home===visit.city||visit.mode==='local'||!cities[visit.city]) continue;
+    const origin=lookupHome(String(visit.origin??cities[visit.home]?.name??visit.home)).name;
+    const destination=cities[visit.city].name;
+    routes.set([origin,destination,visit.mode].join('|'),{origin,destination,mode:visit.mode});
+  }
+  get('route-history').hidden=routes.size===0;
+  get('routes-log').replaceChildren(...[...routes.values()].map(({origin,destination,mode})=>{
     const item=document.createElement('li');
-    item.textContent=route;
+    const art=document.createElement('span');
+    art.className='route-art';
+    art.innerHTML=transportArt(mode);
+    const route=document.createElement('strong');
+    route.textContent=origin+' → '+destination;
+    const label=document.createElement('small');
+    label.textContent={train:'Train',flight:'Plane',coach:'Coach',car:'Car'}[mode]??'Trip';
+    item.append(art,route,label);
     return item;
   }));
   renderMap();
@@ -302,18 +332,19 @@ function renderShop() {
   }
   renderAvatar(get('shop-avatar'),shown);
   renderAvatar(get('mast-avatar'),passport);
-  get('preview-caption').textContent=preview ? 'Trying on '+preview.name : (cities[passport.equipped] ? 'Wearing: I ♥ '+cities[passport.equipped].name+' · Select an item to preview it.' : 'Select an item to preview it.');
+  get('preview-caption').textContent=preview ? 'Trying on '+preview.name : (cities[passport.equipped] ? 'I ♥ '+cities[passport.equipped].name : 'Traveler preview');
+  get('preview-note').textContent=preview ? 'Equip it to keep this look.' : 'Choose an item below to try it on.';
   for (const button of document.querySelectorAll('[data-form]')) button.setAttribute('aria-pressed',button.dataset.form===(passport.form??'man'));
   for (const button of document.querySelectorAll('[data-tone]')) button.setAttribute('aria-pressed',tones[button.dataset.tone]===passport.avatar);
   for (const button of document.querySelectorAll('[data-category]')) button.setAttribute('aria-pressed',button.dataset.category===category);
   const shirts=category==='shirts';
   const items=shirts ? cities.map(city=>({id:city.id,name:'I ♥ '+city.name,detail:city.country+' · city edition'})) : catalog[category];
   get('souvenirs').innerHTML=items.map(item=>{
-    const available=!shirts||unlockable(passport,item.id);
+    const available=!shirts||shirtUnlocked(passport,item.id);
     const owned=!shirts||passport.owned.includes(item.id);
     const equipped=shirts?passport.equipped===item.id:passport[category]===item.id && (category!=='clothing'||passport.equipped===null);
     return '<article><div class="garment" data-swatch="'+item.id+'"></div><div><b>'+item.name+'</b><small>'+item.detail+'</small>'+
-      (available?'<button class="preview-link" type="button" data-preview="'+item.id+'" aria-pressed="'+(preview?.id===item.id&&preview.category===category)+'">Try on</button>':'<small>Stamp a place to unlock</small>')+'</div>'+
+      (available?'<button class="preview-link" type="button" data-preview="'+item.id+'" aria-pressed="'+(preview?.id===item.id&&preview.category===category)+'">Try on</button>':'<small>'+(!passport.planned.includes(item.id)&&!unlockable(passport,item.id)?'Build a plan and stamp a visit':!passport.planned.includes(item.id)?'Build an itinerary to unlock':'Stamp a visit to unlock')+'</small>')+'</div>'+
       (available?'<button type="button" data-buy="'+item.id+'" '+(equipped||(!owned&&points(passport)<souvenirPrice)?'disabled':'')+'>'+(equipped?'Equipped':owned?'Equip':souvenirPrice+' points')+'</button>':'')+'</article>';
   }).join('');
   for (const item of document.querySelectorAll('[data-swatch]')) renderSwatch(item,item.dataset.swatch,category);
@@ -404,7 +435,7 @@ get('visit-form').addEventListener('submit',event => {
   if (firstCity) {
     get('arrival-title').textContent='Arrived in '+city.name;
     get('arrival-copy').textContent=(mode==='local' ? city.name : home.name+' → '+city.name+' · '+({flight:'Plane',train:'Train',coach:'Coach',car:'Car'}[mode]))+' · +'+pointsPerVisit+' points';
-    get('journey-mode').innerHTML=icon(mode);
+    get('journey-mode').innerHTML=transportArt(mode);
     renderAvatar(get('arrival-avatar'),passport);
     get('arrival').dataset.mode=mode;
     get('arrival').showModal();

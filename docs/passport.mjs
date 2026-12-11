@@ -16,8 +16,12 @@ export function unlockable(state, city) {
   return Object.values(state.visits).some(visit => visit.city === city);
 }
 
+export function shirtUnlocked(state, city) {
+  return state.owned.includes(city) || (state.planned?.includes(city) && unlockable(state,city));
+}
+
 export function purchase(state, city) {
-  if (state.owned.includes(city) || !unlockable(state,city) || points(state) < souvenirPrice) return false;
+  if (state.owned.includes(city) || !shirtUnlocked(state,city) || points(state) < souvenirPrice) return false;
   state.owned.push(city);
   state.equipped = city;
   return true;
