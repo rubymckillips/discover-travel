@@ -3,7 +3,7 @@ import {clock, planDay, connections} from './planner.mjs?v=souvenirs-5';
 
 import {drawMap, points, pointsPerVisit, purchase, recordVisit, shirtUnlocked, souvenirPrice, unlockable} from './passport.mjs?v=souvenirs-5';
 
-import {catalog, renderAvatar, renderSwatch} from './avatar.mjs?v=artwork-6';
+import {catalog, renderAvatar, renderSwatch} from './avatar.mjs?v=shirt-print-8';
 import {icon, transportArt} from './icons.mjs?v=artwork-6';
 import {convert, dualPrice} from './money.mjs';
 

@@ -1,3 +1,4 @@
+const cityNames=['PRAGUE','VIENNA','MUNICH','ZÜRICH','AMSTERDAM','PARIS','VENICE','ROME','KRAKÓW','BUDAPEST'];
 const cityThemes=['#b8adc8','#c4d0e4','#9ab4bb','#a5b5cf','#a49abf','#d2bfd0','#a2a7c4','#bca8ad','#b3bfc9','#9dbcca'];
 export const catalog = {
   hair:[
@@ -32,13 +33,21 @@ const textile='<path d="m18 27 4-3v29h19v3H22V27Zm22-14 6 1 8 10-6 4-5-6Z" fill=
 const shirt='M17 11 26 7 32 13 38 7 47 11 56 24 47 31 43 25 43 57H21V25l-4 6-9-7Z';
 const art=(body,view='0 0 64 64')=>'<svg viewBox="'+view+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+body+'</svg>';
 const line=(d,color='#202537',width=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round"/>';
+function shirtPrint(city) {
+  const size = city.length>=8 ? 5.15 : city.length>=6 ? 5.9 : 6.7;
+  return '<g fill="#1e3445"><path d="M-17 0h34v21h-34z" fill="#f2eee1" fill-opacity=".92"/>'+
+    '<path d="M-15 2h30v17h-30z" fill="none" stroke="#5a7480" stroke-width=".56"/>'+
+    '<path d="M-7 5h4v.9h-1.5v4.4h1.5v.9h-4v-.9h1.5V5.9H-7z"/>'+
+    '<path d="M3 11.7.2 8.9C-1.6 7.1 1.1 4.8 3 6.7 4.9 4.8 7.6 7.1 5.8 8.9Z" fill="#a64d56"/>'+
+    '<text x="0" y="17.1" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="'+size+'">'+city+'</text></g>';
+}
 export function renderAvatar(target, state) {
   const skin=skins[state.avatar]??skins['🧑🏻'];
   const hair=(catalog.hair.find(item=>item.id===state.hair)??catalog.hair[0]).color;
   const garment=(catalog.clothing.find(item=>item.id===state.clothing)??catalog.clothing[0]).color;
   const souvenir=state.equipped!=null && cityThemes[state.equipped];
   const woman=state.form==='woman';
-  const city=souvenir ? ['PRAGUE','VIENNA','MUNICH','ZÜRICH','AMSTERDAM','PARIS','VENICE','ROME','KRAKÓW','BUDAPEST'][state.equipped] : '';
+  const city=souvenir ? cityNames[state.equipped] : '';
   const cut={
     crop:'M40 46V27l8-9 12-4 16 3 10 11v19l-6-4-3-14-8-1-17 5-8 11Z',
     wave:'M38 47V30l9-12 16-6 16 5 9 13v17l-6-2-6-15-11 9-15-5-6 13Z',
@@ -87,7 +96,8 @@ export function renderAvatar(target, state) {
     '<ellipse cx="64" cy="213" rx="38" ry="5" fill="#121e2b" opacity=".55"/>'+
     '<g stroke="'+outline+'" stroke-width="2" stroke-linejoin="round">'+
     '<path d="'+pants+'" fill="#465970"/><path d="M46 199h16v11H36v-5Zm20 0h16l10 6v5H66Z" fill="#d0d7d6"/>'+
-    '<path d="M38 102l-6 14-3 24 3 8 7-2 2-23 6-13m43-8 6 14 3 24-3 8-7-2-2-23-6-13" fill="'+skin+'"/>'+
+    '<g id="'+layer+'-hands" fill="'+skin+'" stroke-width="1.4"><path d="M38 102l-6 13-3 20-2 6 1 6q.6 2 2.1 1.4l1-4-.1 6.2q1.3 2 2.6-.1l.6-5.7-.1 5.9q1.5 1.8 2.7-.3l.5-6.4.5 3.4q1.7 1.4 2.4-.7l-.1-7.4 2.8 1.1q2-.7 1.2-2.6l-3.1-3.5.6-11 6-13Z"/>'+
+    '<path d="m90 102 6 13 3 20 2 6-1 6q-.6 2-2.1 1.4l-1-4 .1 6.2q-1.3 2-2.6-.1l-.6-5.7.1 5.9q-1.5 1.8-2.7-.3l-.5-6.4-.5 3.4q-1.7 1.4-2.4-.7l.1-7.4-2.8 1.1q-2-.7-1.2-2.6l3.1-3.5-.6-11-6-13Z"/></g>'+
     '<path d="'+body+'" fill="'+(souvenir||garment)+'"/><path d="'+body+'" fill="url(#'+shadeId+')" stroke="none"/><path d="'+body+'" fill="url(#'+shineId+')" stroke="none"/>'+
     '<path d="M57 67h14v14l-7 6-7-6Z" fill="'+skin+'"/>'+
     '<path d="M44 46q-9-5-8 4 0 7 9 6m39-10q9-5 8 4 0 7-9 6" fill="'+skin+'"/>'+
@@ -99,16 +109,17 @@ export function renderAvatar(target, state) {
     '<path d="M49 43l8-2m14 0 8 2" stroke="'+hair+'" stroke-width="1.6" fill="none"/>'+
     eyes+line('m63 50-2 7 4 1','#87574e',1)+
     '<path d="M58 63q6 2.2 12 0-5.7 5.1-12 0Z" fill="#a75f59"/><path d="M59 63.5q5.3 1.4 10 0" fill="none" stroke="#673d42" stroke-width=".7"/>'+
+    '<path d="M30 139q2-3 5-2l-1 5-4 1Zm68 0q-2-3-5-2l1 5 4 1Z" fill="#f6d4bc" opacity=".35"/>'+
+    line('m36 137-2 2m58-2 2 2m-65 4 1 .2m68-.2-1 .2','#754f49',.6)+
     line('M41 205h13m-10-2h8m20 2h12m-12-2h8','#7a8a97',1)+
     line('m47 113-1 14m35-14 1 14m-33 17-1 24m31-24 1 25','#263349',.8)+
     (woman?'<circle cx="42" cy="55" r="1.8" fill="#e2eee3"/><circle cx="86" cy="55" r="1.8" fill="#e2eee3"/>':'')+
     line('M46 97l-7 12m43-12 7 12M47 135h34',souvenir?'#627581':'#29394e',1.35)+
-    (souvenir?'<g text-anchor="middle" fill="#192b3b" font-family="system-ui,sans-serif" font-weight="800"><text x="64" y="108" font-size="12">I ♥</text><text x="64" y="118" font-size="9"'+(city.length>5?' textLength="34" lengthAdjust="spacingAndGlyphs"':'')+'>'+city+'</text></g>':jersey)+accessory+jewelry,'0 0 128 222');
+    (souvenir?'<g transform="translate(64 100)">'+shirtPrint(city)+'</g>':jersey)+accessory+jewelry,'0 0 128 222');
 }
 export function renderSwatch(target, id, category='shirts') {
   if(category==='shirts'){
-    const code=['PRAGUE','VIENNA','MUNICH','ZÜRICH','AMS','PARIS','VENICE','ROME','KRAKÓW','BUDAPEST'][id];
-    target.innerHTML=art('<path d="'+shirt+'" fill="'+cityThemes[id]+'" stroke="#31405b" stroke-width="2"/>'+textile+line('m26 8 6 7 6-7m-16 44h20','#556282',1)+'<text x="32" y="37" text-anchor="middle" font-size="6" fill="#303650" font-family="monospace">I ♥</text><text x="32" y="44" text-anchor="middle" font-size="4" fill="#303650" font-family="monospace">'+code+'</text>');
+    target.innerHTML=art('<path d="'+shirt+'" fill="'+cityThemes[id]+'" stroke="#31405b" stroke-width="2"/>'+textile+line('m26 8 6 7 6-7m-16 44h20','#556282',1)+'<g transform="translate(32 28) scale(.56)">'+shirtPrint(cityNames[id])+'</g>');
     return;
   }
   const item=catalog[category].find(entry=>entry.id===id);
