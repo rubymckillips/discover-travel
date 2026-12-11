@@ -81,3 +81,25 @@ select{appearance:none;padding-right:34px;background-image:url("data:image/svg+x
 #arrival-avatar svg{width:94px;height:130px;display:block}
 #journey-mode .icon{width:28px;height:28px}
 @media(max-width:640px){.shop-stage{grid-template-columns:1fr}.shop-meta{border-right:0;border-bottom:1px solid #424a68}.souvenirs{grid-template-columns:1fr}.workspace-head{align-items:center;gap:8px}.screen-actions{gap:4px}#open-shop{padding:6px}.profile-tools{gap:4px}.mast button{font-size:.72rem}}
+
+:root{--bg:#111b20;--paper:#18252b;--raised:#22323a;--ink:#edf2f0;--muted:#b1c2c4;--line:#385059;--green:#8dd1be;--red:#8ac4bd}
+.primary,#open-shop,.tabs button[aria-pressed=true],#appearance button[aria-pressed=true],.shop-tabs button[aria-pressed=true]{background:#8dd1be;color:#102a25}
+#plan-feedback,.timeline .day-divider,.souvenirs article .preview-link{color:#a7ded0}
+.shop-desk{background:#15252b;border-color:#39525b}
+.shop-stage{border-color:#4a6269;background:#223238}
+.shop-meta{border-color:#4a6269}
+#portrait{min-height:331px;gap:9px;background:radial-gradient(ellipse at 50% 48%,#425b62,#293d46 62%,#23343e)}
+#shop-avatar svg{height:273px;width:158px}
+#preview-caption{font-size:.79rem;color:#d5e6e4}
+.souvenirs article{background:#20343e;border-color:#415d65}
+.garment{background:#192832;border-color:#4a656e}
+.modal{background:#223237;border-color:#51726f}
+.form-choice input,.mode-picker input{accent-color:#8dd1be}
+.trip-settings{border-block:1px solid var(--line);padding:12px 0}
+.trip-settings summary{font-size:.9rem}
+.trip-settings[open] summary{margin-bottom:16px}
+.trip-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:14px 12px}
+.trip-fields .trip-destination{grid-column:1/-1}
+.trip-fields label{gap:7px}
+.trip-fields input,.trip-fields select{min-height:43px}
+@media(max-width:420px){.trip-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.trip-fields label:first-of-type,.trip-fields label:nth-of-type(2){grid-column:1/-1}#portrait{min-height:290px}#shop-avatar svg{height:235px;width:136px}}

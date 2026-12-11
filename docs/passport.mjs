@@ -95,7 +95,7 @@ export function drawMap(canvas, cities, state, home, countries, camera) {
     ctx.quadraticCurveTo(x,y-14,x2,y2);
     ctx.setLineDash([4,6]);
     ctx.lineWidth = 2;
-    ctx.strokeStyle = '#a5a4e1';
+    ctx.strokeStyle = '#75b9b1';
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.save();
@@ -131,7 +131,7 @@ export function drawMap(canvas, cities, state, home, countries, camera) {
       ctx.lineTo(x-9,y);
       ctx.closePath();
     } else ctx.arc(x,y,4,0,Math.PI*2);
-    ctx.fillStyle = city.id===home ? '#c7b9ef' : active ? '#9d9ce1' : '#a9b9ae';
+    ctx.fillStyle = city.id===home ? '#9de0ca' : active ? '#7bbcb4' : '#a9b9ae';
     ctx.fill();
     ctx.font = '600 13px system-ui';
     ctx.fillStyle = '#f0f0ea';

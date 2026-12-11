@@ -26,23 +26,44 @@ export function renderAvatar(target, state) {
   const skin=skins[state.avatar]??skins['🧑🏻'];
   const hair=(catalog.hair.find(item=>item.id===state.hair)??catalog.hair[0]).color;
   const garment=(catalog.clothing.find(item=>item.id===state.clothing)??catalog.clothing[0]).color;
-  const souvenir = state.equipped != null && cityThemes[state.equipped];
-  const form = state.form==='woman';
-  const cut = {crop:'M25 22v-9l5-6h12l7 5v9h-3v-5l-13 2-5 6Z',wave:'M22 23v-9l7-7h13l8 6v10h-4l-2-9-6 7-9-3-3 7Z',bob:'M21 30V15l7-8h15l8 8v20h-7V19l-8-5-10 7v14h-5Z',long:'M20 39V16l7-9h16l9 8v26l-10-4V20l-7-6-9 9v14Z'};
-  const shortName=souvenir ? ['PRG','VIE','MUC','ZRH','AMS','PAR','VCE','ROM','KRK','BUD'][state.equipped] : '';
-  const jacket = state.clothing==='olive' ? line('M36 47v23m-7-13h3m8 0h3') : state.clothing==='rust' ? line('M28 56h5v6h-5zm11 0h5v6h-5z') : line('M25 68h22m-20-3h18');
-  const accessory = {
-    glasses:line('M26 23h2m4 0h7m4 0h3m-18-2h5v5h-5zm12 0h5v5h-5z','#d7dce8',1),
-    bag:line('m25 40 23 27','#2b344d',3)+'<path d="M41 60h12v13H41z" fill="#a6a8c2" stroke="#41465e"/>'+line('M43 64h8','#505773',1),
-    cap:'<path d="M23 16v-6l7-5h12l8 8v4H23m19 0h14v3H43" fill="#78859f" stroke="#252b3f" stroke-width="1.5"/>'
+  const souvenir=state.equipped!=null && cityThemes[state.equipped];
+  const woman=state.form==='woman';
+  const city=souvenir ? ['PRAGUE','VIENNA','MUNICH','ZÜRICH','AMSTERDAM','PARIS','VENICE','ROME','KRAKÓW','BUDAPEST'][state.equipped] : '';
+  const cut={
+    crop:'M40 46V27l8-9 12-4 16 3 10 11v19l-6-4-3-14-8-1-17 5-8 11Z',
+    wave:'M38 47V30l9-12 16-6 16 5 9 13v17l-6-2-6-15-11 9-15-5-6 13Z',
+    bob:'M37 64V32l9-13 16-6 16 4 12 15v32H77V37l-16-9-12 11v25Z',
+    long:'M35 78V35l10-16 14-6 17 3 12 13 4 17v32l-12-5-6-11 4-26-15-10-14 12-2 25 5 10Z'
+  };
+  const outline='#252d3e';
+  const jersey=state.clothing==='olive'
+    ? line('M64 90v40m-17-14h9m16 0h9','#455a66',1.8)+'<path d="m58 83 6 8 7-8m-7 8v7" fill="#a7b8bb" stroke="#455a66" stroke-width="1.4"/>'
+    : state.clothing==='rust'
+    ? line('M64 90v40m-17-21h11v12H47zm23 0h11v12H70z','#634e62',1.7)
+    : line('M44 132h40m-37 4h34m-27-48 5 6h10l5-6','#41496c',1.5);
+  const accessory={
+    glasses:'<g stroke="#d8ece8" stroke-width="1.65" fill="#e0f6fa" fill-opacity=".12"><circle cx="54" cy="48" r="6"/><circle cx="74" cy="48" r="6"/><path d="M60 48h8m-20 0h-4m36 0h4" fill="none"/></g>',
+    bag:line('m43 86 44 47','#30384d',5)+'<path d="M76 123h19v23H76z" rx="3" fill="#a6a8c2" stroke="#41465e"/>'+line('M80 130h11m-11 5h7','#505773',1.4),
+    cap:'<path d="M40 34V23l11-9h21l14 10v11Zm33 0h19l-6 6H73" fill="#718597" stroke="#293548" stroke-width="2"/>'
   }[state.accessories]??'';
-  target.innerHTML=art('<ellipse cx="36" cy="112" rx="27" ry="4" fill="#101622" opacity=".55"/>'+
-    '<g stroke="#202537" stroke-width="1.6" stroke-linejoin="round"><path d="M25 70h22l-2 31h-8l-1-22-2 22h-9Z" fill="#414d68"/><path d="M24 100h11v8H20v-4Zm14 0h10l5 4v4H38Z" fill="#c5cbd9"/>'+
-    '<path d="m24 38-9 9-2 21 6 3 5-9 2-13m22-11 10 9 1 21-6 3-5-9-2-13" fill="'+skin+'"/>'+
-    '<path d="m24 38 8-4h8l8 4 7 7-5 12-5-3 '+(form?'2 20H25l2-20':'3 20H24l3-20')+'-5 3-5-12Z" fill="'+(souvenir||garment)+'"/>'+
-    '<path d="M32 30h8v10h-8z" fill="'+skin+'"/><path d="M25 15h22v13l-4 8H30l-5-8Z" fill="'+skin+'"/><path d="'+(cut[state.hair]??cut.crop)+'" fill="'+hair+'"/></g>'+
-    '<path d="M29 23h3m8 0h3m-9 7h4" stroke="#352838" fill="none" stroke-width="1.5"/>'+
-    (souvenir?'<text x="36" y="57" text-anchor="middle" fill="#353b56" font-size="6" font-family="monospace">I ♥ '+shortName+'</text>':jacket)+accessory,'0 0 72 117');
+  const face=woman?'M43 34Q50 24 64 25t22 11l-3 20q-3 12-19 19-14-5-19-16Z':'M44 33l10-9h20l11 10v22L76 71H53L44 57Z';
+  const body=woman?'M45 85l13-7h12l13 7 14 8-6 20-9-3-4 13 8 15H42l8-15-4-13-9 3-6-20Z':'M45 83l13-5h12l13 5 18 9-8 21-10-5 1 30H44l1-30-10 5-8-21Z';
+  const pants=woman?'M45 134h38l-2 41-3 24H65l-1-44-2 44H49l-4-25Z':'M43 133h42l-1 66H68l-4-45-4 45H44Z';
+  target.innerHTML=art(
+    '<ellipse cx="64" cy="213" rx="38" ry="5" fill="#121e2b" opacity=".55"/>'+
+    '<g stroke="'+outline+'" stroke-width="2" stroke-linejoin="round">'+
+    '<path d="'+pants+'" fill="#465970"/><path d="M46 199h16v11H36v-5Zm20 0h16l10 6v5H66Z" fill="#d0d7d6"/>'+
+    '<path d="M38 102l-6 14-3 24 3 8 7-2 2-23 6-13m43-8 6 14 3 24-3 8-7-2-2-23-6-13" fill="'+skin+'"/>'+
+    '<path d="'+body+'" fill="'+(souvenir||garment)+'"/>'+
+    '<path d="M57 67h14v14l-7 6-7-6Z" fill="'+skin+'"/>'+
+    '<path d="M44 46q-9-5-8 4 0 7 9 6m39-10q9-5 8 4 0 7-9 6" fill="'+skin+'"/>'+
+    '<path d="'+face+'" fill="'+skin+'"/><path d="'+(cut[state.hair]??cut.crop)+'" fill="'+hair+'"/></g>'+
+    '<path d="M47 181l3 14m29-14-2 14M53 140l-4 11m26-11 4 11M39 208h21m8 0h21" stroke="#29394e" stroke-width="1.5" fill="none"/>'+
+    '<path d="M49 43l8-2m14 0 8 2" stroke="'+hair+'" stroke-width="1.6" fill="none"/>'+
+    '<path d="M52 48h4m16 0h4m-13 1-2 8 4 1m-7 5q6 5 12 0" stroke="#573e39" fill="none" stroke-width="1.45" stroke-linecap="round"/>'+
+    (woman?'<circle cx="42" cy="55" r="1.8" fill="#e2eee3"/><circle cx="86" cy="55" r="1.8" fill="#e2eee3"/>':'')+
+    line('M46 97l-7 12m43-12 7 12M47 135h34',souvenir?'#627581':'#29394e',1.35)+
+    (souvenir?'<g text-anchor="middle" fill="#192b3b" font-family="system-ui,sans-serif" font-weight="800"><text x="64" y="108" font-size="12">I ♥</text><text x="64" y="121" font-size="'+(city.length>7?7.5:9)+'">'+city+'</text></g>':jersey)+accessory,'0 0 128 222');
 }
 export function renderSwatch(target, id, category='shirts') {
   if(category==='shirts'){

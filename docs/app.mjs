@@ -1,9 +1,9 @@
 import {cities} from './cities.mjs';
 import {clock, planDay, connections} from './planner.mjs?v=field-guide-3';
 
-import {drawMap, points, pointsPerVisit, purchase, recordVisit, souvenirPrice, unlockable} from './passport.mjs?v=field-guide-3';
+import {drawMap, points, pointsPerVisit, purchase, recordVisit, souvenirPrice, unlockable} from './passport.mjs?v=traveler-4';
 
-import {catalog, renderAvatar, renderSwatch} from './avatar.mjs';
+import {catalog, renderAvatar, renderSwatch} from './avatar.mjs?v=traveler-4';
 import {icon} from './icons.mjs';
 
 const get = id => document.getElementById(id);
@@ -412,7 +412,11 @@ get('visit-form').addEventListener('submit',event => {
 });
 get('appearance').onclick=event=>{
   if (!event.target.dataset.form) return;
-  passport.form=event.target.dataset.form;
+  const form=event.target.dataset.form;
+  if (passport.form===form) return;
+  passport.form=form;
+  passport.hair=form==='woman'?'long':'crop';
+  preview=null;
   savePassport();
   renderShop();
 };

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#151719">
 <title>Discover Travel</title>
-<link rel="stylesheet" href="./style.css?v=field-guide-3">
+<link rel="stylesheet" href="./style.css?v=traveler-4">
 </head>
 <body>
 <header class="mast"><a class="brand" href="./"><span id="brand-icon" class="brand-mark" aria-hidden="true"></span> Discover Travel</a><div class="profile-tools"><button id="menu" type="button" aria-label="Menu" hidden></button><button id="change-base" type="button" hidden>Change home base</button><button id="profile" type="button" aria-label="Open avatar wardrobe" hidden><span id="mast-avatar" class="traveler"></span></button></div></header>
@@ -35,7 +35,7 @@
 <label class="sr-only" for="prompt">Describe your day</label>
 <textarea id="prompt" rows="5" placeholder="I’m going to Vienna. I’d like modern art and a good lunch, with three hours and €45." required></textarea>
 
-<details><summary>Trip settings</summary><label>Fallback destination<select id="city"></select></label><div class="triple"><label>Start<input type="time" id="start" value="10:00" required></label><label>Hours<input type="number" id="hours" min="1" max="16" step=".5" value="5" required></label><label>Budget (€)<input type="number" id="budget" min="0" max="2000" value="65" required></label></div></details>
+<details class="trip-settings"><summary>Trip settings</summary><div class="trip-fields"><label class="trip-destination">Fallback destination<select id="city"></select></label><label>Start<input type="time" id="start" value="10:00" required></label><label>Hours<input type="number" id="hours" min="1" max="16" step=".5" value="5" required></label><label>Budget (€)<input type="number" id="budget" min="0" max="2000" value="65" required></label></div></details>
 <button class="primary" type="submit">Build itinerary <span aria-hidden="true">→</span></button><p id="plan-feedback" role="status" hidden></p>
 </form>
 <div id="answer" hidden><section id="results" class="panel results" aria-live="polite"></section><section id="transport" class="panel transport"></section></div>
@@ -65,6 +65,6 @@
 <dialog id="menu-dialog" class="modal menu-dialog" aria-labelledby="menu-title"><h2 id="menu-title">Field guide</h2><div id="menu-items"></div><form method="dialog"><button class="primary">Close menu</button></form></dialog>
 <dialog id="guide" class="modal" aria-labelledby="guide-title"><form method="dialog"><h2 id="guide-title"></h2><p id="guide-copy"></p><button class="primary" id="dismiss-guide">Got it</button></form></dialog>
 <dialog id="arrival" class="modal arrival" aria-labelledby="arrival-title"><form method="dialog"><h2 id="arrival-title"></h2><p id="arrival-copy"></p><div class="journey" aria-hidden="true"><div class="journey-route"></div><div id="journey-traveler"><span id="journey-mode"></span><span id="arrival-avatar" class="traveler"></span></div></div><button class="primary">Back to my map</button></form></dialog>
-<script type="module" src="./app.mjs?v=field-guide-3"></script>
+<script type="module" src="./app.mjs?v=traveler-4"></script>
 </body>
 </html>
