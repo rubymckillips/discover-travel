@@ -10,7 +10,11 @@
 <header class="mast"><a class="brand" href="./">Discover<span> Travel</span></a><nav><a href="./prague.html">Original Prague guide</a><button id="theme" type="button" aria-label="Switch color theme">◐</button></nav></header>
 <main class="shell">
 <section class="intro"><p class="eyebrow">MY TRIP · EUROPE</p><h1>Make a day of it.</h1><p>Ten cities, starting in Prague. Build a day around the things you actually like to do.</p></section>
-<div id="views"></div>
+<div id="views" class="tabs" aria-label="Discover Travel views">
+<button type="button" data-view="planner" aria-pressed="true">Day planner</button>
+<button type="button" data-view="passport" aria-pressed="false">Travel passport</button>
+<button type="button" data-view="shop" aria-pressed="false">Souvenir shop</button>
+</div>
 <section id="planner" class="layout">
 <form id="trip-form" class="panel controls">
 <h2>Plan your day</h2>
@@ -26,6 +30,15 @@
 <section id="transport" class="panel transport"></section>
 </div>
 </section>
+<section id="passport" class="layout" hidden>
+<div class="panel"><p class="eyebrow">TRAVEL MAP</p><h2>Your routes</h2><p id="home-label"></p><canvas id="travel-map" width="640" height="375" role="img" aria-label="Schematic map of Europe with the trips listed below"></canvas><ul id="routes-log"></ul><small>Red dotted lines trace logged city-to-city journeys. Icons show how you traveled.</small></div>
+<div class="panel"><h2>Visit log</h2><form id="visit-form" class="controls"><label>City<select id="visit-city"></select></label><label>Specific place<select id="visit-stop"></select></label><label>How you arrived from home base<select id="mode"><option value="train">Train</option><option value="flight">Plane</option><option value="coach">Coach</option><option value="car">Car</option><option value="local">Already in this city</option></select></label><button class="primary" type="submit">Stamp passport <span>＋</span></button></form><ul id="visits-log" class="visits"></ul></div>
+</section>
+<section id="shop" class="layout" hidden>
+<div class="panel"><p class="eyebrow">TRAVEL WARDROBE</p><h2>Your traveler</h2><div id="portrait" class="portrait" aria-label="Avatar preview"><div id="face"></div><span id="accessory"></span></div><p id="avatar-home"></p><label>Avatar<select id="avatar"><option value="🧑🏻">Light</option><option value="🧑🏼">Medium light</option><option value="🧑🏽">Medium</option><option value="🧑🏾">Medium dark</option><option value="🧑🏿">Dark</option></select></label></div>
+<div class="panel"><p class="eyebrow">CITY SOUVENIRS</p><h2>Bring something back.</h2><p id="balance"></p><p>Stamp a place to unlock that city’s souvenir. Try it on before spending points.</p><div id="souvenirs" class="souvenirs"></div></div>
+</section>
+<p id="passport-status" class="status" role="status" hidden></p>
 </main>
 <script type="module" src="./app.mjs"></script>
 </body>
