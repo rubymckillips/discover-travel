@@ -7,6 +7,7 @@ const paths = {
   car:'<path d="M3 17v-5l3-5h12l3 5v5H3Zm1-5h16m-14 5v3m12-3v3m-11-5h.01m10 0h.01"/>',
   local:'<circle cx="12" cy="12" r="4"/>',
   compass:'<circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4 4-2Z"/>',
+  edit:'<path d="m14 5 5 5M4 20l4-1 12-12-4-4L4 15z"/>',
   close:'<path d="m6 6 12 12M18 6 6 18"/>'
 };
 export const icon = name => '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]??paths.compass)+'</svg>';

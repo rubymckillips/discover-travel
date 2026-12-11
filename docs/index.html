@@ -5,10 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#151719">
 <title>Discover Travel</title>
-<link rel="stylesheet" href="./style.css?v=wardrobe-9">
+<link rel="stylesheet" href="./style.css?v=studio-10">
 </head>
 <body>
-<header class="mast"><a class="brand" href="./"><span id="brand-icon" class="brand-mark" aria-hidden="true"></span> Discover Travel</a><div class="profile-tools"><button id="menu" type="button" aria-label="Menu" hidden></button><button id="change-base" type="button" hidden>Change home base</button><button id="profile" type="button" aria-label="Open avatar wardrobe" hidden><span id="mast-avatar" class="traveler"></span></button></div></header>
+<header class="mast"><div class="mast-inner">
+  <div class="mast-identity">
+    <a class="brand" href="./"><span id="brand-icon" class="brand-mark" aria-hidden="true"></span><span>Discover Travel</span></a>
+    <button id="change-base" class="base-switch" type="button" aria-label="Change home base" hidden>
+      <span class="base-caption">Home base</span><span id="home-tag"></span><span id="base-edit" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="profile-tools">
+    <button id="menu" type="button" aria-label="Menu" hidden></button>
+    <button id="profile" type="button" aria-label="Open avatar wardrobe" hidden><span id="mast-avatar" class="traveler"></span></button>
+  </div>
+</div></header>
 <main class="shell">
 <section id="setup" class="setup">
 <form id="home-form" class="panel setup-panel">
@@ -22,7 +33,7 @@
 </form>
 </section>
 <div id="workspace" hidden>
-<header class="workspace-head"><div><p id="home-tag" class="home-tag"></p><h1 id="screen-title">Plan a day</h1></div><div class="screen-actions"><button id="open-shop" type="button">Shop</button><button id="help" type="button" aria-label="Show help for this screen">?</button></div></header>
+<header class="workspace-head"><div><h1 id="screen-title">Plan a day</h1></div><div class="screen-actions"><button id="open-shop" type="button">Shop</button><button id="help" type="button" aria-label="Show help for this screen">?</button></div></header>
 <nav id="views" class="tabs" aria-label="Travel tools">
 <button type="button" data-view="planner" aria-pressed="true">Plan a day</button>
 <button type="button" data-view="passport" aria-pressed="false">Travel map</button>
@@ -65,6 +76,6 @@
 <dialog id="menu-dialog" class="modal menu-dialog" aria-labelledby="menu-title"><h2 id="menu-title">Field guide</h2><div id="menu-items"></div><form method="dialog"><button class="primary">Close menu</button></form></dialog>
 <dialog id="guide" class="modal" aria-labelledby="guide-title"><form method="dialog"><h2 id="guide-title"></h2><p id="guide-copy"></p><button class="primary" id="dismiss-guide">Got it</button></form></dialog>
 <dialog id="arrival" class="modal arrival" aria-labelledby="arrival-title"><form method="dialog"><h2 id="arrival-title"></h2><p id="arrival-copy"></p><div class="journey" aria-hidden="true"><div class="journey-route"></div><div id="journey-traveler"><span id="journey-mode"></span><span id="arrival-avatar" class="traveler"></span></div></div><button class="primary">Back to my map</button></form></dialog>
-<script type="module" src="./app.mjs?v=wardrobe-9"></script>
+<script type="module" src="./app.mjs?v=studio-10"></script>
 </body>
 </html>

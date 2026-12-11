@@ -69,12 +69,12 @@ export function renderAvatar(target, state, view='0 0 128 222') {
   const woman=state.form==='woman';
   const city=souvenir ? cityNames[state.equipped] : '';
   const cut={
-    crop:'M40 46V27l8-9 12-4 16 3 10 11v19l-6-4-3-14-8-1-17 5-8 11Z',
-    wave:'M38 47V30l9-12 16-6 16 5 9 13v17l-6-2-6-15-11 9-15-5-6 13Z',
-    bob:'M37 64V32l9-13 16-6 16 4 12 15v32H77V37l-16-9-12 11v25Z',
-    long:'M35 78V35l10-16 14-6 17 3 12 13 4 17v32l-12-5-6-11 4-26-15-10-14 12-2 25 5 10Z'
-    ,straight:'M35 86V35l10-16 14-6 17 3 12 13 4 17v42H80l-3-18 3-32-16-12-14 11-3 34v15Z',
-    braid:'M37 59V32l10-14 14-6 15 4 12 13v21l-7-8-8-13-15-4-12 14v20Z'
+    crop:'M41 46Q37 40 39 31q2-12 12-16 7-4 18-2 14 2 19 14l1 14-7 5-2-11q-6-7-17-5l-11 5-5 10Z',
+    wave:'M40 48q-5-7-3-17 2-11 13-15 7-5 17-3 14 2 20 12 5 8 1 20l-5 3-3-11q-4-7-9-9-3 8-10 9l-10-4q-5 3-6 13Z',
+    bob:'M36 72q5-9 1-24-4-17 4-26 8-11 22-11 17 0 24 12 6 10 2 27-1 13 4 21-7 5-16 1l2-26q-1-11-8-17-4-3-8-3-10 1-16 13l3 29q-4 6-14 4Z',
+    long:'M34 89q6-10 2-21-3-10 0-18-3-16 5-28 7-10 23-11 18 1 24 15 6 11 3 23 2 10-2 19-3 10 4 23-8 4-16-1-5-10-4-17 4-11 1-21 3-14-3-20l-7-5q-11 4-16 14l2 14q-5 13-1 23 3 8-4 13-6 4-13 1Z',
+    straight:'M35 87q6-15 3-35-4-20 5-31 7-10 21-10 16 1 23 15 6 10 3 26l3 36q-7 2-14-1l-3-32q3-15-3-23l-9-6q-10 6-14 16l2 45q-9 4-17 0Z',
+    braid:'M38 56q-4-12-2-25 3-12 14-16 9-5 19-2 12 2 18 13 5 9 0 24l-5 3-3-17q-3-8-11-10-7 6-15 7l-6 8v13Z'
   };
   const outline='#252d3e';
   const details={
@@ -100,20 +100,22 @@ export function renderAvatar(target, state, view='0 0 128 222') {
     pearls:'<path d="M55 81q9 12 18 0" stroke="#f2e0ca" stroke-width="3.2" stroke-dasharray="1 2.6" fill="none" stroke-linecap="round"/>',
     pendant:'<path d="m54 80 10 13 10-13" fill="none" stroke="#e0c281"/><path d="m64 89 4 5-4 5-4-5Z" fill="#79c9cc" stroke="#3b7183"/>'
   }[state.jewelry]??'';
-  const face=woman?'M43 34Q50 24 64 25t22 11l-3 20q-3 12-19 19-14-5-19-16Z':'M44 33l10-9h20l11 10v22L76 71H53L44 57Z';
+  const face=woman?
+    'M44 38q2-10 10-13 5-3 11-3 13 0 19 12l-1 17q-.5 9-6 14-6 7-13 9-7-2-13-9-6-5-7-14Z':
+    'M43 37q2-10 11-14 6-3 12-3 13 1 19 14l1 17q-1 10-7 16-6 6-15 7-9-1-14-7-6-5-7-16Z';
   const body=woman?'M45 85l13-7h12l13 7 14 8-6 20-9-3-4 13 8 15H42l8-15-4-13-9 3-6-20Z':'M45 83l13-5h12l13 5 18 9-8 21-10-5 1 30H44l1-30-10 5-8-21Z';
   const pants=woman?'M45 134h38l-2 41-3 24H65l-1-44-2 44H49l-4-25Z':'M43 133h42l-1 66H68l-4-45-4 45H44Z';
   const layer = target.id || 'wardrobe-figure';
   const shadeId=layer+'-shade';
   const shineId=layer+'-shine';
   const hairTexture={
-    crop:'M44 31q11-13 24-11m-22 15q14-12 28-12m-5-3q10 0 14 10',
-    wave:'M43 33q9-18 29-15m-30 20q8-16 25-17m6-2q8 3 12 14',
-    bob:'M42 49V34q7-16 20-17m-15 22q4-15 18-19m4 1q17 5 17 28m-4-15 2 22',
-    long:'M40 66q6-15 2-28 6-19 20-21m-15 27q1-14 13-21m14 1q14 9 12 25l1 17m-6-27q-3 13 4 28'
+    crop:'M43 33q5-13 18-15m-12 13q9-10 20-11m0-3q10 2 15 12m-8-7q6 3 9 13',
+    wave:'M42 35q6-15 17-17m-12 15q8-13 20-13m-5 13q6-4 9-11 9 3 13 13',
+    bob:'M41 66q4-13 0-22-4-15 6-23m-2 17q4-14 16-19m6-2q13 4 17 17m-3 7q2 10-1 24m6-19q-2 11 2 23',
+    long:'M40 85q7-11 1-24-4-9 1-18-3-13 6-22m-2 21q7-20 15-23m6-2q15 6 17 21 1 7-2 13m4-2q3 8-2 20-3 10 2 17m-7-30q-6 13 0 24',
+    straight:'M41 83l2-35q-4-16 7-27m-4 22q3-16 15-23m7-2q12 4 15 18l-1 23 3 24m3-42v30l2 11',
+    braid:'M42 48q-5-13 2-24 7-8 18-8m-14 21q5-12 16-15m7-2q10 5 13 18'
   };
-  hairTexture.straight='M42 75V37q4-13 18-19m-12 38 3-17 9-11m8-9q15 7 18 27v27m-5-31v34';
-  hairTexture.braid='M42 47V35q7-14 21-15m-15 18q6-9 15-10m5-8q12 5 15 16';
   const braid=state.hair==='braid'?'<path d="M81 45q9-1 10 11l-3 12 3 9-5 7-5-6 1-10-3-10Z" fill="'+hair+'" stroke="#252d3e" stroke-width="1.2"/>'+line('m82 51 8 5-9 4 8 5-7 4 7 5-7 3','#e8c8a4',.85)+line('m82 79 6 1','#90bba7',2):'';
   const pantDetail={
     cargo:'<path d="M46 151h12v17H46zm24 0h12v17H70z" fill="#626952" stroke="#465344" stroke-width="1.3"/>'+line('M46 155h12m12 0h12','#a7ac81',1),
@@ -121,11 +123,11 @@ export function renderAvatar(target, state, view='0 0 128 222') {
     'black-tailored':line('M51 139l-1 56m26-56 1 56','#8794a3',1)
   }[trousers.id]??line('M46 171q5-2 11 0m13 0q6-2 11 0','#9bb8c1',.85);
   const hairGloss=line(hairTexture[state.hair]??hairTexture.crop,'#ecd2be',1.25).replace('<path','<path opacity=".33"');
-  const complexion='<path d="M45 36q5-7 14-9l-2 13-6 11 3 12 8 8-8-3-9-12Z" fill="#fff1cf" opacity=".18"/>'+
-    '<path d="M75 30q11 7 10 19l-4 11-9 9-8 3 10-10 4-11Z" fill="#542627" opacity=".15"/>'+
-    '<ellipse cx="51" cy="56" rx="4" ry="2.35" fill="#d37873" opacity=".36"/><ellipse cx="77" cy="56" rx="4" ry="2.35" fill="#d37873" opacity=".36"/>';
-  const eyes='<g fill="#f4e9df" stroke="#503e43" stroke-width=".75"><path d="M49 48q4.7-3.5 9 0-5 3-9 0Z"/><path d="M70 48q4.5-3.5 9 0-4 3-9 0Z"/></g>'+
-    '<g fill="#403634"><circle cx="54" cy="48" r="1.55"/><circle cx="74" cy="48" r="1.55"/></g><g fill="#f4eee2"><circle cx="54.4" cy="47.6" r=".48"/><circle cx="74.4" cy="47.6" r=".48"/></g>';
+  const complexion='<path d="M46 38q4-9 13-12l-5 13-5 12 4 13 8 7q-8-3-12-10-5-7-3-23Z" fill="#fff4e1" opacity=".19"/>'+
+    '<path d="M75 28q10 6 10 20-1 13-8 19-7 5-12 5 10-5 12-15 3-11-2-29Z" fill="#482f40" opacity=".15"/>'+
+    '<ellipse cx="51" cy="56" rx="4.8" ry="2.8" fill="#dc7f76" opacity=".28"/><ellipse cx="77" cy="56" rx="4.8" ry="2.8" fill="#dc7f76" opacity=".28"/>';
+  const eyes='<g fill="#f6eee4" stroke="#4b4143" stroke-width=".65"><path d="M48.8 47.6q4.8-4 9.3-.4-3.7 3.5-9.3.4Z"/><path d="M69.9 47.2q4.3-3.6 9.2.4-5.3 3.1-9.2-.4Z"/></g>'+
+    '<g fill="#594748"><circle cx="54" cy="47.2" r="1.7"/><circle cx="74" cy="47.2" r="1.7"/></g><g fill="#292735"><circle cx="54" cy="47.1" r=".85"/><circle cx="74" cy="47.1" r=".85"/></g><g fill="#f5f1e8"><circle cx="54.5" cy="46.7" r=".48"/><circle cx="74.5" cy="46.7" r=".48"/></g>';
   target.innerHTML=art(
     '<defs><linearGradient id="'+shadeId+'" x2="1" y2="1"><stop stop-color="#26374c" stop-opacity="0"/><stop offset="1" stop-color="#192b3c" stop-opacity=".38"/></linearGradient><linearGradient id="'+shineId+'" x2="1" y2="1"><stop stop-color="#fff1d8" stop-opacity=".30"/><stop offset="1" stop-color="#fff1d8" stop-opacity="0"/></linearGradient></defs>'+
     '<ellipse cx="64" cy="213" rx="38" ry="5" fill="#121e2b" opacity=".55"/>'+
@@ -141,8 +143,8 @@ export function renderAvatar(target, state, view='0 0 128 222') {
     complexion+hairGloss+braid+pantDetail+
     '<path d="m48 88 5-4 8 5-9 7-3 35h-5l1-22Z" fill="#f6e9d6" opacity=".18"/>'+
     '<path d="M47 181l3 14m29-14-2 14M53 140l-4 11m26-11 4 11M39 208h21m8 0h21" stroke="#29394e" stroke-width="1.5" fill="none"/>'+
-    '<path d="M49 43l8-2m14 0 8 2" stroke="'+hair+'" stroke-width="1.6" fill="none"/>'+
-    eyes+line('m63 50-2 7 4 1','#87574e',1)+
+    '<path d="M49 42q4-2 9-1m12 0q5-1 9 1" stroke="'+hair+'" stroke-width="1.6" fill="none"/>'+
+    eyes+line('M63 50q0 4-2 6 1 2 4 1','#87574e',.85)+
     '<path d="M58 63q6 2.2 12 0-5.7 5.1-12 0Z" fill="#a75f59"/><path d="M59 63.5q5.3 1.4 10 0" fill="none" stroke="#673d42" stroke-width=".7"/>'+
     '<path d="M30 139q2-3 5-2l-1 5-4 1Zm68 0q-2-3-5-2l1 5 4 1Z" fill="#f6d4bc" opacity=".35"/>'+
     line('m36 137-2 2m58-2 2 2m-65 4 1 .2m68-.2-1 .2','#754f49',.6)+

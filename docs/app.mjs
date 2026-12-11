@@ -3,8 +3,8 @@ import {clock, planDay, connections} from './planner.mjs?v=souvenirs-5';
 
 import {drawMap, points, pointsPerVisit, purchase, recordVisit, shirtUnlocked, souvenirPrice, unlockable} from './passport.mjs?v=souvenirs-5';
 
-import {catalog, renderAvatar, renderSwatch} from './avatar.mjs?v=wardrobe-9';
-import {icon, transportArt} from './icons.mjs?v=artwork-6';
+import {catalog, renderAvatar, renderSwatch} from './avatar.mjs?v=studio-10';
+import {icon, transportArt} from './icons.mjs?v=studio-10';
 import {convert, dualPrice} from './money.mjs';
 
 const get = id => document.getElementById(id);
@@ -71,7 +71,7 @@ function startWorkspace() {
   get('profile').hidden = false;
   get('menu').hidden = false;
   renderAvatar(get('mast-avatar'),passport);
-  get('home-tag').textContent = '◈ HOME BASE · '+home.name;
+  get('home-tag').textContent = home.name;
   if (cities[home.id]) get('city').value = home.id;
   showView('planner');
 }
@@ -112,6 +112,7 @@ get('guide').addEventListener('close',()=>{
 get('profile').onclick=()=>showView('shop');
 get('open-shop').onclick=()=>showView('shop');
 get('brand-icon').innerHTML=icon('compass');
+get('base-edit').innerHTML=icon('edit');
 get('menu').innerHTML=icon('menu');
 get('open-shop').innerHTML=icon('shop')+' Shop';
 get('menu').onclick=()=>get('menu-dialog').showModal();
