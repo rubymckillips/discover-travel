@@ -1,0 +1,54 @@
+const interests = {
+  art: /art|paint|gallery|design|monet|sketch/,
+  museum: /museum|exhibit/,
+  history: /histori|history|castle|ancient|heritage/,
+  architecture: /architect|church|cathedral|building/,
+  food: /food|eat|lunch|dinner|bakery|restaurant|snack|coffee|breakfast|brunch/,
+  market: /market|shop|local stalls/,
+  outdoors: /outside|outdoor|walk|garden|park|nature/,
+  quiet: /quiet|slow|relax|calm|peace|chill/,
+  indoors: /rain|indoor|cold|snow/,
+  views: /view|photo|sunset|scenic/
+};
+
+export function planDay(city, {prompt, minutes, budget, start}) {
+  const words = prompt.toLowerCase();
+  const costMatch = words.match(/(?:under|less than|budget(?: of)?)\s*(?:€|eur\s*)?(\d+)\s*(?:euros?|eur|€)?/);
+  const timeMatch = words.match(/\b(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?)\b/);
+  const limit = Math.min(budget, costMatch ? Number(costMatch[1]) : budget);
+  const duration = Math.min(minutes, timeMatch ? Number(timeMatch[1]) * (/^h/.test(timeMatch[2]) ? 60 : 1) : minutes);
+  const wanted = Object.keys(interests).filter(key => interests[key].test(words));
+  const exclusions = Object.keys(interests).filter(key => new RegExp('(?:no |skip |avoid )' + key).test(words));
+  const [hour, minute] = start.split(':').map(Number);
+  const ranked = city.stops.filter(stop => !exclusions.some(key => stop.tags.includes(key)))
+    .map(stop => ({stop, score: wanted.filter(key => stop.tags.includes(key)).length + (words.includes(stop.name.toLowerCase()) ? 4 : 0)}))
+    .sort((a,b) => b.score - a.score);
+  let elapsed = 0;
+  let cost = 0;
+  const itinerary = [];
+  for (const {stop} of ranked) {
+    const transfer = itinerary.length ? 25 : 0;
+    if (elapsed + transfer + stop.minutes > duration || cost + stop.cost > limit) continue;
+    elapsed += transfer;
+    itinerary.push({...stop, at: hour * 60 + minute + elapsed, transfer});
+    cost += stop.cost;
+    elapsed += stop.minutes;
+  }
+  return {itinerary, elapsed, cost, wanted: wanted.filter(key => !exclusions.includes(key)), limit};
+}
+
+export function clock(minutes) {
+  return String(Math.floor(minutes / 60) % 24).padStart(2,'0') + ':' + String(minutes % 60).padStart(2,'0') + (minutes >= 1440 ? ' +1 day' : '');
+}
+
+export function connections(home, city) {
+  if (home.id === city.id) return [];
+  const from = encodeURIComponent(home.name);
+  const to = encodeURIComponent(city.name);
+  const distance = Math.hypot((home.lat-city.lat)*111,(home.lon-city.lon)*75);
+  const railjet = [home.id,city.id].sort().join(':') === '0:1';
+  const train = {icon:'🚆', name:'Train', note:railjet ? 'Check direct ČD / ÖBB Railjet between the main stations.' : 'Compare station-to-station options and connections.', url:'https://www.bahn.com/en'};
+  const coach = {icon:'🚌',name:'Coach',note:'Check coach fares first when cost matters. Compare luggage and arrival times.',url:'https://www.flixbus.com/'};
+  const flight = {icon:'✈',name:'Flight',note:'Compare total travel time including airport transfers and bags.',url:'https://www.google.com/travel/flights?q=Flights%20from%20'+from+'%20to%20'+to};
+  return distance < 600 ? [train,coach,flight] : [flight,train,coach];
+}
