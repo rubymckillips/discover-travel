@@ -18,4 +18,11 @@ const transport = {
   car:'<path fill="#459783" d="m5 15 4-8h13l5 8 3 3v7H2v-7Z"/><path fill="#c4e8e8" d="m8 15 3-6h10l3 6Z"/><path stroke="#276051" stroke-width="1.2" d="M16 9v6m-10 6h20"/><path stroke="#f1ca78" stroke-width="2" d="M4 19h3m18 0h3"/><circle cx="8" cy="25" r="3" fill="#202f40"/><circle cx="24" cy="25" r="3" fill="#202f40"/>',
   local:'<path fill="#d59e4b" d="M16 2a10 10 0 0 1 10 10c0 7-10 17-10 17S6 19 6 12A10 10 0 0 1 16 2Z"/><circle cx="16" cy="12" r="5" fill="#f0d193"/><circle cx="16" cy="12" r="2" fill="#594b58"/>'
 };
-export const transportArt = name => '<svg class="transport-art" viewBox="0 0 32 32" aria-hidden="true">'+(transport[name]??transport.local)+'</svg>';
+const transportDetails = {
+  train:'<path d="M10 4h12m-9 2h6m-7 4-2 3m10-3-2 3" stroke="#e3eff9" stroke-opacity=".7" stroke-width=".95" fill="none"/><path d="M11 26h10m-12 3h14" stroke="#637486" stroke-width="1.2"/>',
+  flight:'<path d="M24 7q-3 0-6 4l-5 6m6 0 2 7" stroke="#f0eafa" stroke-width="1.2" fill="none"/><path d="M5 21l2 1m18-12 2-3" stroke="#aee9e5" stroke-width="1.1" stroke-linecap="round"/>',
+  coach:'<path d="M5 22h4m13 0h5" stroke="#ffdc92" stroke-width="1.2"/><path d="M8 10h3m3 0h3m3 0h3" stroke="#f0f9f7" stroke-opacity=".8"/><circle cx="9" cy="25" r="1" fill="#b4c3cf"/><circle cx="23" cy="25" r="1" fill="#b4c3cf"/>',
+  car:'<path d="M9 16h14m-13 2h3m6 0h3" stroke="#bbe8d2" stroke-width=".85"/><path d="M6 23h21" stroke="#28675f" stroke-width="1.4"/><circle cx="8" cy="25" r="1.2" fill="#a9c1c3"/><circle cx="24" cy="25" r="1.2" fill="#a9c1c3"/>',
+  local:'<path d="M9 13q0-7 6-8" fill="none" stroke="#ffe8b0" stroke-width="1.35" stroke-linecap="round"/><ellipse cx="16" cy="29" rx="6" ry="1.3" fill="#a9958c" opacity=".5"/>'
+};
+export const transportArt = name => '<svg class="transport-art" viewBox="0 0 32 32" aria-hidden="true">'+(transport[name]??transport.local)+(transportDetails[name]??transportDetails.local)+'</svg>';

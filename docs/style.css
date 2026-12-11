@@ -118,3 +118,10 @@ select{appearance:none;padding-right:34px;background-image:url("data:image/svg+x
 .route-history small{font-size:.8rem}
 .souvenirs .garment{background:radial-gradient(ellipse at 50% 50%,#3a495e,#1a2936 75%);border-color:#56717a}
 .souvenirs article{border-left:2px solid #6caea4}
+
+#portrait{background:radial-gradient(ellipse at 50% 35%,#526c72 0%,#334e57 47%,#273943 82%)}
+#shop-avatar svg{height:312px;width:auto;max-width:100%;filter:drop-shadow(2px 7px 9px #14273175)}
+.garment{padding:1px;background:radial-gradient(ellipse at 52% 40%,#4b6271,#203442 79%)}
+.garment svg{filter:drop-shadow(1px 2px 2px #0e1726)}
+.mode-picker .transport-art{width:33px;height:33px}
+@media(max-width:420px){#shop-avatar svg{height:264px}}

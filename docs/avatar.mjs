@@ -28,6 +28,7 @@ export const catalog = {
   ]
 };
 const skins={'🧑🏻':'#efc2a7','🧑🏼':'#dba78b','🧑🏽':'#b98064','🧑🏾':'#916149','🧑🏿':'#674635'};
+const textile='<path d="m18 27 4-3v29h19v3H22V27Zm22-14 6 1 8 10-6 4-5-6Z" fill="#24384e" opacity=".19"/><path d="M24 29v21m16-21v21m-16 3h16" fill="none" stroke="#f5e9dd" stroke-opacity=".38" stroke-width=".8"/>';
 const shirt='M17 11 26 7 32 13 38 7 47 11 56 24 47 31 43 25 43 57H21V25l-4 6-9-7Z';
 const art=(body,view='0 0 64 64')=>'<svg viewBox="'+view+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+body+'</svg>';
 const line=(d,color='#202537',width=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round"/>';
@@ -66,21 +67,40 @@ export function renderAvatar(target, state) {
   const face=woman?'M43 34Q50 24 64 25t22 11l-3 20q-3 12-19 19-14-5-19-16Z':'M44 33l10-9h20l11 10v22L76 71H53L44 57Z';
   const body=woman?'M45 85l13-7h12l13 7 14 8-6 20-9-3-4 13 8 15H42l8-15-4-13-9 3-6-20Z':'M45 83l13-5h12l13 5 18 9-8 21-10-5 1 30H44l1-30-10 5-8-21Z';
   const pants=woman?'M45 134h38l-2 41-3 24H65l-1-44-2 44H49l-4-25Z':'M43 133h42l-1 66H68l-4-45-4 45H44Z';
+  const layer = target.id || 'wardrobe-figure';
+  const shadeId=layer+'-shade';
+  const shineId=layer+'-shine';
+  const hairTexture={
+    crop:'M44 31q11-13 24-11m-22 15q14-12 28-12m-5-3q10 0 14 10',
+    wave:'M43 33q9-18 29-15m-30 20q8-16 25-17m6-2q8 3 12 14',
+    bob:'M42 49V34q7-16 20-17m-15 22q4-15 18-19m4 1q17 5 17 28m-4-15 2 22',
+    long:'M40 66q6-15 2-28 6-19 20-21m-15 27q1-14 13-21m14 1q14 9 12 25l1 17m-6-27q-3 13 4 28'
+  };
+  const hairGloss=line(hairTexture[state.hair]??hairTexture.crop,'#ecd2be',1.25).replace('<path','<path opacity=".33"');
+  const complexion='<path d="M45 36q5-7 14-9l-2 13-6 11 3 12 8 8-8-3-9-12Z" fill="#fff1cf" opacity=".18"/>'+
+    '<path d="M75 30q11 7 10 19l-4 11-9 9-8 3 10-10 4-11Z" fill="#542627" opacity=".15"/>'+
+    '<ellipse cx="51" cy="56" rx="4" ry="2.35" fill="#d37873" opacity=".36"/><ellipse cx="77" cy="56" rx="4" ry="2.35" fill="#d37873" opacity=".36"/>';
+  const eyes='<g fill="#f4e9df" stroke="#503e43" stroke-width=".75"><path d="M49 48q4.7-3.5 9 0-5 3-9 0Z"/><path d="M70 48q4.5-3.5 9 0-4 3-9 0Z"/></g>'+
+    '<g fill="#403634"><circle cx="54" cy="48" r="1.55"/><circle cx="74" cy="48" r="1.55"/></g><g fill="#f4eee2"><circle cx="54.4" cy="47.6" r=".48"/><circle cx="74.4" cy="47.6" r=".48"/></g>';
   target.innerHTML=art(
+    '<defs><linearGradient id="'+shadeId+'" x2="1" y2="1"><stop stop-color="#26374c" stop-opacity="0"/><stop offset="1" stop-color="#192b3c" stop-opacity=".38"/></linearGradient><linearGradient id="'+shineId+'" x2="1" y2="1"><stop stop-color="#fff1d8" stop-opacity=".30"/><stop offset="1" stop-color="#fff1d8" stop-opacity="0"/></linearGradient></defs>'+
     '<ellipse cx="64" cy="213" rx="38" ry="5" fill="#121e2b" opacity=".55"/>'+
     '<g stroke="'+outline+'" stroke-width="2" stroke-linejoin="round">'+
     '<path d="'+pants+'" fill="#465970"/><path d="M46 199h16v11H36v-5Zm20 0h16l10 6v5H66Z" fill="#d0d7d6"/>'+
     '<path d="M38 102l-6 14-3 24 3 8 7-2 2-23 6-13m43-8 6 14 3 24-3 8-7-2-2-23-6-13" fill="'+skin+'"/>'+
-    '<path d="'+body+'" fill="'+(souvenir||garment)+'"/>'+
+    '<path d="'+body+'" fill="'+(souvenir||garment)+'"/><path d="'+body+'" fill="url(#'+shadeId+')" stroke="none"/><path d="'+body+'" fill="url(#'+shineId+')" stroke="none"/>'+
     '<path d="M57 67h14v14l-7 6-7-6Z" fill="'+skin+'"/>'+
     '<path d="M44 46q-9-5-8 4 0 7 9 6m39-10q9-5 8 4 0 7-9 6" fill="'+skin+'"/>'+
     '<path d="'+face+'" fill="'+skin+'"/><path d="'+(cut[state.hair]??cut.crop)+'" fill="'+hair+'"/></g>'+
     '<path d="M46 139h7l-2 38-1 20h-4Zm27 4h8l-1 29-4 25h-4Z" fill="#7892a7" opacity=".32"/>'+
-    '<path d="m47 35 7-8 10-2 9 3-10 4-11 16-4 5Z" fill="#f4d7c4" opacity=".28"/>'+
+    complexion+hairGloss+
     '<path d="m48 88 5-4 8 5-9 7-3 35h-5l1-22Z" fill="#f6e9d6" opacity=".18"/>'+
     '<path d="M47 181l3 14m29-14-2 14M53 140l-4 11m26-11 4 11M39 208h21m8 0h21" stroke="#29394e" stroke-width="1.5" fill="none"/>'+
     '<path d="M49 43l8-2m14 0 8 2" stroke="'+hair+'" stroke-width="1.6" fill="none"/>'+
-    '<path d="M52 48h4m16 0h4m-13 1-2 8 4 1m-7 5q6 5 12 0" stroke="#573e39" fill="none" stroke-width="1.45" stroke-linecap="round"/>'+
+    eyes+line('m63 50-2 7 4 1','#87574e',1)+
+    '<path d="M58 63q6 2.2 12 0-5.7 5.1-12 0Z" fill="#a75f59"/><path d="M59 63.5q5.3 1.4 10 0" fill="none" stroke="#673d42" stroke-width=".7"/>'+
+    line('M41 205h13m-10-2h8m20 2h12m-12-2h8','#7a8a97',1)+
+    line('m47 113-1 14m35-14 1 14m-33 17-1 24m31-24 1 25','#263349',.8)+
     (woman?'<circle cx="42" cy="55" r="1.8" fill="#e2eee3"/><circle cx="86" cy="55" r="1.8" fill="#e2eee3"/>':'')+
     line('M46 97l-7 12m43-12 7 12M47 135h34',souvenir?'#627581':'#29394e',1.35)+
     (souvenir?'<g text-anchor="middle" fill="#192b3b" font-family="system-ui,sans-serif" font-weight="800"><text x="64" y="108" font-size="12">I ♥</text><text x="64" y="118" font-size="9"'+(city.length>5?' textLength="34" lengthAdjust="spacingAndGlyphs"':'')+'>'+city+'</text></g>':jersey)+accessory+jewelry,'0 0 128 222');
@@ -88,14 +108,14 @@ export function renderAvatar(target, state) {
 export function renderSwatch(target, id, category='shirts') {
   if(category==='shirts'){
     const code=['PRAGUE','VIENNA','MUNICH','ZÜRICH','AMS','PARIS','VENICE','ROME','KRAKÓW','BUDAPEST'][id];
-    target.innerHTML=art('<path d="'+shirt+'" fill="'+cityThemes[id]+'" stroke="#31405b" stroke-width="2"/>'+line('m26 8 6 7 6-7m-16 44h20','#556282',1)+'<text x="32" y="37" text-anchor="middle" font-size="6" fill="#303650" font-family="monospace">I ♥</text><text x="32" y="44" text-anchor="middle" font-size="4" fill="#303650" font-family="monospace">'+code+'</text>');
+    target.innerHTML=art('<path d="'+shirt+'" fill="'+cityThemes[id]+'" stroke="#31405b" stroke-width="2"/>'+textile+line('m26 8 6 7 6-7m-16 44h20','#556282',1)+'<text x="32" y="37" text-anchor="middle" font-size="6" fill="#303650" font-family="monospace">I ♥</text><text x="32" y="44" text-anchor="middle" font-size="4" fill="#303650" font-family="monospace">'+code+'</text>');
     return;
   }
   const item=catalog[category].find(entry=>entry.id===id);
   if(category==='hair') {
     target.innerHTML=art('<path d="M15 29Q15 10 32 10T49 29l-4 17-8 9H27l-8-9Z" fill="#d8aa90"/><path d="M14 32V21l6-10 9-4h12l9 8v'+(id==='long'?35:id==='bob'?26:12)+'l-9-5V23l-12-5-10 8v8Z" fill="'+item.color+'"/>'+line('M24 31h3m10 0h3m-11 9h6','#433140',1.5));
   } else if(category==='clothing') {
-    target.innerHTML=art('<path d="'+shirt+'" fill="'+item.color+'" stroke="#313950" stroke-width="2"/>'+line(id==='olive'?'M32 15v40m-8-17h5m6 0h5':id==='rust'?'M32 15v41m-9-22h6v7h-6zm12 0h6v7h-6z':'M24 52h16m-12-35h8','#30364f',1.6));
+    target.innerHTML=art('<path d="'+shirt+'" fill="'+item.color+'" stroke="#313950" stroke-width="2"/>'+textile+line(id==='olive'?'M32 15v40m-8-17h5m6 0h5':id==='rust'?'M32 15v41m-9-22h6v7h-6zm12 0h6v7h-6z':'M24 52h16m-12-35h8','#30364f',1.6));
   } else {
     const shapes={
       plain:line('M19 32h26','#a7b6be',2),
