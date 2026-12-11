@@ -24,5 +24,8 @@ I wanted to build this first because I’ll be based in Prague and want to visit
 
 ### What's new (my own words)
 
+In round 2, I added a travel passport and souvenir shop. You can stamp places you’ve visited, see how you got there on the map, and earn points to customize your avatar. Planning and visiting a city unlocks its shirt.
 
 ### Why next (my own words)
+
+It added more personality and payoff, because collecting stamps or picking up souvenirs makes the experience feel more real and rewarding. It also keeps more momentum going for traveling to more countries and expanding the travel map. Adding more to the travel passport creates something really cool to look back on at the end of study abroad! It also uses the travel details or progress you just set up and turns them into something tangible and fun.
