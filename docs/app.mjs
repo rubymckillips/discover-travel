@@ -3,7 +3,7 @@ import {clock, planDay, connections} from './planner.mjs?v=field-guide-3';
 
 import {drawMap, points, pointsPerVisit, purchase, recordVisit, souvenirPrice, unlockable} from './passport.mjs?v=traveler-4';
 
-import {catalog, renderAvatar, renderSwatch} from './avatar.mjs?v=traveler-4';
+import {catalog, renderAvatar, renderSwatch} from './avatar.mjs?v=traveler-5';
 import {icon} from './icons.mjs';
 
 const get = id => document.getElementById(id);
@@ -302,7 +302,7 @@ function renderShop() {
   }
   renderAvatar(get('shop-avatar'),shown);
   renderAvatar(get('mast-avatar'),passport);
-  get('preview-caption').textContent=preview ? 'Trying on '+preview.name : 'Select an item to preview it.';
+  get('preview-caption').textContent=preview ? 'Trying on '+preview.name : (cities[passport.equipped] ? 'Wearing: I ♥ '+cities[passport.equipped].name+' · Select an item to preview it.' : 'Select an item to preview it.');
   for (const button of document.querySelectorAll('[data-form]')) button.setAttribute('aria-pressed',button.dataset.form===(passport.form??'man'));
   for (const button of document.querySelectorAll('[data-tone]')) button.setAttribute('aria-pressed',tones[button.dataset.tone]===passport.avatar);
   for (const button of document.querySelectorAll('[data-category]')) button.setAttribute('aria-pressed',button.dataset.category===category);

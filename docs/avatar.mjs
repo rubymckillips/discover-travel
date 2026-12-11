@@ -63,7 +63,7 @@ export function renderAvatar(target, state) {
     '<path d="M52 48h4m16 0h4m-13 1-2 8 4 1m-7 5q6 5 12 0" stroke="#573e39" fill="none" stroke-width="1.45" stroke-linecap="round"/>'+
     (woman?'<circle cx="42" cy="55" r="1.8" fill="#e2eee3"/><circle cx="86" cy="55" r="1.8" fill="#e2eee3"/>':'')+
     line('M46 97l-7 12m43-12 7 12M47 135h34',souvenir?'#627581':'#29394e',1.35)+
-    (souvenir?'<g text-anchor="middle" fill="#192b3b" font-family="system-ui,sans-serif" font-weight="800"><text x="64" y="108" font-size="12">I ♥</text><text x="64" y="121" font-size="'+(city.length>7?7.5:9)+'">'+city+'</text></g>':jersey)+accessory,'0 0 128 222');
+    (souvenir?'<g text-anchor="middle" fill="#192b3b" font-family="system-ui,sans-serif" font-weight="800"><text x="64" y="108" font-size="12">I ♥</text><text x="64" y="118" font-size="9"'+(city.length>5?' textLength="34" lengthAdjust="spacingAndGlyphs"':'')+'>'+city+'</text></g>':jersey)+accessory,'0 0 128 222');
 }
 export function renderSwatch(target, id, category='shirts') {
   if(category==='shirts'){
