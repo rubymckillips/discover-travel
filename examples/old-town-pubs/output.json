@@ -1,0 +1,56 @@
+{
+  "title": "An Old Town pub crawl",
+  "mustSee": "U Zlatého Tygra for a classic Prague pub atmosphere.",
+  "assumptions": [
+    "November 18 Czech National Bank reference rate: 1 USD = 22.23 CZK. USD prices are approximate."
+  ],
+  "stops": [
+    {
+      "time": "5 p.m.",
+      "place": "U Medvídků",
+      "reason": "Historic brewery. Smoked sausages 195 CZK ($8.77) and estimated beer 80–120 CZK ($3.60–$5.40).",
+      "source": "https://umedvidku.cz/en/restaurant/menu-card/"
+    },
+    {
+      "time": "6:15 p.m.",
+      "place": "U Zlatého Tygra",
+      "reason": "Classic beer hall, Pilsner 73 CZK ($3.28). Move on if full. Regular hours 3–11 p.m.",
+      "source": "https://www.uzlatehotygra.cz/en/drink-menu/"
+    },
+    {
+      "time": "7:30 p.m.",
+      "place": "Lokál Dlouhááá",
+      "reason": "Tank-beer pub. Estimated drink 75–110 CZK ($3.37–$4.95). Water or nonalcoholic beer is an option. Total with food and a drink at each stop 423–498 CZK ($19.03–$22.40).",
+      "source": "https://prague.eu/en/objevujte/lokal-dlouhaaa/"
+    }
+  ],
+  "checks": [
+    "Start around 5 p.m. if there is still time in Prague."
+  ],
+  "sources": [
+    {
+      "title": "U Medvídků",
+      "url": "https://umedvidku.cz/en/restaurant/menu-card/"
+    },
+    {
+      "title": "U Zlatého Tygra",
+      "url": "https://www.uzlatehotygra.cz/en/drink-menu/"
+    },
+    {
+      "title": "Lokál Dlouhááá",
+      "url": "https://prague.eu/en/objevujte/lokal-dlouhaaa/"
+    },
+    {
+      "title": "U Medvídků hours",
+      "url": "https://prague.eu/en/objevujte/u-medvidku-restaurant-and-brewery/"
+    },
+    {
+      "title": "Lokál drinks",
+      "url": "https://lokal-dlouha.ambi.cz/en/menu/drinks"
+    },
+    {
+      "title": "Czech National Bank exchange rates",
+      "url": "https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing"
+    }
+  ]
+}

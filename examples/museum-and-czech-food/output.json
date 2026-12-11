@@ -1,0 +1,46 @@
+{
+  "title": "A museum and Czech food this afternoon",
+  "mustSee": "National Museum, Historical Building. The building itself is worth seeing, and the museum complex gives you room to pick exhibits that catch your eye.",
+  "assumptions": [
+    "Suggested afternoon start: 3 p.m."
+  ],
+  "stops": [
+    {
+      "time": "3–4:45 p.m.",
+      "place": "National Museum, Historical Building",
+      "reason": "Start at the top of Wenceslas Square. The museum lists closing at 6 p.m. and standard admission at 360 Kč.",
+      "source": "https://publikace.nm.cz/en/visit-us/buildings/museum-complex-of-the-national-museum"
+    },
+    {
+      "time": "Around 5:15 p.m.",
+      "place": "Vinohradský Parlament, Korunní 1",
+      "reason": "Head into nearby Vinohrady for contemporary takes on traditional Czech cooking. Look for the dumpling tasting with Czech sauces if available.",
+      "source": "https://www.vinohradskyparlament.cz/eng/tasting"
+    }
+  ],
+  "checks": [
+    "Check availability of the dumpling tasting. The restaurant takes reservations."
+  ],
+  "sources": [
+    {
+      "title": "National Museum visitor information",
+      "url": "https://publikace.nm.cz/en/visit-us/buildings/museum-complex-of-the-national-museum"
+    },
+    {
+      "title": "National Museum tickets",
+      "url": "https://www.nm.cz/en/visit-us/tickets"
+    },
+    {
+      "title": "Vinohradský Parlament contact and reservations",
+      "url": "https://www.vinohradskyparlament.cz/eng/contact/"
+    },
+    {
+      "title": "Prague City Tourism: Vinohradský Parlament",
+      "url": "https://prague.eu/en/objevujte/vinohradsky-parlament-restaurant/"
+    },
+    {
+      "title": "Vinohradský Parlament dumpling tasting",
+      "url": "https://www.vinohradskyparlament.cz/eng/tasting"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "title": "A Saturday in Prague for $50",
+  "mustSee": "Trade Fair Palace. The First Czechoslovak Republic exhibition brings Czech and Central European art together with the history of the early republic.",
+  "assumptions": [
+    "No specific Saturday was given. Treat this plan as tentative.",
+    "Estimated total: 1,018 Kč, about $46. The November 18 Czech National Bank reference rate was 1 USD = 22.23 Kč, so $50 was about 1,112 Kč."
+  ],
+  "stops": [
+    {
+      "time": "10:30 a.m.–12:45 p.m.",
+      "place": "Trade Fair Palace",
+      "reason": "Start with the First Czechoslovak Republic exhibition. Standard admission is 250 Kč. Regular Saturday hours are 10 a.m.–6 p.m.",
+      "source": "https://www.ngprague.cz/en/event/404/1918-1938"
+    },
+    {
+      "time": "1:15 p.m.",
+      "place": "Lokál Nad Stromovkou",
+      "reason": "Have a Czech lunch. Set aside 350 Kč and check the day’s menu before ordering. Saturday opening is from 11:30 a.m.",
+      "source": "https://lokal-nadstromovkou.ambi.cz/en/"
+    },
+    {
+      "time": "2:30–4 p.m.",
+      "place": "Stromovka",
+      "reason": "Walk through the former royal game reserve after the museum and lunch.",
+      "source": "https://prague.eu/en/objevujte/royal-game-reserve-stromovka/"
+    },
+    {
+      "time": "4:30 p.m. onward",
+      "place": "Letná Metronome",
+      "reason": "Make this outdoor stop if the weather is good. Allow 120 Kč for coffee or a snack, 220 Kč for a simple dinner, and 78 Kč for two 30-minute paper transit tickets.",
+      "source": "https://prague.eu/en/objevujte/metronome/"
+    }
+  ],
+  "checks": [
+    "Confirm opening hours and the restaurant menu for your Saturday. Food amounts are spending targets."
+  ],
+  "sources": [
+    {
+      "title": "National Gallery exhibition",
+      "url": "https://www.ngprague.cz/en/event/404/1918-1938"
+    },
+    {
+      "title": "National Gallery admission",
+      "url": "https://www.ngprague.cz/en/about/admission"
+    },
+    {
+      "title": "Trade Fair Palace hours",
+      "url": "https://prague.eu/en/objevujte/national-gallery-prague-trade-fair-palace-veletrzni-palac/"
+    },
+    {
+      "title": "Lokál Nad Stromovkou",
+      "url": "https://lokal-nadstromovkou.ambi.cz/en/"
+    },
+    {
+      "title": "Prague City Tourism: Stromovka",
+      "url": "https://prague.eu/en/objevujte/royal-game-reserve-stromovka/"
+    },
+    {
+      "title": "Prague City Tourism: Metronome",
+      "url": "https://prague.eu/en/objevujte/metronome/"
+    },
+    {
+      "title": "Prague Integrated Transport fares",
+      "url": "https://pid.cz/tarif-web/adult.php?cat=DOS&lang=en&lt=0&range=P-B"
+    },
+    {
+      "title": "Czech National Bank exchange rates",
+      "url": "https://www.cnb.cz/en/index.html?cnb_date=1496168445599"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Vítkov Hill to Karlín",
+  "mustSee": "See the Jan Žižka statue and sweeping Prague views at the National Memorial.",
+  "assumptions": ["2–5 p.m. round trip from Old Town Square. Times are approximate.", "Estimated total: 212–292 CZK ($9.54–$13.14). Czech National Bank reference rate on November 18: 1 USD = 22.23 CZK."],
+  "stops": [
+    {"time":"2–2:35 p.m.","place":"Staroměstská to U Památníku","reason":"From Old Town Square, walk to the Staroměstská bus stop. Take bus 207 through Florenc to U Památníku and walk uphill to the memorial. Direct bus, 36 CZK ($1.62) app fare.","source":"https://pid.cz/zastavkove-jizdni-rady/?cid=207&from=1788213600&type=bus"},
+    {"time":"2:35–3:10 p.m.","place":"National Memorial exterior","reason":"See the Jan Žižka statue and views from a site tied to medieval Czech history and early Czechoslovakia. 0 CZK ($0).","source":"https://prague.eu/en/objevujte/national-memorial-on-vitkov-hill/"},
+    {"time":"3:10–4:10 p.m.","place":"Vítkov paths and Žižkov tunnel","reason":"Walk the hill paths, descend to Tachovské náměstí, and take the pedestrian tunnel to Thámova in Karlín. This is the main walk. Expect some slope. 0 CZK ($0).","source":"https://www.praha3.cz/aktualne-z-trojky/o-praze-3/naucna-stezka-prahy-3/vzhuru-na-vitkov/eng"},
+    {"time":"4:10–4:35 p.m.","place":"Eska Karlín, Pernerova 49","reason":"Take a break with a Czech pastry and coffee at a bakery that makes its own breads and pastries. Estimated 140–220 CZK ($6.30–$9.90).","source":"https://eska.karlin.ambi.cz/en/"},
+    {"time":"4:35–5 p.m.","place":"Křižíkova to Můstek","reason":"Take metro B toward Zličín from Křižíkova to Můstek, then walk to Old Town Square. Return without retracing the outbound route. 36 CZK ($1.62) app fare.","source":"https://www.dpp.cz/cs/data/Dopravn%C3%AD%20sch%C3%A9mata/V%C3%BDlukov%C3%BD%20stav/2026/Schema_souhrnne_vylukove_od_3_4_2026.pdf"}
+  ],
+  "checks":["Check the bus and metro in PID Lítačka on the day."],
+  "sources":[
+    {"title":"PID bus 207 stops","url":"https://pid.cz/zastavkove-jizdni-rady/?cid=207&from=1788213600&type=bus"},
+    {"title":"Memorial information and photos","url":"https://prague.eu/en/objevujte/national-memorial-on-vitkov-hill/"},
+    {"title":"Vítkov Hill photos","url":"https://prague.eu/en/objevujte/vitkov/"},
+    {"title":"Prague 3 walking route","url":"https://www.praha3.cz/aktualne-z-trojky/o-praze-3/naucna-stezka-prahy-3/vzhuru-na-vitkov/eng"},
+    {"title":"Eska Karlín","url":"https://eska.karlin.ambi.cz/en/"},
+    {"title":"PID fares","url":"https://pid.cz/en/travel-information/airport-and-stations/"},
+    {"title":"Czech National Bank rates","url":"https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing"}
+  ]
+}

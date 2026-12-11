@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discover Prague</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4eee3;
+      --card: #fffbf3;
+      --ink: #292922;
+      --red: #80372c;
+      --line: #d6c8b5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 56rem); margin: 0 auto; padding: 3rem 0 4rem; }
+    .intro { border-top: 5px solid var(--red); border-bottom: 1px solid var(--line); padding: 1.5rem 0; }
+    h1, h2 { font-family: Georgia, serif; font-weight: normal; line-height: 1.1; margin: 0; }
+    h1 { font-size: clamp(2.8rem, 8vw, 5.4rem); }
+    h2 { font-size: clamp(1.45rem, 4vw, 2rem); }
+    h3 { font-size: 1rem; }
+    p { margin: .45rem 0; }
+    a { color: var(--red); text-underline-offset: .18em; overflow-wrap: anywhere; }
+    label { display: inline-flex; align-items: center; gap: .5rem; margin: 1.25rem 0; cursor: pointer; }
+    input { accent-color: var(--red); width: 1.1rem; height: 1.1rem; }
+    #outings { display: grid; gap: 1rem; }
+    article, .empty { background: var(--card); border: 1px solid var(--line); padding: clamp(1rem, 4vw, 2rem); }
+    article header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+    .decision { color: var(--red); font-size: .9rem; }
+    .must-see { border-left: 3px solid var(--red); padding-left: .7rem; margin: 1rem 0; }
+    .stops { list-style: none; margin: 1rem 0; padding: 0; }
+    .stops li { display: grid; grid-template-columns: minmax(4.4rem, 7rem) 1fr; gap: .7rem; border-top: 1px solid var(--line); padding: .65rem 0; }
+    .time { font-variant-numeric: tabular-nums; }
+    details { border-top: 1px solid var(--line); padding-top: .7rem; }
+    summary { cursor: pointer; }
+    .request { white-space: pre-wrap; overflow-wrap: anywhere; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Discover Prague</h1>
+      <p>Your outings for food, art, culture, and history.</p>
+    </header>
+    <label id="filter" hidden><input type="checkbox" id="shortlist"> Show shortlisted outings only</label>
+    <section id="outings" aria-label="Saved outings">
+      <!-- OUTING_CARDS -->
+    </section>
+    <p class="empty" id="no-matches" role="status" hidden>No shortlisted outings yet.</p>
+  </main>
+  <script>
+    const filter = document.querySelector("#filter");
+    const shortlist = document.querySelector("#shortlist");
+    const cards = [...document.querySelectorAll("#outings article")];
+    const empty = document.querySelector("#no-matches");
+
+    function applyFilter() {
+      for (const card of cards) {
+        card.hidden = shortlist.checked && card.dataset.decision !== "shortlisted";
+      }
+      empty.hidden = cards.some(card => !card.hidden);
+    }
+
+    if (cards.length) {
+      filter.hidden = false;
+      shortlist.addEventListener("change", applyFilter);
+      applyFilter();
+    }
+  </script>
+</body>
+</html>

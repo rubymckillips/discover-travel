@@ -1,0 +1,42 @@
+{
+  "title": "A memorable half-day for $20",
+  "mustSee": "Walk the fortress grounds and ramparts at Vyšehrad.",
+  "assumptions": [
+    "November 18 Czech National Bank reference rate: 1 USD = 22.23 CZK. USD prices are approximate."
+  ],
+  "stops": [
+    {
+      "time": "10 a.m.–12:15 p.m.",
+      "place": "Vyšehrad",
+      "reason": "Fortress grounds and river views. Outdoor visit 0 CZK ($0).",
+      "source": "https://praha-vysehrad.cz/en/visit/"
+    },
+    {
+      "time": "Around 1 p.m.",
+      "place": "Havelská Koruna",
+      "reason": "Svíčková 201 CZK ($9.04), broth 62 CZK ($2.79). Two 30-minute app tickets 72 CZK ($3.24). Total 335 CZK ($15.07), leaving about 110 CZK ($4.93).",
+      "source": "https://www.havelska-koruna.cz/restaurace.html"
+    }
+  ],
+  "checks": [
+    "Check whether your route needs a longer transit ticket."
+  ],
+  "sources": [
+    {
+      "title": "Vyšehrad",
+      "url": "https://praha-vysehrad.cz/en/visit/"
+    },
+    {
+      "title": "Havelská Koruna",
+      "url": "https://www.havelska-koruna.cz/restaurace.html"
+    },
+    {
+      "title": "PID fares",
+      "url": "https://pid.cz/en/travel-information/airport-and-stations/"
+    },
+    {
+      "title": "Czech National Bank exchange rates",
+      "url": "https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing"
+    }
+  ]
+}

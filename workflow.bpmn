@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="definitions" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="collaboration">
+    <bpmn:participant id="workflow" name="Discover Prague" processRef="workflow_process" />
+  </bpmn:collaboration>
+  <bpmn:process id="workflow_process" isExecutable="false">
+    <bpmn:laneSet id="lanes">
+      <bpmn:lane id="lane_human" name="HUMAN operator">
+        <bpmn:flowNodeRef>request_given</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>review_outing</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_agent" name="AI AGENT">
+        <bpmn:flowNodeRef>research_outing</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_program" name="PROGRAM">
+        <bpmn:flowNodeRef>save_outing</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>run_saved</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="request_given" name="Outing requested">
+      <bpmn:outgoing>to_research_outing</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="research_outing" name="Research and draft outing&#10;research-prague-outing.md">
+      <bpmn:documentation>ps5/skills/research-prague-outing/SKILL.md</bpmn:documentation>
+      <bpmn:incoming>to_research_outing</bpmn:incoming>
+      <bpmn:outgoing>to_review_outing</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="research_outing_writes_draft">
+        <bpmn:targetRef>draft</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="review_outing" name="Review outing and give decision">
+      <bpmn:incoming>to_review_outing</bpmn:incoming>
+      <bpmn:outgoing>to_save_outing</bpmn:outgoing>
+      <bpmn:property id="review_outing_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="review_outing_reads_draft">
+        <bpmn:sourceRef>draft</bpmn:sourceRef>
+        <bpmn:targetRef>review_outing_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+    </bpmn:userTask>
+    <bpmn:scriptTask id="save_outing" name="Save request, output and decision&#10;guide.py">
+      <bpmn:documentation>ps5/guide.py</bpmn:documentation>
+      <bpmn:incoming>to_save_outing</bpmn:incoming>
+      <bpmn:outgoing>to_run_saved</bpmn:outgoing>
+      <bpmn:property id="save_outing_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="save_outing_reads_draft">
+        <bpmn:sourceRef>draft</bpmn:sourceRef>
+        <bpmn:targetRef>save_outing_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="save_outing_writes_saved_runs">
+        <bpmn:targetRef>saved_runs</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:scriptTask>
+    <bpmn:endEvent id="run_saved" name="Outing run saved">
+      <bpmn:incoming>to_run_saved</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="to_research_outing" sourceRef="request_given" targetRef="research_outing" />
+    <bpmn:sequenceFlow id="to_review_outing" sourceRef="research_outing" targetRef="review_outing" />
+    <bpmn:sequenceFlow id="to_save_outing" sourceRef="review_outing" targetRef="save_outing" />
+    <bpmn:sequenceFlow id="to_run_saved" sourceRef="save_outing" targetRef="run_saved" />
+    <bpmn:dataObject id="draft_object" />
+    <bpmn:dataObjectReference id="draft" name="Draft outing (JSON)" dataObjectRef="draft_object" />
+    <bpmn:dataStoreReference id="saved_runs" name="Saved runs (ps5/examples/)" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="diagram">
+    <bpmndi:BPMNPlane id="plane" bpmnElement="collaboration">
+      <bpmndi:BPMNShape id="workflow_di" bpmnElement="workflow" isHorizontal="true">
+        <dc:Bounds x="65" y="45" width="1060" height="620" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_human_di" bpmnElement="lane_human" isHorizontal="true">
+        <dc:Bounds x="95" y="45" width="1030" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_agent_di" bpmnElement="lane_agent" isHorizontal="true">
+        <dc:Bounds x="95" y="245" width="1030" height="195" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_program_di" bpmnElement="lane_program" isHorizontal="true">
+        <dc:Bounds x="95" y="440" width="1030" height="225" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="draft_di" bpmnElement="draft">
+        <dc:Bounds x="615" y="316" width="36" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="578" y="371" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="saved_runs_di" bpmnElement="saved_runs">
+        <dc:Bounds x="823" y="603" width="50" height="43" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="786" y="651" width="124" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="request_given_di" bpmnElement="request_given">
+        <dc:Bounds x="165" y="105" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="128" y="146" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="research_outing_di" bpmnElement="research_outing">
+        <dc:Bounds x="250" y="295" width="210" height="85" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="review_outing_di" bpmnElement="review_outing">
+        <dc:Bounds x="510" y="82" width="200" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="save_outing_di" bpmnElement="save_outing">
+        <dc:Bounds x="760" y="502" width="205" height="85" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="run_saved_di" bpmnElement="run_saved">
+        <dc:Bounds x="1025" y="525" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="988" y="566" width="110" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="to_research_outing_di" bpmnElement="to_research_outing">
+        <di:waypoint x="201" y="123" />
+        <di:waypoint x="225" y="123" />
+        <di:waypoint x="225" y="337" />
+        <di:waypoint x="250" y="337" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_review_outing_di" bpmnElement="to_review_outing">
+        <di:waypoint x="460" y="337" />
+        <di:waypoint x="480" y="337" />
+        <di:waypoint x="480" y="123" />
+        <di:waypoint x="510" y="123" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_save_outing_di" bpmnElement="to_save_outing">
+        <di:waypoint x="710" y="123" />
+        <di:waypoint x="736" y="123" />
+        <di:waypoint x="736" y="544" />
+        <di:waypoint x="760" y="544" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_run_saved_di" bpmnElement="to_run_saved">
+        <di:waypoint x="965" y="544" />
+        <di:waypoint x="1025" y="544" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="research_outing_writes_draft_di" bpmnElement="research_outing_writes_draft">
+        <di:waypoint x="460" y="353" />
+        <di:waypoint x="615" y="353" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="review_outing_reads_draft_di" bpmnElement="review_outing_reads_draft">
+        <di:waypoint x="633" y="316" />
+        <di:waypoint x="633" y="164" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="save_outing_reads_draft_di" bpmnElement="save_outing_reads_draft">
+        <di:waypoint x="651" y="353" />
+        <di:waypoint x="802" y="353" />
+        <di:waypoint x="802" y="502" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="save_outing_writes_saved_runs_di" bpmnElement="save_outing_writes_saved_runs">
+        <di:waypoint x="848" y="587" />
+        <di:waypoint x="848" y="603" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

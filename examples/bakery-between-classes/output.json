@@ -1,0 +1,28 @@
+{
+  "title": "A Czech bakery between classes",
+  "mustSee": "Antonínovo pekařství is a provisional choice if class is in Karlín.",
+  "assumptions": [
+    "November 18 Czech National Bank reference rate: 1 USD = 22.23 CZK. USD prices are approximate."
+  ],
+  "stops": [
+    {
+      "time": "Within the 30-minute break",
+      "place": "Antonínovo pekařství Karlín",
+      "reason": "Get a takeaway koláč. The delivery listing shows a pastry at 64 CZK ($2.88). Only go if it is five minutes or less from class each way.",
+      "source": "https://wolt.com/cs/cze/prague/venue/antoninovo-pekarstvi-karlin/items/kolace-10"
+    }
+  ],
+  "checks": [
+    "The campus was not specified. Give a building or a tram stop for a more precise match. The counter price may differ."
+  ],
+  "sources": [
+    {
+      "title": "Antonínovo pekařství Karlín",
+      "url": "https://wolt.com/cs/cze/prague/venue/antoninovo-pekarstvi-karlin/items/kolace-10"
+    },
+    {
+      "title": "Czech National Bank exchange rates",
+      "url": "https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing"
+    }
+  ]
+}

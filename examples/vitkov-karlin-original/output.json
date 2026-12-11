@@ -1,0 +1,52 @@
+{
+  "title": "Three hours outside Old Town",
+  "mustSee": "National Memorial on Vítkov Hill",
+  "assumptions": [
+    "Suggested 2–5 p.m. outing. USD conversions use 1 USD = 22.23 CZK (Czech National Bank, November 18, 2026)."
+  ],
+  "stops": [
+    {
+      "time": "Start, about 45 minutes",
+      "place": "National Memorial on Vítkov Hill",
+      "reason": "Visit the exterior and Jan Žižka statue. 0 CZK ($0).",
+      "source": "https://prague.eu/en/objevujte/national-memorial-on-vitkov-hill/"
+    },
+    {
+      "time": "Next 60–75 minutes",
+      "place": "Vítkov Hill paths toward Karlín",
+      "reason": "Take a medium-length walk. Expect some slope.",
+      "source": "https://prague.eu/en/objevujte/vitkov/"
+    },
+    {
+      "time": "Finish before 6 p.m.",
+      "place": "Eska Karlín, Pernerova 49",
+      "reason": "Czech pastry and coffee. Budget 140–220 CZK ($6.30–$9.90), a planning estimate.",
+      "source": "https://eska.karlin.ambi.cz/en/"
+    }
+  ],
+  "checks": [
+    "Check the bakery’s schedule before going."
+  ],
+  "sources": [
+    {
+      "title": "National Memorial",
+      "url": "https://prague.eu/en/objevujte/national-memorial-on-vitkov-hill/"
+    },
+    {
+      "title": "Vítkov Hill",
+      "url": "https://prague.eu/en/objevujte/vitkov/"
+    },
+    {
+      "title": "Eska Karlín",
+      "url": "https://eska.karlin.ambi.cz/en/"
+    },
+    {
+      "title": "Eska beverage menu",
+      "url": "https://eska.karlin.ambi.cz/menu/napojove-menu"
+    },
+    {
+      "title": "Czech National Bank",
+      "url": "https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing"
+    }
+  ]
+}

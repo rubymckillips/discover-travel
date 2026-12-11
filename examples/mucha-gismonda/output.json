@@ -1,0 +1,32 @@
+{
+  "title": "Mucha’s Gismonda",
+  "mustSee": "Alfons Mucha’s theatre poster for Sarah Bernhardt helped make him famous and is featured on the museum exhibition page.",
+  "assumptions": [
+    "November 18 Czech National Bank reference rate: 1 USD = 22.23 CZK. USD prices are approximate."
+  ],
+  "stops": [
+    {
+      "time": "Daily 10 a.m.–6 p.m.",
+      "place": "Mucha Museum, Panská 7",
+      "reason": "See Gismonda (1894–95). Adult admission is 300 CZK ($13.50) and student admission is 220 CZK ($9.90).",
+      "source": "https://www.mucha.cz/en/exibition"
+    }
+  ],
+  "checks": [
+    "Assumes central Prague. Confirm with the museum that the poster is on the wall that day if it is your reason for going."
+  ],
+  "sources": [
+    {
+      "title": "Mucha Museum, Panská 7",
+      "url": "https://www.mucha.cz/en/exibition"
+    },
+    {
+      "title": "Mucha Museum admission and hours",
+      "url": "https://www.mucha.cz/en/admissions"
+    },
+    {
+      "title": "Czech National Bank exchange rates",
+      "url": "https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing"
+    }
+  ]
+}
