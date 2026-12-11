@@ -1,7 +1,7 @@
 import {cities} from './cities.mjs';
-import {clock, planDay, connections} from './planner.mjs';
+import {clock, planDay, connections} from './planner.mjs?v=semester-1';
 
-import {drawMap, modes, points, pointsPerVisit, purchase, recordVisit, souvenirPrice, unlockable} from './passport.mjs';
+import {drawMap, modes, points, pointsPerVisit, purchase, recordVisit, souvenirPrice, unlockable} from './passport.mjs?v=semester-1';
 
 const get = id => document.getElementById(id);
 const escapeText = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
