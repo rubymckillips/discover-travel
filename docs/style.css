@@ -125,3 +125,5 @@ select{appearance:none;padding-right:34px;background-image:url("data:image/svg+x
 .garment svg{filter:drop-shadow(1px 2px 2px #0e1726)}
 .mode-picker .transport-art{width:33px;height:33px}
 @media(max-width:420px){#shop-avatar svg{height:264px}}
+#portrait{height:auto;min-height:386px}
+@media(max-width:420px){#portrait{min-height:338px}}
