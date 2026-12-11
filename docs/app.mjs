@@ -3,7 +3,7 @@ import {clock, planDay, connections} from './planner.mjs?v=souvenirs-5';
 
 import {drawMap, points, pointsPerVisit, purchase, recordVisit, shirtUnlocked, souvenirPrice, unlockable} from './passport.mjs?v=souvenirs-5';
 
-import {catalog, renderAvatar, renderSwatch} from './avatar.mjs?v=shirt-print-8';
+import {catalog, renderAvatar, renderSwatch} from './avatar.mjs?v=wardrobe-9';
 import {icon, transportArt} from './icons.mjs?v=artwork-6';
 import {convert, dualPrice} from './money.mjs';
 
@@ -171,7 +171,7 @@ function render() {
   return day;
 }
 
-const passport = {visits:{}, owned:[], planned:[], equipped:null, avatar:'🧑🏻', hair:'crop', clothing:'olive', accessories:'plain', jewelry:'plain'};
+const passport = {visits:{}, owned:[], planned:[], equipped:null, avatar:'🧑🏻', hair:'crop', hairColor:'natural', clothing:'olive', pants:'slate-jeans', accessories:'plain', jewelry:'plain'};
 try {
   const saved = JSON.parse(localStorage.getItem('discover-passport'));
   if (saved && Array.isArray(saved.owned) && saved.visits) Object.assign(passport,saved);
@@ -338,16 +338,24 @@ function renderShop() {
   for (const button of document.querySelectorAll('[data-tone]')) button.setAttribute('aria-pressed',tones[button.dataset.tone]===passport.avatar);
   for (const button of document.querySelectorAll('[data-category]')) button.setAttribute('aria-pressed',button.dataset.category===category);
   const shirts=category==='shirts';
-  const items=shirts ? cities.map(city=>({id:city.id,name:'I ♥ '+city.name,detail:city.country+' · city edition'})) : catalog[category];
-  get('souvenirs').innerHTML=items.map(item=>{
-    const available=!shirts||shirtUnlocked(passport,item.id);
-    const owned=!shirts||passport.owned.includes(item.id);
-    const equipped=shirts?passport.equipped===item.id:passport[category]===item.id && (category!=='clothing'||passport.equipped===null);
-    return '<article><div class="garment" data-swatch="'+item.id+'"></div><div><b>'+item.name+'</b><small>'+item.detail+'</small>'+
-      (available?'<button class="preview-link" type="button" data-preview="'+item.id+'" aria-pressed="'+(preview?.id===item.id&&preview.category===category)+'">Try on</button>':'<small>'+(!passport.planned.includes(item.id)&&!unlockable(passport,item.id)?'Build a plan and stamp a visit':!passport.planned.includes(item.id)?'Build an itinerary to unlock':'Stamp a visit to unlock')+'</small>')+'</div>'+
-      (available?'<button type="button" data-buy="'+item.id+'" '+(equipped||(!owned&&points(passport)<souvenirPrice)?'disabled':'')+'>'+(equipped?'Equipped':owned?'Equip':souvenirPrice+' points')+'</button>':'')+'</article>';
+  const groups=category==='clothing' ? [['Tops','clothing'],['Pants','pants']] :
+    category==='hair' ? [['Haircuts','hair'],['Hair color','hairColor']] : [['',category]];
+  get('souvenirs').innerHTML=groups.map(([heading,slot])=>{
+    const items=shirts ? cities.map(city=>({id:city.id,name:'I ♥ '+city.name,detail:city.country+' · black tee'})) : catalog[slot];
+    const cards=items.map(item=>{
+      const available=!shirts||shirtUnlocked(passport,item.id);
+      const owned=!shirts||passport.owned.includes(item.id);
+      const equipped=shirts?passport.equipped===item.id:passport[slot]===item.id && (slot!=='clothing'||passport.equipped===null);
+      return '<article data-slot="'+slot+'"><div class="garment" id="swatch-'+slot+'-'+item.id+'" data-swatch="'+item.id+'"></div><div><b>'+item.name+'</b><small>'+item.detail+'</small>'+
+        (available?'<button class="preview-link" type="button" data-preview="'+item.id+'" aria-pressed="'+(preview?.id===item.id&&preview.category===slot)+'">Try on</button>':'<small>'+(!passport.planned.includes(item.id)&&!unlockable(passport,item.id)?'Build a plan and stamp a visit':!passport.planned.includes(item.id)?'Build an itinerary to unlock':'Stamp a visit to unlock')+'</small>')+'</div>'+
+        (available?'<button type="button" data-buy="'+item.id+'" '+(equipped||(!owned&&points(passport)<souvenirPrice)?'disabled':'')+'>'+(equipped?'Equipped':owned?'Equip':souvenirPrice+' points')+'</button>':'')+'</article>';
+    }).join('');
+    return (heading?'<h3 class="wardrobe-group">'+heading+'</h3>':'')+cards;
   }).join('');
-  for (const item of document.querySelectorAll('[data-swatch]')) renderSwatch(item,item.dataset.swatch,category);
+  for (const item of document.querySelectorAll('[data-swatch]')) {
+    renderSwatch(item,item.dataset.swatch,item.closest('[data-slot]').dataset.slot,passport);
+  }
+
 }
 
 function renderMap() {
@@ -465,16 +473,18 @@ get('shop-tabs').onclick=event=>{
 };
 get('souvenirs').addEventListener('click',event=>{
   const {buy,preview:item}=event.target.dataset;
+  const slot=event.target.closest('[data-slot]')?.dataset.slot;
+  if (!slot) return;
   if (item!==undefined) {
-    const name=category==='shirts'?'I ♥ '+cities[item].name:catalog[category].find(entry=>entry.id===item).name;
-    preview=preview?.id===item&&preview.category===category?null:{id:item,category,name};
+    const name=slot==='shirts'?'I ♥ '+cities[item].name:catalog[slot].find(entry=>entry.id===item).name;
+    preview=preview?.id===item&&preview.category===slot?null:{id:item,category:slot,name};
   } else if (buy!==undefined) {
-    if (category==='shirts') {
+    if (slot==='shirts') {
       if (passport.owned.includes(buy)) passport.equipped=buy;
       else if (!purchase(passport,buy)) return;
     } else {
-      passport[category]=buy;
-      if (category==='clothing') passport.equipped=null;
+      passport[slot]=buy;
+      if (slot==='clothing') passport.equipped=null;
     }
     preview=null;
     if (savePassport()) status('Traveler updated.');

@@ -127,3 +127,5 @@ select{appearance:none;padding-right:34px;background-image:url("data:image/svg+x
 @media(max-width:420px){#shop-avatar svg{height:264px}}
 #portrait{height:auto;min-height:386px}
 @media(max-width:420px){#portrait{min-height:338px}}
+.wardrobe-group{grid-column:1/-1;margin:10px 0 1px;color:#deeae5;font-size:.91rem;border-bottom:1px solid var(--line);padding-bottom:5px}
+.souvenirs article[data-slot=hair] .garment,.souvenirs article[data-slot=hairColor] .garment{background:radial-gradient(ellipse at 50% 42%,#537378,#273f4a 79%)}

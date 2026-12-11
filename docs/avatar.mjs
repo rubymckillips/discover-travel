@@ -1,16 +1,36 @@
 const cityNames=['PRAGUE','VIENNA','MUNICH','ZÜRICH','AMSTERDAM','PARIS','VENICE','ROME','KRAKÓW','BUDAPEST'];
-const cityThemes=['#b8adc8','#c4d0e4','#9ab4bb','#a5b5cf','#a49abf','#d2bfd0','#a2a7c4','#bca8ad','#b3bfc9','#9dbcca'];
+const teeBlack='#17191d';
 export const catalog = {
   hair:[
     {id:'crop',name:'Short crop',detail:'A close, textured cut',color:'#382d3e'},
     {id:'wave',name:'Side part',detail:'Swept fringe',color:'#58403c'},
     {id:'bob',name:'Chin-length bob',detail:'Center-parted layers',color:'#282738'},
-    {id:'long',name:'Long waves',detail:'Loose shoulder-length hair',color:'#604439'}
+    {id:'long',name:'Long waves',detail:'Loose waves below the shoulders',color:'#604439'},
+    {id:'straight',name:'Long straight hair',detail:'Center part and straight lengths',color:'#463335'},
+    {id:'braid',name:'Long braid',detail:'Side braid with a small tie',color:'#533c33'}
+  ],
+  hairColor:[
+    {id:'natural',name:'Style default',detail:'The original shade',color:'#644936'},
+    {id:'black',name:'Black',detail:'Soft black',color:'#20212b'},
+    {id:'brown',name:'Chestnut',detail:'Warm brown',color:'#684434'},
+    {id:'blonde',name:'Golden blonde',detail:'Warm honey tones',color:'#ba925a'},
+    {id:'copper',name:'Copper',detail:'Warm auburn',color:'#a65a43'},
+    {id:'silver',name:'Silver',detail:'Cool ash gray',color:'#a2a5b0'}
   ],
   clothing:[
     {id:'olive',name:'Station jacket',detail:'Zip front · slate',color:'#7c93a1'},
     {id:'ink',name:'Ribbed pullover',detail:'Crew neck · midnight',color:'#656d9a'},
-    {id:'rust',name:'Field overshirt',detail:'Patch pockets · mauve',color:'#a98da1'}
+    {id:'rust',name:'Field overshirt',detail:'Patch pockets · mauve',color:'#a98da1'},
+    {id:'hoodie',name:'Platform hoodie',detail:'Soft fleece · moss',color:'#75846e'},
+    {id:'denim',name:'Denim jacket',detail:'Button front · stonewashed blue',color:'#6787a4'},
+    {id:'stripe',name:'Striped Breton top',detail:'Cotton jersey · cream and navy',color:'#e2d7bd'}
+  ],
+  pants:[
+    {id:'slate-jeans',name:'Slate jeans',detail:'Straight leg · dark blue',color:'#465970'},
+    {id:'washed-jeans',name:'Washed jeans',detail:'Relaxed fit · light denim',color:'#7799b0'},
+    {id:'cargo',name:'Cargo trousers',detail:'Side pockets · olive',color:'#7a8063'},
+    {id:'cord',name:'Corduroy trousers',detail:'Fine wale · tobacco',color:'#9a6c51'},
+    {id:'black-tailored',name:'Tailored trousers',detail:'Pressed crease · charcoal',color:'#353b49'}
   ],
   accessories:[
     {id:'plain',name:'No accessory',detail:'Use the original outfit',color:'#8994ab'},
@@ -35,17 +55,17 @@ const art=(body,view='0 0 64 64')=>'<svg viewBox="'+view+'" xmlns="http://www.w3
 const line=(d,color='#202537',width=2)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round"/>';
 function shirtPrint(city) {
   const size = city.length>=8 ? 5.15 : city.length>=6 ? 5.9 : 6.7;
-  return '<g fill="#1e3445"><path d="M-17 0h34v21h-34z" fill="#f2eee1" fill-opacity=".92"/>'+
-    '<path d="M-15 2h30v17h-30z" fill="none" stroke="#5a7480" stroke-width=".56"/>'+
-    '<path d="M-7 5h4v.9h-1.5v4.4h1.5v.9h-4v-.9h1.5V5.9H-7z"/>'+
-    '<path d="M3 11.7.2 8.9C-1.6 7.1 1.1 4.8 3 6.7 4.9 4.8 7.6 7.1 5.8 8.9Z" fill="#a64d56"/>'+
-    '<text x="0" y="17.1" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="'+size+'">'+city+'</text></g>';
+  return '<g fill="#f6f2e8"><path d="M-7 1h4v.9h-1.5v5.1h1.5v.9h-4V7h1.5V1.9H-7z"/>'+
+    '<path d="M3 8.6-.1 5.5C-2 3.5.9.9 3 3 5.1.9 8 3.5 6.1 5.5Z" fill="#e23a49"/>'+
+    '<text x="0" y="15.2" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="'+size+'">'+city+'</text></g>';
 }
-export function renderAvatar(target, state) {
+export function renderAvatar(target, state, view='0 0 128 222') {
   const skin=skins[state.avatar]??skins['🧑🏻'];
-  const hair=(catalog.hair.find(item=>item.id===state.hair)??catalog.hair[0]).color;
+  const hairStyle=catalog.hair.find(item=>item.id===state.hair)??catalog.hair[0];
+  const hair=catalog.hairColor.find(item=>item.id===state.hairColor&&item.id!=='natural')?.color??hairStyle.color;
+  const trousers=catalog.pants.find(item=>item.id===state.pants)??catalog.pants[0];
   const garment=(catalog.clothing.find(item=>item.id===state.clothing)??catalog.clothing[0]).color;
-  const souvenir=state.equipped!=null && cityThemes[state.equipped];
+  const souvenir=state.equipped!=null && Boolean(cityNames[state.equipped]);
   const woman=state.form==='woman';
   const city=souvenir ? cityNames[state.equipped] : '';
   const cut={
@@ -53,13 +73,20 @@ export function renderAvatar(target, state) {
     wave:'M38 47V30l9-12 16-6 16 5 9 13v17l-6-2-6-15-11 9-15-5-6 13Z',
     bob:'M37 64V32l9-13 16-6 16 4 12 15v32H77V37l-16-9-12 11v25Z',
     long:'M35 78V35l10-16 14-6 17 3 12 13 4 17v32l-12-5-6-11 4-26-15-10-14 12-2 25 5 10Z'
+    ,straight:'M35 86V35l10-16 14-6 17 3 12 13 4 17v42H80l-3-18 3-32-16-12-14 11-3 34v15Z',
+    braid:'M37 59V32l10-14 14-6 15 4 12 13v21l-7-8-8-13-15-4-12 14v20Z'
   };
   const outline='#252d3e';
-  const jersey=state.clothing==='olive'
+  const details={
+    hoodie:line('M48 85q16 12 32 0M57 93v12m14-12v12m-19 14 6-6h12l6 6','#384b42',1.8),
+    denim:line('M53 85l11 8 11-8m-11 8v43m-15-25 10 2m10 0 10-2M48 98v35m32-35v35','#354c64',1.5)+'<g fill="#d7bc90"><circle cx="65" cy="102" r="1.2"/><circle cx="65" cy="112" r="1.2"/><circle cx="65" cy="122" r="1.2"/></g>',
+    stripe:'<g fill="#385576" opacity=".9">'+[96,104,112,120,128].map(y=>'<path d="M46 '+y+'h36v3H46z"/>').join('')+'</g>'
+  };
+  const jersey=details[state.clothing] ?? (state.clothing==='olive'
     ? line('M64 90v40m-17-14h9m16 0h9','#455a66',1.8)+'<path d="m58 83 6 8 7-8m-7 8v7" fill="#a7b8bb" stroke="#455a66" stroke-width="1.4"/>'
     : state.clothing==='rust'
     ? line('M64 90v40m-17-21h11v12H47zm23 0h11v12H70z','#634e62',1.7)
-    : line('M44 132h40m-37 4h34m-27-48 5 6h10l5-6','#41496c',1.5);
+    : line('M44 132h40m-37 4h34m-27-48 5 6h10l5-6','#41496c',1.5));
   const accessory={
     glasses:'<g stroke="#d8ece8" stroke-width="1.65" fill="#e0f6fa" fill-opacity=".12"><circle cx="54" cy="48" r="6"/><circle cx="74" cy="48" r="6"/><path d="M60 48h8m-20 0h-4m36 0h4" fill="none"/></g>',
     bag:line('m43 86 44 47','#30384d',5)+'<path d="M76 123h19v23H76z" rx="3" fill="#a6a8c2" stroke="#41465e"/>'+line('M80 130h11m-11 5h7','#505773',1.4),
@@ -85,6 +112,14 @@ export function renderAvatar(target, state) {
     bob:'M42 49V34q7-16 20-17m-15 22q4-15 18-19m4 1q17 5 17 28m-4-15 2 22',
     long:'M40 66q6-15 2-28 6-19 20-21m-15 27q1-14 13-21m14 1q14 9 12 25l1 17m-6-27q-3 13 4 28'
   };
+  hairTexture.straight='M42 75V37q4-13 18-19m-12 38 3-17 9-11m8-9q15 7 18 27v27m-5-31v34';
+  hairTexture.braid='M42 47V35q7-14 21-15m-15 18q6-9 15-10m5-8q12 5 15 16';
+  const braid=state.hair==='braid'?'<path d="M81 45q9-1 10 11l-3 12 3 9-5 7-5-6 1-10-3-10Z" fill="'+hair+'" stroke="#252d3e" stroke-width="1.2"/>'+line('m82 51 8 5-9 4 8 5-7 4 7 5-7 3','#e8c8a4',.85)+line('m82 79 6 1','#90bba7',2):'';
+  const pantDetail={
+    cargo:'<path d="M46 151h12v17H46zm24 0h12v17H70z" fill="#626952" stroke="#465344" stroke-width="1.3"/>'+line('M46 155h12m12 0h12','#a7ac81',1),
+    cord:line('M49 142v53m4-48v48m22-48v48m4-53v53','#d5a17a',.8),
+    'black-tailored':line('M51 139l-1 56m26-56 1 56','#8794a3',1)
+  }[trousers.id]??line('M46 171q5-2 11 0m13 0q6-2 11 0','#9bb8c1',.85);
   const hairGloss=line(hairTexture[state.hair]??hairTexture.crop,'#ecd2be',1.25).replace('<path','<path opacity=".33"');
   const complexion='<path d="M45 36q5-7 14-9l-2 13-6 11 3 12 8 8-8-3-9-12Z" fill="#fff1cf" opacity=".18"/>'+
     '<path d="M75 30q11 7 10 19l-4 11-9 9-8 3 10-10 4-11Z" fill="#542627" opacity=".15"/>'+
@@ -95,15 +130,15 @@ export function renderAvatar(target, state) {
     '<defs><linearGradient id="'+shadeId+'" x2="1" y2="1"><stop stop-color="#26374c" stop-opacity="0"/><stop offset="1" stop-color="#192b3c" stop-opacity=".38"/></linearGradient><linearGradient id="'+shineId+'" x2="1" y2="1"><stop stop-color="#fff1d8" stop-opacity=".30"/><stop offset="1" stop-color="#fff1d8" stop-opacity="0"/></linearGradient></defs>'+
     '<ellipse cx="64" cy="213" rx="38" ry="5" fill="#121e2b" opacity=".55"/>'+
     '<g stroke="'+outline+'" stroke-width="2" stroke-linejoin="round">'+
-    '<path d="'+pants+'" fill="#465970"/><path d="M46 199h16v11H36v-5Zm20 0h16l10 6v5H66Z" fill="#d0d7d6"/>'+
+    '<path d="'+pants+'" fill="'+trousers.color+'"/><path d="M46 199h16v11H36v-5Zm20 0h16l10 6v5H66Z" fill="#d0d7d6"/>'+
     '<g id="'+layer+'-hands" fill="'+skin+'" stroke-width="1.4"><path d="M38 102l-6 13-3 20-2 6 1 6q.6 2 2.1 1.4l1-4-.1 6.2q1.3 2 2.6-.1l.6-5.7-.1 5.9q1.5 1.8 2.7-.3l.5-6.4.5 3.4q1.7 1.4 2.4-.7l-.1-7.4 2.8 1.1q2-.7 1.2-2.6l-3.1-3.5.6-11 6-13Z"/>'+
     '<path d="m90 102 6 13 3 20 2 6-1 6q-.6 2-2.1 1.4l-1-4 .1 6.2q-1.3 2-2.6-.1l-.6-5.7.1 5.9q-1.5 1.8-2.7-.3l-.5-6.4-.5 3.4q-1.7 1.4-2.4-.7l.1-7.4-2.8 1.1q-2-.7-1.2-2.6l3.1-3.5-.6-11-6-13Z"/></g>'+
-    '<path d="'+body+'" fill="'+(souvenir||garment)+'"/><path d="'+body+'" fill="url(#'+shadeId+')" stroke="none"/><path d="'+body+'" fill="url(#'+shineId+')" stroke="none"/>'+
+    '<path d="'+body+'" fill="'+(souvenir?teeBlack:garment)+'"/><path d="'+body+'" fill="url(#'+shadeId+')" stroke="none"/><path d="'+body+'" fill="url(#'+shineId+')" stroke="none"/>'+
     '<path d="M57 67h14v14l-7 6-7-6Z" fill="'+skin+'"/>'+
     '<path d="M44 46q-9-5-8 4 0 7 9 6m39-10q9-5 8 4 0 7-9 6" fill="'+skin+'"/>'+
     '<path d="'+face+'" fill="'+skin+'"/><path d="'+(cut[state.hair]??cut.crop)+'" fill="'+hair+'"/></g>'+
     '<path d="M46 139h7l-2 38-1 20h-4Zm27 4h8l-1 29-4 25h-4Z" fill="#7892a7" opacity=".32"/>'+
-    complexion+hairGloss+
+    complexion+hairGloss+braid+pantDetail+
     '<path d="m48 88 5-4 8 5-9 7-3 35h-5l1-22Z" fill="#f6e9d6" opacity=".18"/>'+
     '<path d="M47 181l3 14m29-14-2 14M53 140l-4 11m26-11 4 11M39 208h21m8 0h21" stroke="#29394e" stroke-width="1.5" fill="none"/>'+
     '<path d="M49 43l8-2m14 0 8 2" stroke="'+hair+'" stroke-width="1.6" fill="none"/>'+
@@ -115,18 +150,20 @@ export function renderAvatar(target, state) {
     line('m47 113-1 14m35-14 1 14m-33 17-1 24m31-24 1 25','#263349',.8)+
     (woman?'<circle cx="42" cy="55" r="1.8" fill="#e2eee3"/><circle cx="86" cy="55" r="1.8" fill="#e2eee3"/>':'')+
     line('M46 97l-7 12m43-12 7 12M47 135h34',souvenir?'#627581':'#29394e',1.35)+
-    (souvenir?'<g transform="translate(64 100)">'+shirtPrint(city)+'</g>':jersey)+accessory+jewelry,'0 0 128 222');
+    (souvenir?'<g transform="translate(64 100)">'+shirtPrint(city)+'</g>':jersey)+accessory+jewelry,view);
 }
-export function renderSwatch(target, id, category='shirts') {
+export function renderSwatch(target, id, category='shirts', state={}) {
   if(category==='shirts'){
-    target.innerHTML=art('<path d="'+shirt+'" fill="'+cityThemes[id]+'" stroke="#31405b" stroke-width="2"/>'+textile+line('m26 8 6 7 6-7m-16 44h20','#556282',1)+'<g transform="translate(32 28) scale(.56)">'+shirtPrint(cityNames[id])+'</g>');
+    target.innerHTML=art('<path d="'+shirt+'" fill="'+teeBlack+'" stroke="#31405b" stroke-width="2"/>'+textile+line('m26 8 6 7 6-7m-16 44h20','#556282',1)+'<g transform="translate(32 28) scale(.56)">'+shirtPrint(cityNames[id])+'</g>');
     return;
   }
   const item=catalog[category].find(entry=>entry.id===id);
-  if(category==='hair') {
-    target.innerHTML=art('<path d="M15 29Q15 10 32 10T49 29l-4 17-8 9H27l-8-9Z" fill="#d8aa90"/><path d="M14 32V21l6-10 9-4h12l9 8v'+(id==='long'?35:id==='bob'?26:12)+'l-9-5V23l-12-5-10 8v8Z" fill="'+item.color+'"/>'+line('M24 31h3m10 0h3m-11 9h6','#433140',1.5));
+  if(category==='hair' || category==='hairColor') {
+    renderAvatar(target,{...state,hair:category==='hair'?id:state.hair,hairColor:category==='hairColor'?id:state.hairColor},'27 9 74 83');
+  } else if(category==='pants') {
+    renderAvatar(target,{...state,pants:id},'32 132 64 85');
   } else if(category==='clothing') {
-    target.innerHTML=art('<path d="'+shirt+'" fill="'+item.color+'" stroke="#313950" stroke-width="2"/>'+textile+line(id==='olive'?'M32 15v40m-8-17h5m6 0h5':id==='rust'?'M32 15v41m-9-22h6v7h-6zm12 0h6v7h-6z':'M24 52h16m-12-35h8','#30364f',1.6));
+    renderAvatar(target,{...state,equipped:null,clothing:id,accessories:'plain',jewelry:'plain'},'22 76 84 65');
   } else {
     const shapes={
       plain:line('M19 32h26','#a7b6be',2),
