@@ -122,10 +122,11 @@ export function drawMap(canvas, cities, state, home, countries, camera) {
     const left = city.id === '1' || city.id === '2' || city.id === '4';
     ctx.textAlign = left ? 'right' : 'left';
     const title=city.name+(city.id===home ? ' · HOME' : '');
+    const labelY=y+(city.id===home ? -19 : -8);
     ctx.lineWidth=4;
     ctx.strokeStyle='#1a2424';
-    ctx.strokeText(title,x+(left ? -10 : 10),y-8);
-    ctx.fillText(title,x+(left ? -10 : 10),y-8);
+    ctx.strokeText(title,x+(left ? -10 : 10),labelY);
+    ctx.fillText(title,x+(left ? -10 : 10),labelY);
   }
   ctx.textAlign = 'left';
   return markers;

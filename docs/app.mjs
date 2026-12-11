@@ -1,7 +1,7 @@
 import {cities} from './cities.mjs';
-import {clock, planDay, connections} from './planner.mjs?v=field-guide-1';
+import {clock, planDay, connections} from './planner.mjs?v=field-guide-2';
 
-import {drawMap, modes, points, pointsPerVisit, purchase, recordVisit, souvenirPrice, unlockable} from './passport.mjs?v=field-guide-1';
+import {drawMap, modes, points, pointsPerVisit, purchase, recordVisit, souvenirPrice, unlockable} from './passport.mjs?v=field-guide-2';
 
 import {renderAvatar, renderSwatch} from './avatar.mjs';
 
@@ -361,7 +361,7 @@ get('souvenirs').addEventListener('click',event => {
     if (passport.owned.includes(buy)) passport.equipped = buy;
     else if (!purchase(passport,buy)) return;
     preview = null;
-    if (savePassport()) status(cities[buy].souvenir+' equipped.');
+    if (savePassport()) status('I ♥ '+cities[buy].name+' shirt equipped.');
   } else return;
   renderPassport();
 });

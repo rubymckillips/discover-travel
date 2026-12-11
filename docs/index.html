@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#151719">
 <title>Discover Travel</title>
-<link rel="stylesheet" href="./style.css?v=field-guide-1">
+<link rel="stylesheet" href="./style.css?v=field-guide-2">
 </head>
 <body>
 <header class="mast"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✳</span> Discover Travel</a><div class="profile-tools"><button id="change-base" type="button" hidden>Change home base</button><button id="profile" type="button" aria-label="Open avatar wardrobe" hidden><span id="mast-avatar" class="traveler"></span></button></div></header>
@@ -43,7 +43,7 @@
 <section id="passport" hidden>
 <div class="panel map-panel"><h2>Your travel map</h2><p id="home-label"></p><div class="map-frame"><canvas id="travel-map" width="820" height="460" role="img" aria-label="Map showing your home base, suggested cities and logged routes"></canvas><div class="map-controls" aria-label="Map zoom"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="zoom-reset" type="button">Reset</button></div></div><small class="map-credit"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · Drag to pan · Select a city to plan</small><p class="legend"><span>◈ Home base</span><span>● City to explore</span><span>┄ Logged trip</span></p><div id="map-cities" class="city-actions" aria-label="Plan a day in a city on the map"></div><ul id="routes-log"></ul></div>
 <div class="map-details">
-<div class="panel"><h2>Stamp a place</h2><form id="visit-form" class="controls"><label>City<select id="visit-city"></select></label><label>Specific place<select id="visit-stop"></select></label><label>How you arrived from home base<select id="mode"><option value="train">Train</option><option value="flight">Plane</option><option value="coach">Coach</option><option value="car">Car</option><option value="local">Already in this city</option></select></label><button class="primary" type="submit">Stamp passport <span>＋</span></button></form><ul id="visits-log" class="visits"></ul></div>
+<div class="panel"><h2>Stamp a place</h2><form id="visit-form" class="controls"><label>City<select id="visit-city" aria-label="City"></select></label><label>Specific place<select id="visit-stop" aria-label="Specific place"></select></label><label>How you arrived from home base<select id="mode"><option value="train">Train</option><option value="flight">Plane</option><option value="coach">Coach</option><option value="car">Car</option><option value="local">Already in this city</option></select></label><button class="primary" type="submit">Stamp passport <span>＋</span></button></form><ul id="visits-log" class="visits"></ul></div>
 <div class="panel" id="wardrobe"><h2>Souvenir shop</h2><div class="avatar-row"><div id="portrait" class="portrait" aria-label="Avatar preview"><div id="shop-avatar" class="traveler"></div></div><div class="avatar-options"><p id="avatar-home"></p><label>Skin tone<select id="avatar"><option value="🧑🏻">Light</option><option value="🧑🏼">Medium light</option><option value="🧑🏽">Medium</option><option value="🧑🏾">Medium dark</option><option value="🧑🏿">Dark</option></select></label><label>Hair<select id="hair"><option value="crop">Short crop</option><option value="wave">Sweep</option><option value="bob">Bob</option></select></label><label>Everyday clothes<select id="clothing"><option value="olive">Olive top</option><option value="ink">Slate top</option><option value="rust">Rust top</option></select></label></div></div><p id="balance"></p><div id="souvenirs" class="souvenirs"></div></div>
 </div>
 </section>
@@ -53,6 +53,6 @@
 </main>
 <dialog id="guide" class="modal" aria-labelledby="guide-title"><form method="dialog"><h2 id="guide-title"></h2><p id="guide-copy"></p><button class="primary" id="dismiss-guide">Got it</button></form></dialog>
 <dialog id="arrival" class="modal arrival" aria-labelledby="arrival-title"><form method="dialog"><h2 id="arrival-title"></h2><p id="arrival-copy"></p><div class="journey" aria-hidden="true"><div class="journey-route"></div><div id="journey-traveler"><span id="journey-mode"></span><span id="arrival-avatar" class="traveler"></span></div></div><button class="primary">Back to my map</button></form></dialog>
-<script type="module" src="./app.mjs?v=field-guide-1"></script>
+<script type="module" src="./app.mjs?v=field-guide-2"></script>
 </body>
 </html>
