@@ -56,9 +56,22 @@ const entries = [
     ['Széchenyi Thermal Bath','indoors quiet',120,38,'Leave time for the pools and check ticket availability before going.']]]
 ];
 
+const bakeries = [
+  ['Eska Bakery','bakery food indoors',25,8,'Pick up a pastry or a slice of sourdough at the Karlín bakery.','https://eska.ambi.cz/en/'],
+  ['Joseph Brot','bakery food indoors',25,8,'Stop for a pastry or a piece of sourdough with coffee.','https://www.joseph.co.at/en/standorte/'],
+  ['Rischart Brot & Bar im Tal','bakery food indoors',25,8,'Pick a pretzel or sweet pastry from the bakery counter.','https://www.rischart.de/'],
+  ['John Baker Bahnhofstrasse','bakery food indoors',25,10,'Take a break for a pastry or sourdough snack.','https://www.zuerich.com/en/visit/restaurants/john-baker-bahnhofstrasse'],
+  ['Bakkerij Wolf on Utrechtsestraat','bakery food indoors',25,9,'Pause for a pastry from the sourdough bakery.','https://bakkerijwolf.com/locations'],
+  ['Du Pain et des Idées','bakery food indoors',25,9,'Pick up a pastry near Canal Saint-Martin. Check opening days before going.','https://www.dupainetdesidees.com/en'],
+  ['Dal Nono Colussi','bakery food indoors',25,8,'Try a piece of fugassa, a Venetian sweet bread, if it is available.','https://dalnonocolussi.com/'],
+  ['Antico Forno Roscioli','bakery food indoors',25,9,'Pick up Roman pizza bianca or another bake from the counter.','https://anticofornoroscioli.it/'],
+  ['Piekarnia Mojego Taty on Karmelicka','bakery food indoors',25,7,'Look for a sourdough roll or a sweet bake from the Polish bakery.','https://piekarniamojegotaty.eatbu.com/?lang=en'],
+  ['Artizán Bakery on Hold utca','bakery food indoors',25,8,'Stop for a pastry and coffee in central Pest.','https://artizan.hu/lokaciok/artizan-budapest-obuda/']
+];
+
 export const cities = entries.map(([name,country,currency,rate,lat,lon,souvenir,icon,stops], index) => ({
   id: String(index), name, country, currency, rate, lat, lon, souvenir, icon,
-  stops: stops.map(([name,tags,minutes,cost,description], stopIndex) => ({
-    id: index + '-' + stopIndex, name, tags: tags.split(' '), minutes, cost, description
+  stops: [...stops,bakeries[index]].map(([name,tags,minutes,cost,description,source], stopIndex) => ({
+    id: index + '-' + stopIndex, name, tags: tags.split(' '), minutes, cost, description, source
   }))
 }));

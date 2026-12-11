@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#151719">
 <title>Discover Travel</title>
-<link rel="stylesheet" href="./style.css?v=studio-10">
+<link rel="stylesheet" href="./style.css?v=planner-11">
 </head>
 <body>
 <header class="mast"><div class="mast-inner">
@@ -49,7 +49,7 @@
 <details class="trip-settings"><summary>Trip settings</summary><div class="trip-fields"><label class="trip-destination">Fallback destination<select id="city"></select></label><label>Start<input type="time" id="start" value="10:00" required></label><label>Hours<input type="number" id="hours" min="1" max="16" step=".5" value="5" required></label><label>Budget (USD/day)<input type="number" id="budget" min="0" step=".01" max="2000" value="65" required></label></div></details>
 <button class="primary" type="submit">Build itinerary <span aria-hidden="true">→</span></button><p id="plan-feedback" role="status" hidden></p>
 </form>
-<div id="answer" hidden><section id="results" class="panel results" aria-live="polite"></section><section id="transport" class="panel transport"></section></div>
+<div id="answer" hidden><section id="results" class="panel results" aria-live="polite"></section><section id="transport" class="panel transport"></section><div id="result-actions" class="result-actions" hidden><button type="button" id="save-plan">Save itinerary</button></div></div>
 </section>
 <section id="passport" hidden>
 <div class="panel map-panel"><h2>Your travel map</h2><p id="home-label"></p><div class="map-frame"><canvas id="travel-map" width="820" height="460" role="img" aria-label="Map showing your home base, suggested cities and logged routes"></canvas><div class="map-controls" aria-label="Map zoom"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="zoom-reset" type="button">Reset</button></div></div><small class="map-credit"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · Drag to pan · Select a city to plan</small><p class="legend"><span>◈ Home base</span><span>● City to explore</span><span>┄ Logged trip</span></p><div id="map-cities" class="city-actions" aria-label="Plan a day in a city on the map"></div><section id="route-history" hidden><h3>Trip history</h3><ul id="routes-log" class="route-history"></ul></section></div>
@@ -76,6 +76,6 @@
 <dialog id="menu-dialog" class="modal menu-dialog" aria-labelledby="menu-title"><h2 id="menu-title">Field guide</h2><div id="menu-items"></div><form method="dialog"><button class="primary">Close menu</button></form></dialog>
 <dialog id="guide" class="modal" aria-labelledby="guide-title"><form method="dialog"><h2 id="guide-title"></h2><p id="guide-copy"></p><button class="primary" id="dismiss-guide">Got it</button></form></dialog>
 <dialog id="arrival" class="modal arrival" aria-labelledby="arrival-title"><form method="dialog"><h2 id="arrival-title"></h2><p id="arrival-copy"></p><div class="journey" aria-hidden="true"><div class="journey-route"></div><div id="journey-traveler"><span id="journey-mode"></span><span id="arrival-avatar" class="traveler"></span></div></div><button class="primary">Back to my map</button></form></dialog>
-<script type="module" src="./app.mjs?v=studio-10"></script>
+<script type="module" src="./app.mjs?v=planner-11"></script>
 </body>
 </html>

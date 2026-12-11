@@ -1,5 +1,5 @@
-import {cities} from './cities.mjs';
-import {clock, planDay, connections} from './planner.mjs?v=souvenirs-5';
+import {cities} from './cities.mjs?v=planner-11';
+import {clock, planDay, connections} from './planner.mjs?v=planner-11';
 
 import {drawMap, points, pointsPerVisit, purchase, recordVisit, shirtUnlocked, souvenirPrice, unlockable} from './passport.mjs?v=souvenirs-5';
 
@@ -160,10 +160,12 @@ function render() {
   updateStops();
   const day = planDay(city, current);
   get('results').tabIndex=-1;
+  get('result-actions').hidden=!day.itinerary.length;
   get('results').innerHTML = '<p class="eyebrow">'+city.country+' · YOUR DAY</p><h2>'+city.name+'</h2>'+
     (day.itinerary.length ? '<p class="summary">'+day.itinerary.length+' stops · '+(day.days>1?day.days+' days · ':'')+Math.floor(day.elapsed/60)+'h '+day.elapsed%60+'m · est. '+dualPrice(day.cost,city.currency)+'</p>'+
     (day.wanted.length ? '<p class="matched">Matched interests: '+day.wanted.join(', ')+'</p>' : '')+
-    '<ol class="timeline">'+day.itinerary.map((stop,index) => (day.days>1 && day.itinerary[index-1]?.day!==stop.day ? '<li class="day-divider">Day '+stop.day+(day.halfDay&&day.days===stop.day?' · Half day before departure':'')+'</li>' : '')+'<li><time>'+clock(stop.at)+'</time><div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(stop.name+' '+city.name)+'">'+stop.name+' ↗</a><p>'+stop.description+'</p><small>'+stop.minutes+' min on site · '+dualPrice(stop.cost,city.currency)+(stop.transfer ? ' · Allow '+stop.transfer+' min from prior stop' : '')+'</small><br><button type="button" class="log-stop" data-stop="'+stop.id+'">Log this stop</button></div></li>').join('')+'</ol><small>Budget applied: '+dualPrice(day.limit,city.currency)+'. Prices are estimates using <a href="https://www.ecb.europa.eu/stats/shared/pdf/eurofxref.pdf?81c58fd6557775abd16e9a86cf5a93ed=" target="_blank" rel="noopener">ECB rates from Dec 11, 2026</a>. Check opening hours, tickets and directions.</small><p><button type="button" id="save-plan">Save itinerary</button></p>'
+    (day.missed.length ? '<p class="matched">Couldn’t fit: '+day.missed.join(', ')+'. Try adding time or increasing the budget.</p>' : '')+
+    '<ol class="timeline">'+day.itinerary.map((stop,index) => (day.days>1 && day.itinerary[index-1]?.day!==stop.day ? '<li class="day-divider">Day '+stop.day+(day.halfDay&&day.days===stop.day?' · Half day before departure':'')+'</li>' : '')+'<li><time>'+clock(stop.at)+'</time><div><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(stop.name+' '+city.name)+'">'+stop.name+' ↗</a><p>'+stop.description+'</p><small>'+stop.minutes+' min on site · '+dualPrice(stop.cost,city.currency)+(stop.transfer ? ' · Allow '+stop.transfer+' min from prior stop' : '')+'</small>'+(stop.source?' · <a class="stop-source" href="'+stop.source+'" target="_blank" rel="noopener">Hours and menu ↗</a>':'')+'<br><button type="button" class="log-stop" data-stop="'+stop.id+'">Log this stop</button></div></li>').join('')+'</ol><small>Budget applied: '+dualPrice(day.limit,city.currency)+'. Prices are estimates using <a href="https://www.ecb.europa.eu/stats/shared/pdf/eurofxref.pdf?81c58fd6557775abd16e9a86cf5a93ed=" target="_blank" rel="noopener">ECB rates from Dec 11, 2026</a>. Check opening hours, tickets and directions.</small>'
     : '<p>No stops fit these limits. Try more time, a larger budget, or a different preference.</p>');
   const routes = connections(home,city);
   get('transport').innerHTML = '<h3>'+ (routes.length ? escapeText(home.name)+' → '+city.name : 'Getting around '+city.name)+'</h3>'+
@@ -408,7 +410,7 @@ get('zoom-reset').onclick=()=>{Object.assign(camera,{zoom:1,x:0,y:0});renderMap(
 get('views').addEventListener('click',event => {
   if (event.target.dataset.view) showView(event.target.dataset.view);
 });
-get('results').addEventListener('click',event => {
+get('answer').addEventListener('click',event => {
   if (event.target.id==='save-plan' && current) {
     if (!settings.saved.some(plan=>JSON.stringify(plan)===JSON.stringify(current))) {
       settings.saved.push({...current});
